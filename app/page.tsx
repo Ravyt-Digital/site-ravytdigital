@@ -9,9 +9,11 @@ import QuoteLink from '@/components/QuoteLink';
 import {webpage} from '@/lib/seo';
 import {agencyTitle, agencyDescription, websitePath} from '@/lib/services';
 import {siteSegments} from '@/lib/site-segments';
-import {SITE_URL} from '@/lib/site';
+import {websiteService} from '@/lib/structured-data';
+import {websiteStartingPriceAnswer} from '@/lib/site-planning';
 
 const faqs = [
+  ['Quanto custa criar um site para meu escritório?', websiteStartingPriceAnswer],
   ['Dá para começar com poucos projetos no portfólio?', 'Sim. Selecione trabalhos que representem os serviços que você quer vender. Estudos e renderizações podem entrar com o estágio identificado e com autorização de uso.'],
   ['Como mostrar uma obra com informações confidenciais?', 'Use apenas imagens e dados autorizados. Quando possível, descreva a tipologia, o escopo e a etapa da obra sem revelar a identidade do cliente, a localização exata ou documentos protegidos.'],
   ['Como a Ravyt calcula o orçamento?', 'O simulador soma os itens com preço definido e mostra o que ainda depende de análise.'],
@@ -23,10 +25,8 @@ export default function Home() {
   return <>
     <HomeNavigation />
     <StructuredData data={{'@context':'https://schema.org','@graph':[
-      webpage('/', agencyTitle, agencyDescription),
-      {'@type':'Service','@id':SITE_URL+websitePath+'#service',name:'Criação de sites para arquitetura e engenharia',
-        url:SITE_URL+websitePath,audience:{'@type':'Audience',audienceType:'Arquitetos e engenheiros'},
-        provider:{'@id':SITE_URL+'/#organization'},areaServed:{'@type':'Country',name:'Brasil'}},
+      webpage('/', agencyTitle, agencyDescription, websiteService['@id']),
+      websiteService,
     ]}} />
     <main id="conteudo" className="rv-home">
       <section className="rd-hero" id="inicio" aria-labelledby="hero-title">
@@ -44,7 +44,7 @@ export default function Home() {
       <section className="rv-section shell rv-seo-section" id="servicos" aria-labelledby="services-title">
         <h2 id="services-title" data-home-reveal>Sites para apresentar <em>seu trabalho</em></h2>
         <div className="rv-seo-grid rd-segment-links rd-service-links">
-          <article data-home-reveal><h3><a href={websitePath}>Criação de sites</a></h3><p>Sites institucionais e portfólios para apresentar especialidades, explicar o escopo dos projetos e receber pedidos de proposta.</p></article>
+          <article data-home-reveal><h3><a href={websitePath}>Criação de sites</a></h3><p>Sites institucionais e portfólios para apresentar especialidades, explicar o escopo dos projetos e receber pedidos de proposta.</p><a className="rv-text-link" href={websitePath+'#investimento'}>Confira os valores por quantidade de páginas</a></article>
           <article data-home-reveal><h3>Blogs e portais em WordPress</h3><p>Publique artigos técnicos, notícias do escritório e atualizações de obras em um site com painel editorial.</p></article>
         </div>
       </section>

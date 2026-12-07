@@ -662,3 +662,12 @@ body{min-height:100svh;display:flex;flex-direction:column}body>main{flex:1;displ
   from { opacity: 0; translate: 0 16px; }
   to { opacity: 1; translate: 0 0; }
 }
+
+.rd-planning-section { scroll-margin-top: 32px; }
+.rd-planning-section > p, .rd-planning-section > ul { max-width: 76ch; line-height: 1.75; }
+.rd-planning-section li + li { margin-top: .75rem; }
+.rd-planning-table { width: 100%; max-width: 760px; border-collapse: collapse; margin-block: 1.5rem; font-size: 1rem; }
+.rd-planning-table caption { text-align: left; padding-bottom: .75rem; line-height: 1.5; }
+.rd-planning-table :is(th,td) { padding: .85rem .5rem; border-bottom: 1px solid #FEF7F132; text-align: left; vertical-align: top; }
+.rd-planning-table td { white-space: nowrap; }
+.rd-planning-table tbody th { font-weight: 400; }
