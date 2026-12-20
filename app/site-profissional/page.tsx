@@ -1,3 +1,4 @@
+import {homePath,projectsHref,estimateHref} from '@/lib/services';
 import HomeNavigation from '@/components/HomeNavigation';
 import SiteFooter from '@/components/SiteFooter';
 import StructuredData from '@/components/StructuredData';
@@ -17,7 +18,7 @@ export default function ProfessionalPage() {
     <HomeNavigation />
     <main id="conteudo" className="rv-home">
       <div className="shell"><nav aria-label="Caminho da página"><ol className="rv-breadcrumb">
-        <li><a href="/">Início</a></li><li aria-current="page">Criação de sites</li>
+        <li><a href={homePath}>Início</a></li><li aria-current="page">Criação de sites</li>
       </ol></nav></div>
       <section className="rv-section shell rd-split rd-service-hero">
         <div><h1>Criação de sites para <em>arquitetos e engenheiros</em></h1>
@@ -61,7 +62,7 @@ export default function ProfessionalPage() {
         </table>
         <p>Os valores acima usam a mesma tabela do simulador. Não representam um pacote com todos os recursos. Textos e imagens produzidos pela Ravyt, integrações, domínio e serviços de terceiros seguem as escolhas e as condições da proposta.</p>
         <p>{publicationFee} {revisionPolicy}</p>
-        <a className="rv-text-link" href="/#simular-site">Simule o valor com os recursos do seu site</a>
+        <a className="rv-text-link" href={estimateHref}>Simule o valor com os recursos do seu site</a>
       </section>
       <section className="rv-section shell rv-seo-section rd-planning-section" id="materiais" aria-labelledby="materials-title">
         <h2 id="materials-title">O que preparar para o site e o portfólio</h2>
@@ -74,7 +75,7 @@ export default function ProfessionalPage() {
           <li><strong>Responsabilidades:</strong> combine quem fornece textos, fotos, identidade visual e aprova cada etapa.</li>
         </ul>
         <p>Para arquitetura e interiores, organize os projetos por tipologia e explique as decisões de cada trabalho. Para engenharia, apresente especialidades e escopo, distinguindo projetos, vistorias e obras executadas.</p>
-        <a className="rv-text-link" href="/#projetos">Veja exemplos conceituais de apresentação do portfólio</a>
+        <a className="rv-text-link" href={projectsHref}>Veja exemplos conceituais de apresentação do portfólio</a>
       </section>
       <section className="rv-section shell rv-seo-section rd-planning-section" id="publicacao" aria-labelledby="publication-title">
         <h2 id="publication-title">Como ficam domínio, hospedagem e acessos?</h2>

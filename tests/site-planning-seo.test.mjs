@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import worker from '../dist/server/index.js';
 
-const origin = 'https://ravytdigital.com';
+const origin = 'https://www.ravyt.digital';
 const env = {ASSETS:{fetch:async () => new Response('', {status:404})}};
 const ctx = {waitUntil(){}, passThroughOnException(){}};
 const render = async path => (await worker.fetch(new Request(origin+path), env, ctx)).text();

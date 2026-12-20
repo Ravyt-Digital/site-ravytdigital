@@ -1,3 +1,4 @@
+import studioStyles from './studio.css?inline';
 import type {Metadata} from 'next';
 import LegalNavigation from '@/components/LegalNavigation';
 import Metricool from '@/components/Metricool';
@@ -10,4 +11,4 @@ import {SITE_URL} from '@/lib/site';
 import inlineStyles from './globals.css?inline';
 import {agencyTitle as title, agencyDescription as description} from '@/lib/services';
 export const metadata:Metadata={metadataBase:new URL(SITE_URL),title,description,alternates:{canonical:SITE_URL+'/'},applicationName:'Ravyt Digital',openGraph:{type:'website',locale:'pt_BR',url:SITE_URL+'/',siteName:'Ravyt Digital',title,description,images:[{url:'/brand/ravyt-sites-arquitetura-engenharia.webp',width:1200,height:630,alt:'Ravyt Digital'}]},twitter:{card:'summary_large_image',title,description,images:['/brand/ravyt-sites-arquitetura-engenharia.webp']},robots:{index:true,follow:true},icons:{icon:'/favicon.webp',shortcut:'/favicon.webp',apple:'/apple-touch-icon.png'}};
-export default function RootLayout({children}:{children:React.ReactNode}){return <html lang="pt-BR"><head><link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossOrigin="anonymous"/><style dangerouslySetInnerHTML={{__html:inlineStyles}}/></head><body><StructuredData data={{'@context':'https://schema.org','@graph':[organization,website]}}/><a className="skip-link" href="#conteudo">Pular para o conteúdo</a>{children}<LegalNavigation/><UtmCapture/><Analytics/><Metricool/><CookieConsent/></body></html>;}
+export default function RootLayout({children}:{children:React.ReactNode}){return <html lang="pt-BR"><head><link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossOrigin="anonymous"/><style dangerouslySetInnerHTML={{__html:inlineStyles+studioStyles}}/></head><body><StructuredData data={{'@context':'https://schema.org','@graph':[organization,website]}}/><a className="skip-link" href="#conteudo">Pular para o conteúdo</a>{children}<LegalNavigation/><UtmCapture/><Analytics/><Metricool/><CookieConsent/></body></html>;}

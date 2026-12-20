@@ -69,7 +69,10 @@ export default function SiteEstimate() {
   const summary = !step ? estimateSummary(estimate) : '';
   const canReview = steps.every(({key}) => Boolean(estimate[key]));
 
-  useEffect(() => { setReferral(readReferral()); }, []);
+  useEffect(() => {
+    const frame = requestAnimationFrame(() => setReferral(readReferral()));
+    return () => cancelAnimationFrame(frame);
+  }, []);
   useEffect(() => {
     if (!showCopyText) return;
     summaryField.current?.focus();

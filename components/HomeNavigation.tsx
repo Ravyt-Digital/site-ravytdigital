@@ -1,29 +1,54 @@
-"use client";
-
-import {useState} from 'react';
-import QuoteLink from './QuoteLink';
-import {websitePath} from '@/lib/services';
+'use client';
+import { homePath, contactHref } from '@/lib/services';
+import { useState } from 'react';
+import { websitePath } from '@/lib/services';
 
 const links = [
+  ['Início', '/'],
   ['Sites', websitePath],
+  ['Aplicativos', '/#aplicativos'],
   ['Projetos', '/#projetos'],
   ['Blog', 'https://blog.ravytdigital.com/'],
 ];
-
 export default function HomeNavigation() {
   const [open, setOpen] = useState(false);
-  return <header className="rv-header">
-    <div className="shell rv-nav">
-      <a href="/" aria-label="Ravyt Digital — início">
-        <img src="/brand/ravyt-logo-high-contrast.webp" alt="Ravyt Digital" width={900} height={300} />
-      </a>
-      <button className="rv-menu-button" type="button" aria-expanded={open} aria-controls="home-menu" onClick={() => setOpen(!open)}>
-        {open ? 'Fechar ×' : 'Menu ☰'}
-      </button>
-      <nav id="home-menu" className={open ? 'is-open' : ''} aria-label="Menu principal">
-        {links.map(([text, href]) => <a key={href} href={href} onClick={() => setOpen(false)}>{text}</a>)}
-        <QuoteLink className="rv-nav-cta" onClick={() => setOpen(false)} />
-      </nav>
-    </div>
-  </header>;
+  return (
+    <header
+      className="brand-header"
+      onKeyDown={(e) => {
+        if (e.key === 'Escape') setOpen(false);
+      }}
+    >
+      <div className="frame">
+        <a className="brand-home" href={homePath} aria-label="Ravyt Digital — início">
+          <img src="/brand/ravyt-logo-2026.webp" width="875" height="235" alt="Ravyt Digital" />
+        </a>
+        <nav id="home-menu" className={open ? 'expanded' : ''} aria-label="Menu principal">
+          {links.map(([label, url]) => (
+            <a key={url} href={url} onClick={() => setOpen(false)}>
+              {label}
+            </a>
+          ))}
+        </nav>
+        <a className="nav-contact" href={contactHref} data-quote-cta onClick={() => setOpen(false)}>
+          Solicitar orçamento <span aria-hidden="true">↗</span>
+        </a>
+        <button
+          type="button"
+          aria-label={open ? 'Fechar menu' : 'Abrir menu'}
+          aria-expanded={open}
+          aria-controls="home-menu"
+          onClick={() => setOpen(!open)}
+        >
+          {open ? (
+            '×'
+          ) : (
+            <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" strokeWidth="2">
+              <path d="M2 5h20M2 12h20M2 19h20" />
+            </svg>
+          )}
+        </button>
+      </div>
+    </header>
+  );
 }

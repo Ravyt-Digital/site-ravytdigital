@@ -1,13 +1,17 @@
 export const websitePath = '/site-profissional';
 export const quotePath = '/proposta';
+export const homePath = '/';
+export const projectsHref = '/#projetos';
+export const contactHref = '/#contato';
 export const estimateId = 'simular-site';
 export const estimateHref = '/#' + estimateId;
 
 export const agencyTitle = 'Sites para Arquitetos e Engenheiros | Ravyt Digital';
-export const agencyDescription = 'Criação de sites para arquitetos e engenheiros em todo o Brasil. Apresente projetos, obras e serviços em um site profissional e simule seu orçamento.';
+export const agencyDescription = 'A Ravyt Digital, de Teresina (PI), cria sites e aplicativos para arquitetos e engenheiros em todo o Brasil. Veja projetos e simule seu orçamento.';
 
 export const projectTypes = [
   {id: 'site', label: 'Criação ou reformulação de site'},
+  {id: 'aplicativo', label: 'Desenvolvimento de aplicativo'},
   {id: 'nao-sei', label: 'Preciso de orientação'},
 ] as const;
 

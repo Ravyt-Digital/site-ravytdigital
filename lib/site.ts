@@ -1,3 +1,2 @@
-export const SITE_URL = "https://ravytdigital.com";
-export const WWW_SITE_URL = "https://www.ravytdigital.com";
-
+export const SITE_URL = "https://www.ravyt.digital";
+export const WWW_SITE_URL = SITE_URL;

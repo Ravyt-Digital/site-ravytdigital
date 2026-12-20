@@ -18,7 +18,7 @@ export default async function ProposalPage({searchParams}: {searchParams: Promis
     <section className="rv-section shell rd-split rd-form-page">
       <div>
         <h1>Solicite um <em>orçamento</em></h1>
-        <p>Conte quais serviços, projetos ou obras você precisa apresentar no site. A Ravyt avalia o escopo e responde pelo contato informado.</p>
+        <p>Conte o que você precisa apresentar no site ou resolver com o aplicativo. A Ravyt avalia o escopo e responde pelo contato informado.</p>
         {segment && <p>{segment.briefing}</p>}
       </div>
       <ProposalForm initialType={type} segment={segment ? segmento : undefined} />

@@ -7,8 +7,8 @@ let html;const home=async()=>html??=(await(await request('/')).text());
 test('home positions the agency for architecture and engineering and presents the estimator',async()=>{
  const h=await home(),v=visible(h);assert.equal((await request('/')).status,200);assert.equal((v.match(/<h1[ >]/g)||[]).length,1);
  for(const id of ['inicio','servicos','arquitetura','engenharia','simular-site','perguntas','projetos','como-funciona','contato','guias'])assert.ok(v.includes('id="'+id+'"'),id);
- for(const text of ['Criação de sites','Blogs e portais em WordPress','Simulador de orçamento','Qual é a estrutura do seu site?','todo o Brasil','Nina Valença Arquitetura','Vértice Norte Engenharia','Projeto conceitual','Blog ou portal'])assert.ok(v.includes(text),text);
- assert.doesNotMatch(v,/R\$\s*0,00|Ananda Oliveira|Capoeira Haute-Savoie|CEREST|aplicativos?|lojas? virtu(?:al|ais)/i);
+ for(const text of ['Criação de sites','Aplicativos','perdendo clientes','Teresina, Piauí','Qual é a sua área de atuação?','Simulador de orçamento','Qual é a estrutura do seu site?','todo o Brasil','Nina Valença Arquitetura','Vértice Norte Engenharia','Projetos conceituais','Blog ou portal'])assert.ok(v.includes(text),text);
+ assert.doesNotMatch(v,/R\$\s*0,00|Ananda Oliveira|Capoeira Haute-Savoie|CEREST|lojas? virtu(?:al|ais)/i);
  assert.doesNotMatch(v,/projeto-antonia-moreira|francisca-antonia-neuro|\/projects\/antonia-moreira/);
  assert.doesNotMatch(h,/id="clientes"|Quem já trabalhou|depoimentos|\/testimonials\//i);
  assert.doesNotMatch(v,/59,90|Cartão NFC|domínio grátis|Google Meu Negócio|data-plan-click|href="\/#planos"/);
@@ -17,7 +17,7 @@ test('home positions the agency for architecture and engineering and presents th
 test('old diagnostic and contact URLs lead to the quote form; retired content keeps Gone semantics',async()=>{
  for(const path of ['/contato','/diagnostico','/diagnosticos','/en/diagnostico','/fr/diagnostico']){const r=await request(path);assert.equal(r.status,301);assert.equal(r.headers.get('location'),'https://ravytdigital.com/proposta');}
  for(const [path,id]of [['/politica-de-privacidade','privacidade'],['/politica-de-cookies','cookies'],['/termos','termos']]){const r=await request(path);assert.equal(r.status,301);assert.equal(new URL(r.headers.get('location')).hash,'#'+id);}
- for(const path of ['/seo','/cases','/sobre','/fr/seo','/google-meu-negocio','/blog/antigo','/aplicativos','/criacao-de-aplicativos','/blog/site-ou-aplicativo','/recursos/checklist-presenca-google']){const r=await request(path);assert.equal(r.status,410,path);assert.equal(r.headers.get('x-robots-tag'),'noindex');}
+ for(const path of ['/seo','/cases','/sobre','/fr/seo','/google-meu-negocio','/blog/antigo','/blog/site-ou-aplicativo','/recursos/checklist-presenca-google']){const r=await request(path);assert.equal(r.status,410,path);assert.equal(r.headers.get('x-robots-tag'),'noindex');}
  assert.equal((await request('/inexistente')).status,404);
 });
 test('local brand assets, legal dialogs and responsive safeguards remain available on both pages',async()=>{
@@ -29,9 +29,14 @@ test('domain upgrades preserve campaigns and HTML remains revalidated',async()=>
  assert.equal((await request('/')).headers.get('cache-control'),'no-cache, max-age=0, must-revalidate');
 });
 
-test('quote buttons lead to the home estimator for websites only',async()=>{
+test('quote buttons lead to a working home contact or estimate destination',async()=>{
  const h=visible(await home());
- assert.doesNotMatch(h,/href="https:\/\/wa\.me\//);
+ assert.ok(h.includes('href="https://wa.me/5588996777332"'));
+ assert.equal((h.split('id="perguntas"')[1].split('</section>')[0].match(/<details[ >]/g)||[]).length,11);
+ assert.doesNotMatch(h, /<details[^>]+open/);
+ for(const path of ['/aplicativos','/criacao-de-aplicativos']){
+ const response=await request(path);assert.equal(response.status,301);assert.equal(new URL(response.headers.get('location')).pathname,'/desenvolvimento-de-aplicativos-em-teresina');
+ }
  const categories=[...h.matchAll(/name="site-estimate-category"[^>]* value="([^"]+)"/g)].map(([,value])=>value);
  assert.deepEqual(categories,['site','special']);
  for(const [legacyPath,destination] of [['/?projeto=aplicativo&utm_source=old','/?utm_source=old'],['/proposta?projeto=site-e-aplicativo','/proposta']]){
@@ -45,15 +50,14 @@ test('quote buttons lead to the home estimator for websites only',async()=>{
   assert.ok(links.length>0,path);
   for(const [,href] of links) {
     const target=new URL(href,'https://ravytdigital.com');
-    assert.equal(target.pathname,'/',path);
-    assert.equal(target.hash,'#simular-site',path);
+    assert.ok(['/#simular-site','/#contato','/criacao-de-sites-para-arquitetos','/criacao-de-sites-para-engenheiros','/desenvolvimento-de-aplicativos-em-teresina'].includes(target.pathname+target.hash),href);
     assert.equal(target.search,'',path);
   }
  }
  const form=visible(await(await request('/proposta?projeto=site')).text());
  assert.ok(form.includes('value="site" selected'));
  assert.match(form,/Enviar pedido de orçamento/);
- assert.doesNotMatch(form,/R\$|name="plan"|Site Essencial|Google Meu Negócio|aplicativo/i);
+ assert.doesNotMatch(form,/R\$|name="plan"|Site Essencial|Google Meu Negócio/i);
  const legacy=await request('/proposta?plano=profissional&segmento=arquitetura&utm_source=old');
  assert.equal(legacy.status,301);
  const target=new URL(legacy.headers.get('location'));
@@ -70,7 +74,7 @@ test('proposal submissions require same origin and consent, preserve attribution
  assert.equal((await send(fields,'https://example.com')).status,403);
  assert.equal((await send({...fields,consent:''})).status,400);
  assert.equal((await send({...fields,contact:'incompleto'})).status,400);
- for(const projectType of ['invalido','aplicativo','site-e-aplicativo']){
+ for(const projectType of ['invalido','site-e-aplicativo']){
   assert.equal((await send({...fields,projectType,plan:'profissional'})).status,400);
  }
  const first=await send(fields), second=await send(fields);
@@ -81,5 +85,8 @@ test('proposal submissions require same origin and consent, preserve attribution
  assert.equal(niche.status,201); assert.equal(records.get(nicheId)[7],'site');
  assert.equal(records.get(nicheId)[6],'Página de origem: Arquitetura e interiores\n\n'+fields.description);
  assert.equal([...records.values()][0][6],fields.description);
+ const appId='382317da-11e4-4b00-8f91-13695b3c6c20';
+ assert.equal((await send({...fields,requestId:appId,projectType:'aplicativo'})).status,201);
+ assert.equal(records.get(appId)[7],'aplicativo');
 
 });
