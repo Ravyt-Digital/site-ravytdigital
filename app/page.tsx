@@ -1,6 +1,5 @@
 import HomeNavigation from '@/components/HomeNavigation';
 import SiteFooter from '@/components/SiteFooter';
-import PortfolioGallery from '@/components/PortfolioGallery';
 import SiteEstimate from '@/components/SiteEstimate';
 import LeadSteps from '@/components/LeadSteps';
 import StructuredData from '@/components/StructuredData';
@@ -8,9 +7,8 @@ import { webpage, pageMetadata } from '@/lib/seo';
 import { SITE_URL } from '@/lib/site';
 import { agencyTitle, agencyDescription } from '@/lib/services';
 import { websiteService } from '@/lib/structured-data';
-import { homeContent } from '@/lib/home-content';
 import { rates } from '@/lib/site-estimate';
-import { HeroPhoto, Mockup, AppDemo, whatsapp } from '@/components/Showcase';
+import { AppDemo, whatsapp } from '@/components/Showcase';
 
 const homeMeta = pageMetadata('/', agencyTitle, agencyDescription);
 const shareImage = SITE_URL + '/brand/ravyt-sites-profissionais.webp';
@@ -140,11 +138,9 @@ export default function Home() {
                 Criamos sites para empresas e profissionais de todo o Brasil. Apresente seus serviços e facilite o pedido de orçamento pelo WhatsApp.
               </p>
               <CTA />
-              <a className="underline-link" href="#projetos">
-                Ver projetos <span aria-hidden="true">↗</span>
-              </a>
+              
             </div>
-            <HeroPhoto />
+            <div className="benefits"><div><h3>Seu negócio na internet</h3><p>Apresente seus serviços, facilite o contato e receba pedidos de orçamento em um endereço próprio.</p></div><div><h3>Atendimento nacional</h3><p>Sites profissionais para empresas e profissionais de todo o Brasil.</p></div></div>
           </div>
         </section>
 
@@ -242,7 +238,7 @@ export default function Home() {
               </div>
               <CTA />
             </div>
-            <Mockup item={homeContent.projects[0]} />
+            <div className="benefits"><div><h3>Seu site sempre disponível</h3><p>Informações claras sobre seus serviços e canais de contato, mesmo fora do horário de atendimento.</p></div></div>
           </div>
         </section>
 
@@ -288,17 +284,6 @@ export default function Home() {
           </div>
         </section>
 
-        <section id="projetos">
-          <div className="frame">
-            <h2>Veja exemplos de sites que criamos.</h2>
-            <p>Explore dois modelos e veja como apresentar serviços e trabalhos anteriores.</p>
-            <PortfolioGallery />
-            <div className="action-line">
-              <p>Projetos conceituais desenvolvidos pela Ravyt Digital.</p>
-              <CTA>Quero um site como esses</CTA>
-            </div>
-          </div>
-        </section>
 
         <section className="night">
           <div className="frame two">
@@ -319,7 +304,7 @@ export default function Home() {
               </thead>
               <tbody>
                 {[
-                  ['Publicações dispersas', 'Portfólio organizado'],
+                  ['Publicações dispersas', 'Informações organizadas'],
                   ['Dependência do algoritmo', 'Endereço próprio'],
                   ['Informações resumidas', 'Serviços detalhados'],
                   ['Conversas pelo direct', 'Pedidos de orçamento personalizados'],
