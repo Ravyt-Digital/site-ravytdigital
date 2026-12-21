@@ -7,7 +7,6 @@ const links = [
   ['Início', '/'],
   ['Sites', websitePath],
   ['Aplicativos', '/#aplicativos'],
-  ['Projetos', '/#projetos'],
   ['Blog', 'https://blog.ravytdigital.com/'],
 ];
 export default function HomeNavigation({ sitesHref = websitePath }: { sitesHref?: string }) {
