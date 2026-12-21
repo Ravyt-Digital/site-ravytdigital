@@ -10,7 +10,7 @@ const links = [
   ['Projetos', '/#projetos'],
   ['Blog', 'https://blog.ravytdigital.com/'],
 ];
-export default function HomeNavigation() {
+export default function HomeNavigation({ sitesHref = websitePath }: { sitesHref?: string }) {
   const [open, setOpen] = useState(false);
   return (
     <header
@@ -25,7 +25,7 @@ export default function HomeNavigation() {
         </a>
         <nav id="home-menu" className={open ? 'expanded' : ''} aria-label="Menu principal">
           {links.map(([label, url]) => (
-            <a key={url} href={url} onClick={() => setOpen(false)}>
+            <a key={url} href={url === websitePath ? sitesHref : url} onClick={() => setOpen(false)}>
               {label}
             </a>
           ))}

@@ -72,26 +72,29 @@ export function Mockup({ item }: { item: (typeof homeContent.projects)[number] }
     </div>
   );
 }
-export function AppDemo() {
+export function AppDemo({ general = false }: { general?: boolean }) {
+  const tasks = general
+    ? ['Confirmar pedido', 'Separar documentos', 'Enviar proposta']
+    : ['Revisar projeto', 'Registrar vistoria', 'Enviar relatório'];
   return (
     <div
       className="app-demo"
       role="img"
-      aria-label="Exemplo de aplicativo de gestão de obras, com progresso, vistorias e tarefas"
+      aria-label={general ? 'Exemplo de aplicativo para acompanhar pedidos e tarefas' : 'Exemplo de aplicativo de gestão de obras, com progresso, vistorias e tarefas'}
     >
       <div className="app-device">
         <div className="app-top">
           9:41 <i /> ▮▮▮
         </div>
-        <b>Minhas obras</b>
-        <Photo />
-        <strong>Residência Ipê</strong>
+        <b>{general ? 'Meus pedidos' : 'Minhas obras'}</b>
+        {!general && <Photo />}
+        <strong>{general ? 'Pedido nº 1042' : 'Residência Ipê'}</strong>
         <div className="app-line">
           Execução <b>65%</b>
         </div>
         <div className="app-bar" />
         <strong>Tarefas de hoje</strong>
-        {['Revisar projeto', 'Registrar vistoria', 'Enviar relatório'].map((a, i) => (
+        {tasks.map((a, i) => (
           <div key={a} className="app-task">
             <i>{!i ? '✓' : ''}</i>
             {a}

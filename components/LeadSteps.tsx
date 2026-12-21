@@ -5,8 +5,8 @@ import { readReferral } from '@/lib/referral';
 import { whatsapp } from './Showcase';
 
 const steps = [
-  ['Qual é a sua área de atuação?', 'Engenharia', 'Arquitetura', 'Engenharia e arquitetura', 'Outra'],
-  ['Como você trabalha?', 'Sou profissional autônomo', 'Tenho um escritório', 'Represento uma empresa'],
+  ['Qual é a sua área de atuação?'],
+  ['Como você trabalha?', 'Sou profissional autônomo', 'Tenho um negócio próprio', 'Represento uma empresa ou equipe'],
   [
     'O que você precisa?',
     'Criar meu primeiro site',
@@ -56,7 +56,7 @@ export default function LeadSteps() {
     e.preventDefault();
     if (locked.current) return;
     if (!answers[index].trim())
-      return warn(index === 4 ? 'Digite seu nome.' : last ? 'Digite seu WhatsApp.' : 'Escolha uma opção.');
+      return warn(index === 4 ? 'Digite seu nome.' : last ? 'Digite seu WhatsApp.' : index === 0 ? 'Informe sua área de atuação.' : 'Escolha uma opção.');
     if (!last) return next(index + 1);
     const [area, role, need, when, name, contact] = answers;
     if (!/^[1-9]\d[2-9]\d{7,8}$/.test(contact.replace(/\D/g, ''))) return warn('Confira seu WhatsApp com DDD.');
@@ -76,7 +76,7 @@ export default function LeadSteps() {
           kind: 'proposta',
           requestId: request.current,
           consent: 'sim',
-          business: area + ' — ' + role,
+          business: area.trim() + ' — ' + role,
           projectType: need === steps[2][3] ? 'aplicativo' : need === steps[2][4] ? 'nao-sei' : 'site',
           description: need + '. Início: ' + when + '.',
           campaign: readUtms(),
@@ -134,10 +134,10 @@ export default function LeadSteps() {
             className="lead-input"
             aria-labelledby="step-title"
             type={last ? 'tel' : 'text'}
-            autoComplete={last ? 'tel-national' : 'name'}
+            autoComplete={last ? 'tel-national' : index === 0 ? 'off' : 'name'}
             required
-            maxLength={last ? 22 : 100}
-            placeholder={last ? '(00) 00000-0000' : 'Digite seu nome'}
+            maxLength={last ? 22 : index === 0 ? 90 : 100}
+            placeholder={last ? '(00) 00000-0000' : index === 0 ? 'Ex.: comércio, serviços ou educação' : 'Digite seu nome'}
             value={answers[index]}
             onChange={(e) => update(last ? mask(e.target.value) : e.target.value)}
           />

@@ -1,6 +1,6 @@
 import { homePath, projectsHref, contactHref } from '@/lib/services';
 import { whatsapp, WhatsIcon } from './Showcase';
-export default function SiteFooter() {
+export default function SiteFooter({ general = false }: { general?: boolean }) {
   return (
     <footer className="brand-footer">
       <a
@@ -25,7 +25,7 @@ export default function SiteFooter() {
                 loading="lazy"
               />
             </a>
-            <p>Sites e aplicativos para engenheiros e arquitetos.</p>
+            <p>{general ? 'Sites e aplicativos para empresas e profissionais.' : 'Sites e aplicativos para engenheiros e arquitetos.'}</p>
             <p>
               Teresina, Piauí
               <br />
@@ -34,7 +34,7 @@ export default function SiteFooter() {
           </div>
           <div>
             <strong>Soluções</strong>
-            <a href="/site-profissional">Criação de sites</a>
+            <a href="/site-profissional">{general ? 'Valores e escopo dos sites' : 'Criação de sites'}</a>
             <a href="/desenvolvimento-de-aplicativos-em-teresina">Desenvolvimento de aplicativos</a>
             <a href={contactHref}>Reformulação de sites</a>
             <a href="/criacao-de-sites-em-teresina">Criação de sites em Teresina</a>
@@ -139,8 +139,8 @@ export default function SiteFooter() {
               <p className="dg-legal-date">Atualizados em 14 de novembro de 2026.</p>
               <h2>Finalidade do site</h2>
               <p>
-                Este site apresenta os serviços de criação de sites e aplicativos da Ravyt Digital para arquitetos
-                e engenheiros e recebe solicitações de orçamento pelo formulário ou pelo WhatsApp.
+                Este site apresenta os serviços de criação de sites e aplicativos da Ravyt Digital para{' '}
+                {general ? 'empresas e profissionais' : 'arquitetos e engenheiros'} e recebe solicitações de orçamento pelo formulário ou pelo WhatsApp.
               </p>
               <h2>Limites e responsabilidades</h2>
               <p>

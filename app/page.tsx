@@ -4,21 +4,33 @@ import PortfolioGallery from '@/components/PortfolioGallery';
 import SiteEstimate from '@/components/SiteEstimate';
 import LeadSteps from '@/components/LeadSteps';
 import StructuredData from '@/components/StructuredData';
-import { webpage } from '@/lib/seo';
+import { webpage, pageMetadata } from '@/lib/seo';
+import { SITE_URL } from '@/lib/site';
 import { agencyTitle, agencyDescription } from '@/lib/services';
 import { websiteService } from '@/lib/structured-data';
 import { homeContent } from '@/lib/home-content';
 import { rates } from '@/lib/site-estimate';
-import { HeroPhoto, Photo, Mockup, AppDemo, whatsapp } from '@/components/Showcase';
+import { HeroPhoto, Mockup, AppDemo, whatsapp } from '@/components/Showcase';
+
+const homeMeta = pageMetadata('/', agencyTitle, agencyDescription);
+const shareImage = SITE_URL + '/brand/ravyt-sites-profissionais.webp';
+export const metadata = {
+  ...homeMeta,
+  openGraph: {
+    ...homeMeta.openGraph,
+    images: [{ url: shareImage, width: 1200, height: 630, alt: agencyTitle }],
+  },
+  twitter: { ...homeMeta.twitter, images: [shareImage] },
+};
 
 const faqs = [
   [
     'Trabalho sozinho. Vale a pena ter um site?',
-    'Sim. Você pode apresentar seus serviços profissionalmente mesmo sem possuir um escritório físico ou uma grande equipe.',
+    'Sim. Você pode apresentar seus serviços profissionalmente mesmo trabalhando por conta própria.',
   ],
   [
-    'Tenho poucos projetos. Posso criar meu site?',
-    'Sim. Podemos destacar sua formação, especialidades, serviços e os trabalhos que você já realizou.',
+    'Ainda não tenho portfólio. Posso criar meu site?',
+    'Sim. Podemos começar pelos seus serviços, pela forma como você trabalha e pelas dúvidas mais comuns dos seus clientes.',
   ],
   ['Já tenho um site. Vocês podem melhorá-lo?', 'Sim. Também trabalhamos com a reformulação de sites existentes.'],
   ['Preciso entender de tecnologia?', 'Não. Você nos apresenta seu negócio e nós cuidamos da parte técnica.'],
@@ -41,8 +53,8 @@ const faqs = [
     'Preparamos seu site para ser encontrado pelos mecanismos de busca. A posição nos resultados depende de diversos fatores.',
   ],
   [
-    'Posso atualizar meu portfólio sozinho?',
-    'Depende da estrutura do site. Se quiser publicar projetos por conta própria, avise no orçamento para avaliarmos uma opção com painel de edição.',
+    'Posso atualizar o site por conta própria?',
+    'Depende da estrutura do site. Se quiser editar textos ou publicar fotos, avise no orçamento para avaliarmos uma opção com painel de edição.',
   ],
   [
     'Terei suporte após a entrega?',
@@ -56,7 +68,7 @@ const faqs = [
 const pains = [
   [
     'Depende de indicações para conseguir novos clientes?',
-    'Quando ninguém indica, faltam novos projetos.',
+    'Quando as indicações diminuem, chegam menos pedidos de orçamento.',
     'M2 15l5-9 6 2m17 7-5-9-6 2M7 8l5 1 6-2 4 1 5 10-6 6-4 1-3-2M3 15l5 6 3-1 4 4m3-11-4 2c-3 1-4-2-2-4l3-3m3 5 8 7M8 21l2-3 3 2 2-1 3 3 2 1',
   ],
   [
@@ -65,34 +77,29 @@ const pains = [
     'M3 17 17 3h12v12L15 29 3 17Zm18-8a2 2 0 1 0 4 0 2 2 0 1 0-4 0',
   ],
   [
-    'Tem excelentes projetos que quase ninguém conhece?',
-    'Seus melhores trabalhos estão esquecidos na galeria do celular.',
+    'Seus clientes sempre fazem as mesmas perguntas?',
+    'Você perde tempo explicando no WhatsApp o que oferece, onde atende e como funciona.',
     'M3 7h23v21H3zM7 3h23v21M3 23l8-8 5 5 4-4 6 6M18 12a2 2 0 1 0 4 0 2 2 0 1 0-4 0',
   ],
   [
-    'Vê profissionais menos experientes conquistando mais visibilidade?',
-    'Você investiu anos na sua formação, mas sua presença na internet ainda não demonstra isso.',
+    'Seu cliente procura você no Google e encontra a concorrência?',
+    'Até quem recebeu uma indicação pode desistir se não encontrar uma forma de falar com você.',
     'M24 14a10 10 0 1 1-20 0 10 10 0 1 1 20 0Zm-3 7 9 9',
   ],
 ];
-const sectors = [
-  [
-    'engenharia',
-    'engenheiros',
-    'Mostre a competência técnica que existe por trás de cada obra.',
-    [
-      'Projetos estruturais e complementares',
-      'Obras executadas',
-      'Laudos e perícias',
-      'Especialidades e qualificações',
-    ],
-  ],
-  [
-    'arquitetura',
-    'arquitetos',
-    'Faça seu futuro cliente imaginar o próprio projeto com você.',
-    ['Portfólio de projetos', 'Arquitetura e interiores', 'Antes e depois', 'Processo criativo'],
-  ],
+const options = [
+  {
+    title: 'Meu primeiro site',
+    description: 'Reúna em um só lugar o que seus clientes precisam saber para contratar você.',
+    items: ['Apresentação do negócio', 'Serviços e áreas de atendimento', 'Fotos e exemplos do seu trabalho', 'Contato pelo WhatsApp'],
+    action: 'Quero criar meu site',
+  },
+  {
+    title: 'Reformulação de site',
+    description: 'Atualize um site que ficou difícil de usar ou já não representa o que você oferece.',
+    items: ['Revisão das páginas atuais', 'Organização das informações', 'Navegação pelo celular', 'Acesso fácil ao orçamento'],
+    action: 'Quero renovar meu site',
+  },
 ] as const;
 function CTA({
   children = 'Quero meu site profissional',
@@ -111,7 +118,7 @@ function CTA({
 export default function Home() {
   return (
     <>
-      <HomeNavigation />
+      <HomeNavigation sitesHref="#servicos" />
       <StructuredData
         data={{
           '@context': 'https://schema.org',
@@ -123,19 +130,14 @@ export default function Home() {
           <div className="frame intro-grid">
             <div className="intro-copy">
               <h1>
-                <span className="kicker">
-                  Criação de sites para
-                  <br />
-                  engenheiros e arquitetos
-                </span>
+                <span className="kicker">Criação de sites profissionais</span>{' '}
                 Você pode estar
                 <br /> <span className="orange">perdendo clientes</span>
                 <br /> por não ter um
                 <br /> site profissional.
               </h1>
               <p>
-                Mostre seus projetos, transmita confiança e dê aos seus futuros clientes motivos para escolher
-                você.
+                Criamos sites para empresas e profissionais de todo o Brasil. Apresente seus serviços e facilite o pedido de orçamento pelo WhatsApp.
               </p>
               <CTA />
               <a className="underline-link" href="#projetos">
@@ -220,14 +222,13 @@ export default function Home() {
                 Tenha um site que trabalhe por você <span className="orange">24 horas por dia.</span>
               </h2>
               <p>
-                Enquanto você está na obra, em uma reunião ou desenvolvendo um projeto, seu site pode apresentar
-                seus serviços e receber pedidos de orçamento.
+                Mesmo quando você está atendendo outro cliente, quem chega ao site pode conhecer seus serviços, tirar dúvidas e pedir um orçamento.
               </p>
               <div className="benefits">
                 {[
                   ['Mais autoridade', 'Mostre sua experiência e suas qualificações.'],
                   ['Mais visibilidade', 'Tenha a oportunidade de ser encontrado no Google.'],
-                  ['Mais credibilidade', 'Apresente seus projetos e obras realizadas.'],
+                  ['Mais credibilidade', 'Mostre exemplos do seu trabalho e explique como é o atendimento.'],
                   [
                     'Contatos mais qualificados',
                     'Receba pedidos de orçamento com informações sobre o que o cliente precisa.',
@@ -247,19 +248,18 @@ export default function Home() {
 
         <section>
           <div className="frame">
-            <h2>Entendemos o que seu cliente precisa ver antes de contratar você.</h2>
+            <h2>Você precisa criar um site ou renovar o que já tem?</h2>
             <div className="portfolio-grid">
-              {sectors.map(([id, label, desc, items]) => (
-                <article key={id} id={id}>
-                  <Photo arch={id === 'arquitetura'} />
-                  <h3>Para {label}</h3>
-                  <p>{desc}</p>
+              {options.map(({ title, description, items, action }) => (
+                <article key={title}>
+                  <h3>{title}</h3>
+                  <p>{description}</p>
                   <ul>
                     {items.map((t) => (
                       <li key={t}>{t}</li>
                     ))}
                   </ul>
-                  <CTA href={'/criacao-de-sites-para-' + label}>{'Quero um site de ' + id}</CTA>
+                  <CTA>{action}</CTA>
                 </article>
               ))}
             </div>
@@ -279,11 +279,10 @@ export default function Home() {
             </div>
             <div className="chats">
               <p>Imagine receber esta mensagem:</p>
-              <blockquote>Quanto custa um projeto?</blockquote>
+              <blockquote>Quanto custa?</blockquote>
               <p>Agora imagine receber esta:</p>
               <blockquote>
-                Olá! Conheci seus projetos pelo site. Tenho um terreno de 300 m² e pretendo construir uma casa de
-                dois pavimentos. Gostaria de solicitar uma proposta.
+                Olá! Vi no site que vocês atendem empresas. Preciso de atendimento mensal para duas unidades a partir de março. Podem me enviar uma proposta?
               </blockquote>
             </div>
           </div>
@@ -291,8 +290,8 @@ export default function Home() {
 
         <section id="projetos">
           <div className="frame">
-            <h2>Seu trabalho merece uma apresentação à altura.</h2>
-            <p>Veja como seus projetos podem ser apresentados na internet.</p>
+            <h2>Veja exemplos de sites que criamos.</h2>
+            <p>Explore dois modelos e veja como apresentar serviços e trabalhos anteriores.</p>
             <PortfolioGallery />
             <div className="action-line">
               <p>Projetos conceituais desenvolvidos pela Ravyt Digital.</p>
@@ -306,10 +305,9 @@ export default function Home() {
             <div>
               <h2>Tenho Instagram. Ainda preciso de um site?</h2>
               <p>
-                Seu Instagram desperta interesse. Seu site ajuda a transformar esse interesse em uma oportunidade
-                de negócio.
+                Uma publicação desperta o interesse. No site, o cliente encontra seus serviços, vê exemplos e pede um orçamento sem precisar procurar entre os posts.
               </p>
-              <p>Imagine o potencial dos dois trabalhando juntos.</p>
+              <p>Você pode colocar o link do site na bio e levar o cliente direto ao que ele procura.</p>
               <CTA />
             </div>
             <table>
@@ -354,7 +352,7 @@ export default function Home() {
               ))}
             </ol>
             <div className="action-line">
-              <p>Você cuida dos seus projetos. Nós cuidamos do seu site.</p>
+              <p>Você cuida do seu negócio. Nós cuidamos do seu site.</p>
               <CTA>Quero começar</CTA>
             </div>
           </div>
@@ -363,8 +361,8 @@ export default function Home() {
         <section className="night" id="investimento">
           <div className="frame two">
             <div>
-              <h2>Quanto você ganha com um único projeto?</h2>
-              <p>Compare esse valor com o investimento para ter um site profissional.</p>
+              <h2>Quanto custa criar um site profissional?</h2>
+              <p>Escolha quantas páginas precisa e simule o valor do seu site.</p>
               <p>Sites a partir de</p>
               <strong className="amount">R$ {rates.base}</strong>
               <p>Estrutura de uma página com até cinco seções.</p>
@@ -390,12 +388,12 @@ export default function Home() {
         <section id="aplicativos">
           <div className="frame two">
             <div>
-              <h2>Seu escritório ainda depende de planilhas e mensagens no WhatsApp para organizar tudo?</h2>
+              <h2>Sua equipe perde tempo procurando informações no WhatsApp?</h2>
               <p>Desenvolvemos aplicativos personalizados para simplificar sua rotina.</p>
               <ul>
                 {[
-                  'Acompanhamento de obras',
-                  'Registro de vistorias',
+                  'Acompanhamento de pedidos',
+                  'Agenda de atendimentos',
                   'Gestão de documentos',
                   'Comunicação com clientes',
                   'Controle de tarefas',
@@ -404,11 +402,11 @@ export default function Home() {
                 ))}
               </ul>
               <p>
-                <b>Menos tempo procurando informações. Mais tempo para cuidar dos seus projetos.</b>
+                <b>Reúna pedidos, prazos e responsáveis em um só lugar.</b>
               </p>
               <CTA href="/desenvolvimento-de-aplicativos-em-teresina">Quero desenvolver um aplicativo</CTA>
             </div>
-            <AppDemo />
+            <AppDemo general />
           </div>
         </section>
 
@@ -434,17 +432,14 @@ export default function Home() {
         <section id="contato">
           <div className="frame two">
             <div>
-              <h2>Você investiu anos para construir sua reputação.</h2>
-              <p>Agora é hora de mostrar isso ao mercado.</p>
-              <p>Tenha um site que transmita a qualidade e o profissionalismo do seu trabalho.</p>
-              <h3>Vamos conversar?</h3>
-              <p>Responda algumas perguntas para entendermos o que você precisa.</p>
+              <h2>Vamos falar sobre o seu site?</h2>
+              <p>Conte o que seu negócio faz e o que você quer que o cliente encontre no site. A Ravyt entra em contato pelo WhatsApp para conversar sobre a proposta.</p>
             </div>
             <LeadSteps />
           </div>
         </section>
       </main>
-      <SiteFooter />
+      <SiteFooter general />
     </>
   );
 }

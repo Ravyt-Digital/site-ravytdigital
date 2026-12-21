@@ -6,8 +6,8 @@ export const contactHref = '/#contato';
 export const estimateId = 'simular-site';
 export const estimateHref = '/#' + estimateId;
 
-export const agencyTitle = 'Sites para Arquitetos e Engenheiros | Ravyt Digital';
-export const agencyDescription = 'A Ravyt Digital, de Teresina (PI), cria sites e aplicativos para arquitetos e engenheiros em todo o Brasil. Veja projetos e simule seu orçamento.';
+export const agencyTitle = 'Criação de Sites Profissionais | Ravyt Digital';
+export const agencyDescription = 'Criação e reformulação de sites para empresas e profissionais de todo o Brasil. Veja exemplos e simule seu orçamento com a Ravyt Digital, de Teresina (PI).';
 
 export const projectTypes = [
   {id: 'site', label: 'Criação ou reformulação de site'},

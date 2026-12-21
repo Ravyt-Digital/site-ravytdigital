@@ -5,11 +5,11 @@ export const website={'@type':'WebSite','@id':SITE_URL+'/#website',url:SITE_URL,
 export const websiteService = {
   '@type':'Service',
   '@id':SITE_URL+websitePath+'#service',
-  name:'Criação de sites para arquitetura e engenharia',
+  name:'Criação de sites profissionais',
   serviceType:'Criação e reformulação de sites institucionais e portfólios',
   description:agencyDescription,
   url:SITE_URL+websitePath,
-  audience:{'@type':'Audience',audienceType:'Arquitetos e engenheiros'},
+  audience:{'@type':'Audience',audienceType:'Empresas e profissionais autônomos'},
   provider:{'@id':SITE_URL+'/#organization'},
   areaServed:{'@type':'Country',name:'Brasil'},
 };

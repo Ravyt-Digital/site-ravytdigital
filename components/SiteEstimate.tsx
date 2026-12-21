@@ -34,9 +34,9 @@ function Choices({field, value, options, onChange}: {
 }
 
 function BriefPrompt({structure}: {structure: string}) {
-  if (structure === 'blog-site') return <>Quais páginas devem acompanhar o blog? Ex.: Serviços de engenharia, Obras e Contato.</>;
-  if (structure === 'wordpress') return <>Conte o que seu escritório quer publicar e quem vai atualizar informações sobre projetos, obras ou artigos.</>;
-  return <>Conte quais serviços, projetos ou obras o site precisa mostrar. Se já tiver um endereço ou referência, indique aqui.</>;
+  if (structure === 'blog-site') return <>Quais páginas devem acompanhar o blog? Por exemplo, Sobre, Serviços e Contato.</>;
+  if (structure === 'wordpress') return <>Conte o que sua equipe quer publicar e quem vai atualizar o conteúdo.</>;
+  return <>Conte quais serviços, produtos ou trabalhos o site precisa mostrar. Se já tiver um endereço ou referência, indique aqui.</>;
 }
 
 export default function SiteEstimate() {
@@ -163,10 +163,10 @@ export default function SiteEstimate() {
 
     {step?.key === 'structure' && <>
       {category === 'site' && <>
-        <p className="rd-estimate-note">Uma página pode reunir até cinco seções no mesmo endereço, como Escritório, Serviços, Projetos e Contato.</p>
+        <p className="rd-estimate-note">Uma página pode reunir até cinco seções no mesmo endereço, como Início, Sobre, Serviços, Dúvidas e Contato.</p>
         <details className="rd-estimate-details rd-estimate-page-guide">
-          <summary>Como contar páginas e projetos do portfólio</summary>
-          <p className="rd-estimate-note">Uma galeria com vários projetos ou obras pode ocupar uma única página. Se cada projeto tiver seu próprio endereço, fotos e descrição, conte cada página de projeto à parte. A Política de Privacidade e o aviso de cookies já estão incluídos.</p>
+          <summary>Como contar as páginas do site</summary>
+          <p className="rd-estimate-note">Uma galeria com várias fotos pode ocupar uma única página. Se cada serviço tiver um endereço próprio, conte uma página para cada um. A Política de Privacidade e o aviso de cookies já estão incluídos.</p>
         </details>
       </>}
       <div className={'rd-estimate-options'+(category === 'site' ? ' rd-estimate-pages' : '')} role="radiogroup" aria-labelledby="site-estimate-heading">

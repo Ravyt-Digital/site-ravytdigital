@@ -29,6 +29,15 @@ export default function PortfolioGallery() {
               </span>
               <span className="underline-link">Visualizar projeto →</span>
             </button>
+            {item.id === 'nina-valenca' ? (
+              <a className="underline-link" id="arquitetura" href="/criacao-de-sites-para-arquitetos">
+                Sites para arquitetos <span aria-hidden="true">↗</span>
+              </a>
+            ) : (
+              <a className="underline-link" id="engenharia" href="/criacao-de-sites-para-engenheiros">
+                Sites para engenheiros <span aria-hidden="true">↗</span>
+              </a>
+            )}
           </article>
         ))}
       </div>
