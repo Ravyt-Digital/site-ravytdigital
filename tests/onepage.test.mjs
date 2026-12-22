@@ -4,11 +4,22 @@ const env={ASSETS:{fetch:async()=>new Response('',{status:404})}},ctx={waitUntil
 const request=(path,headers={})=>worker.fetch(new Request('https://ravytdigital.com'+path,{headers}),env,ctx);
 const visible=s=>s.replace(/<script\b[\s\S]*?<\/script>/g,'').replace(/<style\b[\s\S]*?<\/style>/g,'');
 let html;const home=async()=>html??=(await(await request('/')).text());
-test('home offers professional websites nationwide and keeps portfolio links and the estimator',async()=>{
+test('home offers professional websites nationwide and keeps the estimator without sector portfolios',async()=>{
  const h=await home(),v=visible(h);assert.equal((await request('/')).status,200);assert.equal((v.match(/<h1[ >]/g)||[]).length,1);
- for(const id of ['inicio','servicos','arquitetura','engenharia','simular-site','perguntas','projetos','como-funciona','contato','guias'])assert.ok(v.includes('id="'+id+'"'),id);
- for(const text of ['Criação de sites','Aplicativos','perdendo clientes','Teresina, Piauí','Qual é a sua área de atuação?','Simulador de orçamento','Qual é a estrutura do seu site?','todo o Brasil','Nina Valença Arquitetura','Vértice Norte Engenharia','Projetos conceituais','Blog ou portal'])assert.ok(v.includes(text),text);
+ for(const id of ['inicio','servicos','aplicativos','simular-site','perguntas','como-funciona','contato','guias'])assert.ok(v.includes('id="'+id+'"'),id);
+ for(const text of ['Criação de sites','Aplicativos','perdendo clientes','Teresina, Piauí','Qual é a sua área de atuação?','Simulador de orçamento','Qual é a estrutura do seu site?','todo o Brasil','Blog ou portal'])assert.ok(v.includes(text),text);
  assert.match(v,/Criação de sites profissionais/);
+ assert.doesNotMatch(v,/Nina Valença|Vértice Norte|Projetos conceituais|id="(?:projetos|arquitetura|engenharia)"|href="[^"]*#projetos"|src="\/projects\//i);
+ assert.doesNotMatch(v,/href="\/criacao-de-sites-para-(?:arquitetos|engenheiros)/);
+ const logo = '/brand/ravyt-logo-high-contrast.webp';
+ for(const region of ['header','footer']){
+  const block=v.split('<'+region)[1]?.split('</'+region+'>')[0] || '';
+  assert.ok(block.includes('src="'+logo+'"'),region);
+ }
+ assert.ok(!existsSync('public/brand/ravyt-logo-2026.webp'));
+ const oldLogo=await request('/brand/ravyt-logo-2026.webp');
+ assert.equal(oldLogo.status,301);
+ assert.equal(oldLogo.headers.get('location'),'https://ravytdigital.com'+logo);
  assert.ok(v.includes('href="#servicos"'));
  assert.ok(h.includes('/brand/ravyt-sites-profissionais.webp'));
  assert.match(v,/empresas e profissionais de todo o Brasil/);

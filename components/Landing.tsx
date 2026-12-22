@@ -1,4 +1,5 @@
 import { projectsHref, contactHref, estimateHref } from '@/lib/services';
+import PortfolioGallery from './PortfolioGallery';
 import HomeNavigation from './HomeNavigation';
 import SiteFooter from './SiteFooter';
 import StructuredData from './StructuredData';
@@ -43,8 +44,8 @@ export default function Landing({ kind }: { kind: keyof typeof pages }) {
                 Solicitar orçamento <span>→</span>
               </a>
               {!app && (
-                <a className="underline-link" href={projectsHref}>
-                  Ver projetos ↗
+                <a className="underline-link" href={local ? projectsHref : '#projetos'}>
+                  {local ? 'Ver projetos' : 'Ver exemplo de site'} ↗
                 </a>
               )}
             </div>
@@ -65,6 +66,13 @@ export default function Landing({ kind }: { kind: keyof typeof pages }) {
             </ol>
           </div>
         </section>
+        {(kind === 'arquitetos' || kind === 'engenheiros') && (
+          <section id="projetos">
+            <div className="frame">
+              <PortfolioGallery projectId={kind === 'arquitetos' ? 'nina-valenca' : 'vertice-norte'} />
+            </div>
+          </section>
+        )}
         <section>
           <div className="frame two">
             <div>

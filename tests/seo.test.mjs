@@ -14,7 +14,7 @@ test('every indexable page has unique server-rendered metadata and a self canoni
 });
 test('sitemap, robots, structured data and meaningful legacy redirects agree with current routes',async()=>{
  const sitemap=await(await request('/sitemap.xml')).text(),robots=await(await request('/robots.txt')).text();assert.equal((sitemap.match(/<loc>/g)||[]).length,routes.length);for(const p of routes)assert.ok(sitemap.includes('<loc>'+origin+p+'</loc>'));assert.match(robots,/Disallow: \/api\//);assert.match(robots,/Allow: \//);assert.match(robots,/Sitemap: https:\/\/www.ravyt.digital\/sitemap.xml/);
- for(const p of routes){const h=await html(p);const data=[...h.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/gs)].map(m=>JSON.parse(m[1]));const nodes=data.flatMap(d=>d['@graph']||[d]);assert.ok(nodes.some(n=>n['@type']==='Organization'));assert.ok(nodes.some(n=>n['@type']==='WebSite'));assert.ok(!nodes.some(n=>n['@type']==='LocalBusiness'||n.aggregateRating));assert.ok(!nodes.some(n=>n.offers||n.price));if(p==='/'){assert.equal(nodes.filter(n=>n['@type']==='Service').length,1);}else if(serviceRoutes.includes(p)){const service=nodes.find(n=>n['@type']==='Service');assert.equal(service.url,origin+p);}else if(articleRoutes.includes(p)){assert.ok(nodes.some(n=>n['@type']==='Article'));const b=nodes.find(n=>n['@type']==='BreadcrumbList');assert.equal(b.itemListElement[1].item,origin+'/blog');assert.equal(b.itemListElement.at(-1).item,origin+p);}else if(p==='/blog'){assert.ok(nodes.some(n=>n['@type']==='CollectionPage'));}}
+ for(const p of routes){const h=await html(p);const data=[...h.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/gs)].map(m=>JSON.parse(m[1]));const nodes=data.flatMap(d=>d['@graph']||[d]);assert.ok(nodes.some(n=>n['@type']==='Organization' && n.logo?.url===origin+'/brand/ravyt-logo-high-contrast.webp'));assert.ok(nodes.some(n=>n['@type']==='WebSite'));assert.ok(!nodes.some(n=>n['@type']==='LocalBusiness'||n.aggregateRating));assert.ok(!nodes.some(n=>n.offers||n.price));if(p==='/'){assert.equal(nodes.filter(n=>n['@type']==='Service').length,1);}else if(serviceRoutes.includes(p)){const service=nodes.find(n=>n['@type']==='Service');assert.equal(service.url,origin+p);}else if(articleRoutes.includes(p)){assert.ok(nodes.some(n=>n['@type']==='Article'));const b=nodes.find(n=>n['@type']==='BreadcrumbList');assert.equal(b.itemListElement[1].item,origin+'/blog');assert.equal(b.itemListElement.at(-1).item,origin+p);}else if(p==='/blog'){assert.ok(nodes.some(n=>n['@type']==='CollectionPage'));}}
 
  for(const [oldPath,target] of [
   ['/sites','/site-profissional'],
@@ -33,7 +33,12 @@ test('sitemap, robots, structured data and meaningful legacy redirects agree wit
 
 });
 test('all rendered internal links, fragment targets and images resolve; the blog is external',async()=>{
- const home=visible(await html('/'));for(const p of routes.slice(1))assert.ok(home.includes('href="'+p+'"'),p);
+ const home=visible(await html('/'));
+ const services=visible(await html('/site-profissional'));
+ for(const p of routes.slice(1)){
+  if(p.startsWith('/criacao-de-sites-para-')) assert.ok(services.includes('href="'+p+'#projetos"'),p);
+  else assert.ok(home.includes('href="'+p+'"'),p);
+ }
  assert.ok(home.includes('href="https://blog.ravytdigital.com/"'));
  for(const path of routes){const h=visible(await html(path));for(const [,href]of h.matchAll(/<a\b[^>]*href="([^"]+)"/g)){if(!href.startsWith('/')&&!href.startsWith('#'))continue;const u=new URL(href,origin+path);const target=visible(await html(u.pathname));assert.equal((await request(u.pathname)).status,200,path+' -> '+href);if(u.hash)assert.ok(target.includes('id="'+u.hash.slice(1)+'"'),path+' -> '+href);}
  for(const [tag,src]of [...h.matchAll(/(<img\b[^>]*src="([^"]+)"[^>]*>)/g)].map(m=>[m[1],m[2]])){assert.ok(existsSync('public'+src),src);assert.match(tag,/width="\d+"/);assert.match(tag,/height="\d+"/);}}
@@ -57,17 +62,23 @@ test('analytics accepts only documented events and never stores injected fields 
  assert.equal((await request('/api/analytics',{method:'POST',headers:{origin:'https://foreign.example'},body:'{}'})).status,403);
 });
 
-test('old segment addresses consolidate on the home sections without losing campaign attribution',async()=>{
+test('old segment addresses lead to the corresponding service pages without losing campaign attribution',async()=>{
  const guide=routes.at(-1);
+ const examples=['Nina Valença Arquitetura','Vértice Norte Engenharia'];
  const sitemap=await(await request('/sitemap.xml')).text();
  for(const [index,id] of ['arquitetura','engenharia'].entries()){
+  const destination=['/criacao-de-sites-para-arquitetos','/criacao-de-sites-para-engenheiros'][index];
   const path=verticals[index], proposal='/proposta?projeto=site&segmento='+id;
   for (const variant of [path,'/fr'+path+'/']){
    const response=await request(variant+'?utm_source=old&ref=partner&lang=pt');
    assert.equal(response.status,301);
-   assert.equal(response.headers.get('location'),origin+'/?utm_source=old&ref=partner#'+id);
+   assert.equal(response.headers.get('location'),origin+destination+'?utm_source=old&ref=partner');
   }
-  assert.ok((await html('/')).includes('id="'+id+'"'));
+  const page=visible(await html(destination));
+  assert.ok(page.includes('id="projetos"'));
+  assert.ok(page.includes(examples[index]));
+  assert.ok(!page.includes(examples[1-index]));
+  assert.ok(page.includes('Projeto conceitual'));
   assert.ok((await html('/')).includes('href="'+guide+'"'));
   assert.ok(!(await html('/site-profissional')).includes('href="'+path+'"'));
   assert.ok(!sitemap.includes(path));

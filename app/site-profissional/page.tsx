@@ -1,4 +1,4 @@
-import {homePath,projectsHref,estimateHref} from '@/lib/services';
+import {homePath,estimateHref} from '@/lib/services';
 import HomeNavigation from '@/components/HomeNavigation';
 import SiteFooter from '@/components/SiteFooter';
 import StructuredData from '@/components/StructuredData';
@@ -75,7 +75,11 @@ export default function ProfessionalPage() {
           <li><strong>Responsabilidades:</strong> combine quem fornece textos, fotos, identidade visual e aprova cada etapa.</li>
         </ul>
         <p>Para arquitetura e interiores, organize os projetos por tipologia e explique as decisões de cada trabalho. Para engenharia, apresente especialidades e escopo, distinguindo projetos, vistorias e obras executadas.</p>
-        <a className="rv-text-link" href={projectsHref}>Veja exemplos conceituais de apresentação do portfólio</a>
+        <div id="projetos">
+          <h3>Exemplos de sites por área</h3>
+          <p><a className="rv-text-link" href="/criacao-de-sites-para-arquitetos#projetos">Ver exemplo de site para arquitetos</a></p>
+          <p><a className="rv-text-link" href="/criacao-de-sites-para-engenheiros#projetos">Ver exemplo de site para engenheiros</a></p>
+        </div>
       </section>
       <section className="rv-section shell rv-seo-section rd-planning-section" id="publicacao" aria-labelledby="publication-title">
         <h2 id="publication-title">Como ficam domínio, hospedagem e acessos?</h2>

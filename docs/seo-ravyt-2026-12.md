@@ -35,8 +35,8 @@ Os temas abaixo são hipóteses editoriais baseadas na oferta, nos exemplos conc
 | Pilar | Página responsável | Conteúdo complementar no Blogger | Próximo passo |
 | --- | --- | --- | --- |
 | Investimento e contratação | /site-profissional#investimento | Como definir o escopo do site de um escritório antes de pedir orçamento | Usar um exemplo de cálculo com o simulador real e discriminar custos externos |
-| Portfólio de arquitetura | /site-profissional#materiais e /#projetos | Como explicar um projeto de arquitetura no portfólio, além das fotos | Demonstrar com Nina Valença, identificado como projeto conceitual |
-| Apresentação de engenharia | /site-profissional#materiais e /#engenharia | Como apresentar escopo, etapa e responsabilidade em um portfólio de engenharia | Demonstrar com Vértice Norte, sem tratá-lo como cliente real |
+| Portfólio de arquitetura | /site-profissional#materiais e /criacao-de-sites-para-arquitetos#projetos | Como explicar um projeto de arquitetura no portfólio, além das fotos | Demonstrar com Nina Valença, identificado como projeto conceitual |
+| Apresentação de engenharia | /site-profissional#materiais e /criacao-de-sites-para-engenheiros#projetos | Como apresentar escopo, etapa e responsabilidade em um portfólio de engenharia | Demonstrar com Vértice Norte, sem tratá-lo como cliente real |
 | Publicação e presença própria | /site-profissional#publicacao | Domínio, hospedagem e acessos: o que conferir na proposta do seu site | Explicar as opções reais e linkar o serviço correspondente |
 
 ### Sequência editorial sugerida

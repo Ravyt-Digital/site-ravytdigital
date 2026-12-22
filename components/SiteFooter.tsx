@@ -41,7 +41,7 @@ export default function SiteFooter({ general = false }: { general?: boolean }) {
           </div>
           <div id="guias">
             <strong>Conheça a Ravyt</strong>
-            <a href={projectsHref}>Projetos</a>
+            {!general && <a href={projectsHref}>Projetos</a>}
             <a href="https://blog.ravytdigital.com/">Blog</a>
             <a href={contactHref} data-quote-cta>
               Solicitar orçamento

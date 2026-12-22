@@ -6,11 +6,12 @@ import {submitProposal, type ProposalDatabase} from './proposals';
 interface Env{DB?:ProposalDatabase;ASSETS:Fetcher;IMAGES:{input(stream:ReadableStream):{transform(options:Record<string,unknown>):{output(options:{format:string;quality:number}):Promise<{response():Response}>}}};}
 interface ExecutionContext{waitUntil(promise:Promise<unknown>):void;passThroughOnException():void;}
 const sectionRedirects:Record<string,string>={'/politica-de-privacidade':'privacidade','/privacidade':'privacidade','/politica-de-cookies':'cookies','/termos-de-uso':'termos','/termos':'termos',
- [siteSegments.arquitetura.path]:siteSegments.arquitetura.sectionId,
- [siteSegments.engenharia.path]:siteSegments.engenharia.sectionId,
 };
 const retired=['/quanto-custa-criar-um-site','/site-institucional-paginas-essenciais','/seo','/google-meu-negocio','/quanto-custa-google-meu-negocio','/minha-empresa-nao-aparece-no-google','/como-colocar-empresa-no-google-maps','/sites-para-moveis-planejados','/cases','/sobre','/autores/ytala-cabral','/servicos'];
 const contentRedirects: Record<string,string> = {
+ [siteSegments.arquitetura.path]:'/criacao-de-sites-para-arquitetos',
+ [siteSegments.engenharia.path]:'/criacao-de-sites-para-engenheiros',
+ '/brand/ravyt-logo-2026.webp':'/brand/ravyt-logo-high-contrast.webp',
  '/sites':websitePath,
  '/aplicativos':'/desenvolvimento-de-aplicativos-em-teresina',
  '/criacao-de-aplicativos':'/desenvolvimento-de-aplicativos-em-teresina',
