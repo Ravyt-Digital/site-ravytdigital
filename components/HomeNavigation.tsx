@@ -20,7 +20,29 @@ export default function HomeNavigation({ sitesHref = websitePath }: { sitesHref?
     >
       <div className="frame">
         <a className="brand-home" href={homePath} aria-label="Ravyt Digital — início">
-          <img src="/brand/ravyt-logo-high-contrast.webp" width="900" height="300" alt="Ravyt Digital" />
+          {/* Reuse the original WebP contours. Red gives the silhouette, red minus blue isolates the chevron. */}
+          <svg width="0" height="0" aria-hidden="true" focusable="false" style={{ position: 'absolute' }}>
+            <defs>
+              <filter id="ravyt-on-light" colorInterpolationFilters="sRGB" x="0" y="0" width="100%" height="100%">
+                <feColorMatrix in="SourceGraphic" type="matrix" result="silhouette"
+                  values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  1.14 0 0 0 -0.055" />
+                <feColorMatrix in="SourceGraphic" type="matrix" result="accent"
+                  values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  2.5 0 -2.5 0 -0.14" />
+                <feFlood floodColor="#EF5309" result="orange" />
+                <feComposite in="orange" in2="accent" operator="in" result="chevron" />
+                <feFlood floodColor="#050C13" result="navy" />
+                <feComposite in="chevron" in2="navy" operator="over" result="brand" />
+                <feComposite in="brand" in2="silhouette" operator="in" />
+              </filter>
+            </defs>
+          </svg>
+          <img
+            src="/brand/ravyt-logo-high-contrast.webp"
+            width="900"
+            height="300"
+            alt="Ravyt Digital"
+            style={{ filter: 'url(#ravyt-on-light)' }}
+          />
         </a>
         <nav id="home-menu" className={open ? 'expanded' : ''} aria-label="Menu principal">
           {links.map(([label, url]) => (
