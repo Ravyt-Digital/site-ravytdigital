@@ -25,13 +25,14 @@ export function HeroPhoto() {
     />
   );
 }
-export function Photo({ arch = false }: { arch?: boolean }) {
+export function Photo({ arch = false, priority = false }: { arch?: boolean; priority?: boolean }) {
   return (
     <div className={'sector-photo' + (arch ? ' interiors' : '')}>
       <img
         src="/projects/obras.webp"
         alt={arch ? 'Sala de estar com jardim e painéis de madeira' : 'Estrutura de concreto armado em construção'}
-        loading="lazy"
+        loading={priority ? 'eager' : 'lazy'}
+        fetchPriority={priority ? 'high' : 'auto'}
         width={1800}
         height={600}
       />

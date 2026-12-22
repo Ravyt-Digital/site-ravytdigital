@@ -11,7 +11,7 @@ export const homeContent = {
       id: 'vertice-norte',
       name: 'Vértice Norte Engenharia',
       category: 'Engenharia civil',
-      description: 'Conceito de site institucional que apresenta serviços técnicos, experiência da equipe e um caminho para solicitar proposta.',
+      description: 'Na Vértice Norte, o visitante pode consultar os serviços, conhecer as obras e entrar em contato. Veja como o site apresenta projeto, acompanhamento técnico e execução separadamente.',
       image: '/projects/vertice-norte.webp',
     },
   ],

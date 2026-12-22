@@ -56,29 +56,29 @@ export const pages = {
   engenheiros: {
     slug: 'criacao-de-sites-para-engenheiros',
     title: 'Criação de sites para engenheiros',
-    label: 'Engenharia e construção',
+    label: 'Engenharia civil e construção',
     description:
-      'Apresente obras, projetos estruturais, laudos e serviços de engenharia com fichas técnicas e pedidos de proposta. Sede em Teresina e atendimento nacional.',
+      'Mostre seus serviços de engenharia, apresente obras e receba pedidos com cidade, metragem e prazo. Veja um exemplo de site e simule o valor com a Ravyt.',
     intro:
-      'Ajude o contratante a entender o que ficou sob a sua responsabilidade em cada obra e se a sua experiência atende ao projeto dele.',
-    heading: 'O que incluir na ficha de uma obra?',
+      'Indicaram seu nome para uma vistoria. Ao pesquisar no Google, o cliente consegue descobrir se você atende na cidade dele? Criamos um site que apresenta seus serviços, mostra sua experiência e facilita o pedido de orçamento.',
+    heading: 'O que o cliente quer saber antes de pedir uma proposta?',
     items: [
       [
-        'Escopo técnico',
-        'Identifique o tipo de obra, a etapa e sua participação. Projeto estrutural, execução, vistoria e gerenciamento são serviços diferentes.',
+        'Você faz esse serviço?',
+        'Se você faz o projeto estrutural e outra equipe executa a obra, vale deixar isso claro. Organizamos seus serviços para o cliente entender o que pode contratar.',
       ],
       [
-        'Desafio e solução',
-        'Descreva a necessidade, a restrição encontrada e a decisão tomada. Use fotos aprovadas e preserve informações confidenciais.',
+        'Já fez algo parecido?',
+        'Uma foto da obra pronta não mostra qual foi a sua parte. Ao lado dela, destacamos o tipo de imóvel, o desafio, o trabalho da sua equipe e o que foi entregue.',
       ],
       [
-        'Pedido de proposta',
-        'Pergunte sobre o município, a metragem e a fase da obra. Assim você recebe contexto para avaliar se precisa de uma visita técnica.',
+        'Você atende na minha cidade?',
+        'Mostramos sua região de atendimento, quais serviços exigem uma visita e o que o cliente precisa informar para você avaliar o pedido.',
       ],
     ],
-    detail: 'Um exemplo para engenharia civil',
-    body: 'O projeto conceitual Vértice Norte reúne serviços e experiência técnica. Para quem atua com laudos e perícias, podemos organizar a apresentação por finalidade da avaliação e pelos documentos necessários.',
-    note: 'Com sede em Teresina, a Ravyt atende profissionais autônomos e empresas de engenharia em todo o Brasil.',
+    detail: 'Quanto custa um site de engenharia?',
+    body: 'Para começar, uma página pode reunir apresentação, serviços, obras, cidades atendidas e contato. Se você oferece laudos, projetos e acompanhamento de obras, pode reservar uma página para cada serviço.',
+    note: 'A Ravyt atende engenheiros autônomos e empresas de engenharia em todo o Brasil.',
   },
   apps: {
     slug: 'desenvolvimento-de-aplicativos-em-teresina',

@@ -1,5 +1,7 @@
 import { projectsHref, contactHref, estimateHref } from '@/lib/services';
 import ArchitectureQuestions from './ArchitectureQuestions';
+import EngineeringExamples from './EngineeringExamples';
+import EngineeringQuestions from './EngineeringQuestions';
 import { rates } from '@/lib/site-estimate';
 import PortfolioGallery from './PortfolioGallery';
 import HomeNavigation from './HomeNavigation';
@@ -15,6 +17,7 @@ export default function Landing({ kind }: { kind: keyof typeof pages }) {
     path = '/' + p.slug,
     url = SITE_URL + path,
     architecture = kind === 'arquitetos',
+    engineering = kind === 'engenheiros',
     app = kind === 'apps',
     local = kind === 'teresina' || app;
   const service = {
@@ -52,7 +55,7 @@ export default function Landing({ kind }: { kind: keyof typeof pages }) {
                 </a>
               )}
             </div>
-            {app ? <AppDemo /> : local || architecture ? <HeroPhoto /> : <Photo />}
+            {app ? <AppDemo /> : local || architecture ? <HeroPhoto /> : <Photo priority />}
           </div>
         </section>
         <section className="night">
@@ -69,13 +72,14 @@ export default function Landing({ kind }: { kind: keyof typeof pages }) {
             </ol>
           </div>
         </section>
-        {(kind === 'arquitetos' || kind === 'engenheiros') && (
+        {(architecture || engineering) && (
           <section id="projetos">
             <div className="frame">
               <PortfolioGallery projectId={kind === 'arquitetos' ? 'nina-valenca' : 'vertice-norte'} />
             </div>
           </section>
         )}
+        {engineering && <EngineeringExamples />}
         {architecture && (
           <section className="night">
             <div className="frame two">
@@ -99,7 +103,12 @@ export default function Landing({ kind }: { kind: keyof typeof pages }) {
           <div className="frame two">
             <div>
               <h2>{p.detail}</h2>
-              {architecture && <p><b>A partir de R$ {rates.base} para uma página com até cinco seções.</b> Cada página adicional custa R$ {rates.page} na estrutura de até cinco páginas. Conteúdo, integrações e domínio podem ter custos à parte.</p>}
+              {(architecture || engineering) && (
+                <p>
+                  <b>A partir de R$ {rates.base} para uma página com até cinco seções.</b>{' '}
+                  Cada página adicional custa R$ {rates.page} na estrutura de até cinco páginas. Conteúdo, integrações e domínio podem ter custos à parte.
+                </p>
+              )}
               <p>{p.body}</p>
               <p>{p.note}</p>
             </div>
@@ -137,6 +146,7 @@ export default function Landing({ kind }: { kind: keyof typeof pages }) {
           </div>
         </section>
         {architecture && <ArchitectureQuestions />}
+        {engineering && <EngineeringQuestions />}
       </main>
       <SiteFooter />
     </>

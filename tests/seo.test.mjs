@@ -97,3 +97,28 @@ test('architecture shows the portfolio, pricing, common questions and contact op
  assert.ok((page.match(/<details[ >]/g)||[]).length>=5);
  assert.ok(!visible(await html('/criacao-de-sites-para-engenheiros')).includes('sem expor o morador'));
 });
+
+test('engineering includes its own quote examples, portfolio, pricing and contact options', async () => {
+ const page=visible(await html('/criacao-de-sites-para-engenheiros'));
+ assert.match(page,/Vértice Norte Engenharia/);
+ assert.ok(page.includes('id="pedido-exemplo"'));
+ assert.equal((page.match(/aria-controls="pedido-exemplo"/g)||[]).length,3);
+ assert.equal((page.match(/aria-pressed="true"/g)||[]).length,1);
+ for(const text of ['Vistoria','Projeto estrutural','Acompanhamento de obra','Trabalho com laudos e vistorias','Preciso de uma página para cada obra?']){
+   assert.ok(page.includes(text),text);
+ }
+ assert.ok(page.includes('href="/#simular-site"'));
+ assert.ok(page.includes('href="/#contato"'));
+ const contact=page.match(/href="(https:\/\/wa\.me\/5588996777332\?text=[^"]+)"/)?.[1];
+ assert.ok(contact && new URL(contact).searchParams.get('text').includes('serviços de engenharia'));
+ assert.equal((page.split('id="duvidas"')[1].split('</section>')[0].match(/<details[ >]/g)||[]).length,6);
+ const content=page.replace(/<[^>]+>/g,'');
+ const values=visible(await html('/')).split('id="inicio"')[1].split('</section>')[0];
+ const prices=[...values.matchAll(/<dd>R\$\s*([\d.]+),00<\/dd>/g)].map(m=>Number(m[1].replaceAll('.','')));
+ assert.equal(prices.length,3);
+ assert.ok(content.includes('A partir de R$ '+prices[0]));
+ assert.ok(content.includes('adicional custa R$ '+((prices[1]-prices[0])/2)));
+ for(const route of ['/','/criacao-de-sites-para-arquitetos','/criacao-de-sites-em-teresina','/desenvolvimento-de-aplicativos-em-teresina']){
+   assert.ok(!visible(await html(route)).includes('id="pedido-exemplo"'),route);
+ }
+});
