@@ -20,7 +20,7 @@ export default function HomeNavigation({ sitesHref = websitePath }: { sitesHref?
     >
       <div className="frame">
         <a className="brand-home" href={homePath} aria-label="Ravyt Digital — início">
-          <img src="/brand/ravyt-logo-2026.webp" width="875" height="235" alt="Ravyt Digital" />
+          <img src="/brand/ravyt-logo-high-contrast.webp" width="900" height="300" alt="Ravyt Digital" />
         </a>
         <nav id="home-menu" className={open ? 'expanded' : ''} aria-label="Menu principal">
           {links.map(([label, url]) => (
