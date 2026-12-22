@@ -31,27 +31,27 @@ export const pages = {
     title: 'Criação de sites para arquitetos',
     label: 'Arquitetura e interiores',
     description:
-      'Organize projetos residenciais, comerciais e de interiores em um portfólio com fotos, processo criativo e pedidos de orçamento. Atendimento em Teresina e todo o Brasil.',
+      'Mostre projetos de arquitetura e interiores, explique seus serviços e receba pedidos de orçamento com cidade, metragem e prazo. Veja um exemplo e simule o valor.',
     intro:
-      'Mostre como você transformou a rotina de quem vive em cada espaço. Seu próximo cliente pode começar por uma foto e terminar a visita pedindo uma proposta.',
-    heading: 'Como apresentar um projeto de arquitetura?',
+      'Indicaram seu escritório para uma reforma. Como o cliente descobre se você já fez algo parecido? Criamos um site que reúne seus projetos, explica como você trabalha e facilita o pedido de orçamento.',
+    heading: 'O que o cliente quer saber antes de chamar você?',
     items: [
       [
-        'Comece pelo uso',
-        'Organize o portfólio por projetos residenciais, comerciais ou de interiores. Quem planeja uma reforma encontra exemplos parecidos com o que pretende fazer.',
+        'Você faz o que eu preciso?',
+        'Quem vai reformar um apartamento quer ver outros apartamentos. Organizamos seus projetos por tipo de imóvel e serviço para facilitar essa busca.',
       ],
       [
-        'Explique uma escolha',
-        'Mostre a planta, o antes e depois ou um detalhe do ambiente. Conte por que decidiu integrar a sala à varanda ou mudar a iluminação.',
+        'Como você resolve o meu problema?',
+        'A foto mostra a cozinha pronta. A descrição conta como você ganhou espaço para uma mesa sem perder os armários. É aí que o cliente entende o valor do projeto.',
       ],
       [
-        'Mostre o processo',
-        'Diferencie estudo, imagem renderizada e obra concluída. Identifique os créditos de fotografia e os profissionais envolvidos.',
+        'O que está incluído?',
+        'Explicamos a diferença entre consultoria, projeto completo e acompanhamento de obra. Você escolhe quais serviços apresentar e informa onde atende.',
       ],
     ],
-    detail: 'Exemplo de portfólio para um escritório',
-    body: 'No projeto conceitual Nina Valença Arquitetura, a fotografia ocupa o primeiro plano. Uma ficha por ambiente pode reunir área, materiais, desafio e solução, seguida de um pedido de orçamento.',
-    note: 'Para começar, separe imagens com autorização de uso, a descrição dos serviços e as etapas do seu processo criativo. Atendemos escritórios de Teresina e de todo o Brasil.',
+    detail: 'Quanto custa criar o site do meu escritório?',
+    body: 'Você pode começar com uma página que reúne apresentação, serviços, portfólio, etapas do projeto e contato. Se quiser mostrar plantas, fotos e decisões em detalhes, cada projeto pode ganhar uma página própria.',
+    note: 'A Ravyt atende escritórios de arquitetura e profissionais autônomos em todo o Brasil.',
   },
   engenheiros: {
     slug: 'criacao-de-sites-para-engenheiros',

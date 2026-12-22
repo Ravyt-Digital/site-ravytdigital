@@ -1,4 +1,6 @@
 import { projectsHref, contactHref, estimateHref } from '@/lib/services';
+import ArchitectureQuestions from './ArchitectureQuestions';
+import { rates } from '@/lib/site-estimate';
 import PortfolioGallery from './PortfolioGallery';
 import HomeNavigation from './HomeNavigation';
 import SiteFooter from './SiteFooter';
@@ -12,6 +14,7 @@ export default function Landing({ kind }: { kind: keyof typeof pages }) {
   const p = pages[kind],
     path = '/' + p.slug,
     url = SITE_URL + path,
+    architecture = kind === 'arquitetos',
     app = kind === 'apps',
     local = kind === 'teresina' || app;
   const service = {
@@ -49,7 +52,7 @@ export default function Landing({ kind }: { kind: keyof typeof pages }) {
                 </a>
               )}
             </div>
-            {app ? <AppDemo /> : local ? <HeroPhoto /> : <Photo arch={kind === 'arquitetos'} />}
+            {app ? <AppDemo /> : local || architecture ? <HeroPhoto /> : <Photo />}
           </div>
         </section>
         <section className="night">
@@ -73,10 +76,30 @@ export default function Landing({ kind }: { kind: keyof typeof pages }) {
             </div>
           </section>
         )}
+        {architecture && (
+          <section className="night">
+            <div className="frame two">
+              <div>
+                <h2>O que você precisa saber para passar um orçamento?</h2>
+                <p>Podemos incluir no seu site um formulário que pergunta a cidade, a metragem, os ambientes e a data prevista para começar. Você já tem um ponto de partida para a primeira conversa.</p>
+                <a className="action" href={contactHref} data-quote-cta>
+                  Quero um site para meu escritório <span aria-hidden="true">→</span>
+                </a>
+              </div>
+              <div className="chats">
+                <p>Uma pergunta comum</p>
+                <blockquote>Quanto custa um projeto de interiores?</blockquote>
+                <p>Exemplo de pedido com essas informações</p>
+                <blockquote>Recebo em maio as chaves de um apartamento de 68 m² em Teresina. Quero integrar a sala à cozinha e montar um escritório no segundo quarto. Vocês fazem o projeto e acompanham a obra?</blockquote>
+              </div>
+            </div>
+          </section>
+        )}
         <section>
           <div className="frame two">
             <div>
               <h2>{p.detail}</h2>
+              {architecture && <p><b>A partir de R$ {rates.base} para uma página com até cinco seções.</b> Cada página adicional custa R$ {rates.page} na estrutura de até cinco páginas. Conteúdo, integrações e domínio podem ter custos à parte.</p>}
               <p>{p.body}</p>
               <p>{p.note}</p>
             </div>
@@ -113,6 +136,7 @@ export default function Landing({ kind }: { kind: keyof typeof pages }) {
             </div>
           </div>
         </section>
+        {architecture && <ArchitectureQuestions />}
       </main>
       <SiteFooter />
     </>

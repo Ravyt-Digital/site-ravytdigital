@@ -85,3 +85,15 @@ test('old segment addresses lead to the corresponding service pages without losi
   assert.match(visible(await html(proposal)),index===0?/tipos de projeto o escritório oferece/:/serviços técnicos sua empresa oferece/);
  }
 });
+
+test('architecture shows the portfolio, pricing, common questions and contact options',async()=>{
+ const page=visible(await html('/criacao-de-sites-para-arquitetos'));
+ assert.match(page,/Nina Valença Arquitetura/);
+ assert.ok(page.includes('href="/#simular-site"'));
+ assert.ok(page.includes('href="/#contato"'));
+ assert.ok(page.includes('href="https://wa.me/5588996777332?text='));
+ assert.ok(page.includes('Cada projeto conta como uma página?'));
+ assert.ok(page.includes('sem expor o morador'));
+ assert.ok((page.match(/<details[ >]/g)||[]).length>=5);
+ assert.ok(!visible(await html('/criacao-de-sites-para-engenheiros')).includes('sem expor o morador'));
+});
