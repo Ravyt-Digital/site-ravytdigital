@@ -137,7 +137,7 @@ export default function LeadSteps() {
             autoComplete={last ? 'tel-national' : index === 0 ? 'off' : 'name'}
             required
             maxLength={last ? 22 : index === 0 ? 90 : 100}
-            placeholder={last ? '(00) 00000-0000' : index === 0 ? 'Ex.: comércio, serviços ou educação' : 'Digite seu nome'}
+            placeholder={last ? '(00) 00000-0000' : index === 0 ? 'Ex.: comércio ou serviços' : 'Digite seu nome'}
             value={answers[index]}
             onChange={(e) => update(last ? mask(e.target.value) : e.target.value)}
           />

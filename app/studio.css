@@ -196,9 +196,34 @@
 }
 .intro-grid {
   display: grid;
-  grid-template-columns: 46% 54%;
+  grid-template-columns: 47% minmax(0, 1fr);
+  gap: clamp(30px, 6vw, 90px);
   align-items: center;
 }
+.price-preview {
+  background: #f3f6f8;
+  padding: clamp(22px, 3vw, 44px);
+  border-radius: 14px;
+  border-top: 5px solid var(--tangerine);
+}
+.studio .price-preview h2#preview-heading {
+  font-size: clamp(26px, 2.4vw, 36px);
+  text-wrap: initial;
+}
+.price-preview dl { margin-block: 22px; }
+.price-preview dl div {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding-block: 13px;
+  border-top: 1px solid #ccd1d4;
+  font-size: clamp(16px, 1.45vw, 21px);
+}
+.price-preview dl div:last-child { border-bottom: 1px solid #ccd1d4; }
+.price-preview dd { font-weight: 750; font-variant-numeric: tabular-nums; }
+.price-preview .underline-link span { color: #c94506; }
+#servicos .benefits { margin-top: 0; }
+#servicos .benefits > div { border-top: 1px solid var(--rule); padding-top: 18px; }
 .intro-copy {
   z-index: 1;
   position: relative;
@@ -1134,6 +1159,11 @@ body .cookie-actions button {
   .pains > * {
     padding: 0;
     border: 0;
+  }
+  .studio .intro .action {
+    font-size: 16px;
+    padding-inline: 12px;
+    gap: 6px;
   }
   .studio .intro h1 {
     font-size: 9.6vw;

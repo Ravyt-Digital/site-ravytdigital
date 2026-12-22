@@ -24,7 +24,11 @@ test('home offers professional websites nationwide and keeps the estimator witho
  assert.ok(h.includes('/brand/ravyt-sites-profissionais.webp'));
  assert.match(v,/empresas e profissionais de todo o Brasil/);
  assert.doesNotMatch(v.match(/<h1[ >][\s\S]*?<\/h1>/)?.[0] || '',/arquiteto|engenheiro/i);
- assert.match(v,/placeholder="Ex.: comércio, serviços ou educação"/);
+ assert.ok(v.includes('placeholder="Ex.: comércio ou serviços"'));
+ const intro=v.split('id="inicio"')[1].split('</section>')[0];
+ assert.ok(intro.includes('href="/#simular-site"'));
+ assert.equal((intro.match(/<dd>/g)||[]).length,3);
+ for(const [,price] of intro.matchAll(/<dd>([^<]+)<\/dd>/g))assert.ok(v.split('id="simular-site"')[1].includes(price),price);
  assert.doesNotMatch(v,/R\$\s*0,00|Ananda Oliveira|Capoeira Haute-Savoie|CEREST|lojas? virtu(?:al|ais)/i);
  assert.doesNotMatch(v,/projeto-antonia-moreira|francisca-antonia-neuro|\/projects\/antonia-moreira/);
  assert.doesNotMatch(h,/id="clientes"|Quem já trabalhou|depoimentos|\/testimonials\//i);

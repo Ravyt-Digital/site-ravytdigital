@@ -7,7 +7,7 @@ import { webpage, pageMetadata } from '@/lib/seo';
 import { SITE_URL } from '@/lib/site';
 import { agencyTitle, agencyDescription } from '@/lib/services';
 import { websiteService } from '@/lib/structured-data';
-import { rates } from '@/lib/site-estimate';
+import { rates, pageOptions, money } from '@/lib/site-estimate';
 import { AppDemo, whatsapp } from '@/components/Showcase';
 
 const homeMeta = pageMetadata('/', agencyTitle, agencyDescription);
@@ -138,9 +138,20 @@ export default function Home() {
                 Criamos sites para empresas e profissionais de todo o Brasil. Apresente seus serviços e facilite o pedido de orçamento pelo WhatsApp.
               </p>
               <CTA />
-              
             </div>
-            <div className="benefits"><div><h3>Seu negócio na internet</h3><p>Apresente seus serviços, facilite o contato e receba pedidos de orçamento em um endereço próprio.</p></div><div><h3>Atendimento nacional</h3><p>Sites profissionais para empresas e profissionais de todo o Brasil.</p></div></div>
+            <aside className="price-preview" aria-labelledby="preview-heading">
+              <h2 id="preview-heading">Quanto custa um site?</h2>
+              <p className="fine">Valores da estrutura por número de páginas</p>
+              <dl>
+                {pageOptions.filter(({ id }) => ['1', '3', '5'].includes(id)).map(({ id, label, price }) => (
+                  <div key={id}><dt>{label}</dt><dd>{money.format(price!)}</dd></div>
+                ))}
+              </dl>
+              <p className="fine">Uma página inclui até cinco seções. Conteúdo, integrações e domínio podem ter custos à parte.</p>
+              <a href="/#simular-site" className="underline-link" data-quote-cta>
+                Simular meu orçamento <span aria-hidden="true">↓</span>
+              </a>
+            </aside>
           </div>
         </section>
 
@@ -220,25 +231,24 @@ export default function Home() {
               <p>
                 Mesmo quando você está atendendo outro cliente, quem chega ao site pode conhecer seus serviços, tirar dúvidas e pedir um orçamento.
               </p>
-              <div className="benefits">
-                {[
-                  ['Mais autoridade', 'Mostre sua experiência e suas qualificações.'],
-                  ['Mais visibilidade', 'Tenha a oportunidade de ser encontrado no Google.'],
-                  ['Mais credibilidade', 'Mostre exemplos do seu trabalho e explique como é o atendimento.'],
-                  [
-                    'Contatos mais qualificados',
-                    'Receba pedidos de orçamento com informações sobre o que o cliente precisa.',
-                  ],
-                ].map(([h, p]) => (
-                  <div key={h}>
-                    <h3>{h}</h3>
-                    <p>{p}</p>
-                  </div>
-                ))}
-              </div>
               <CTA />
             </div>
-            <div className="benefits"><div><h3>Seu site sempre disponível</h3><p>Informações claras sobre seus serviços e canais de contato, mesmo fora do horário de atendimento.</p></div></div>
+            <div className="benefits">
+              {[
+                ['Mais autoridade', 'Mostre sua experiência e suas qualificações.'],
+                ['Mais visibilidade', 'Tenha a oportunidade de ser encontrado no Google.'],
+                ['Mais credibilidade', 'Mostre exemplos do seu trabalho e explique como é o atendimento.'],
+                [
+                  'Contatos mais qualificados',
+                  'Receba pedidos de orçamento com informações sobre o que o cliente precisa.',
+                ],
+              ].map(([h, p]) => (
+                <div key={h}>
+                  <h3>{h}</h3>
+                  <p>{p}</p>
+                </div>
+              ))}
+            </div>
           </div>
         </section>
 
