@@ -7,14 +7,14 @@ const links = [
   ['Início', '/'],
   ['Sites', websitePath],
   ['Aplicativos', '/#aplicativos'],
-  ['Blog', 'https://blog.ravytdigital.com/'],
+  ['Blog', '/blog'],
 ];
 const homeLinks = [
   ['Início', '#inicio'],
   ['Como funciona', '#como-funciona'],
   ['Valores', '#simular-site'],
   ['Dúvidas', '#perguntas'],
-  ['Blog', 'https://blog.ravytdigital.com/'],
+  ['Blog', '/blog'],
 ];
 export default function HomeNavigation({ calculator = false }: { calculator?: boolean }) {
   const [open, setOpen] = useState(false);

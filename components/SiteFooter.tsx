@@ -42,7 +42,7 @@ export default function SiteFooter({ general = false }: { general?: boolean }) {
           <div id="guias">
             <strong>Conheça a Ravyt</strong>
             {!general && <a href={projectsHref}>Projetos</a>}
-            <a href="https://blog.ravytdigital.com/">Blog</a>
+            <a href="/blog">Blog</a>
             <a href={general ? '#simular-site' : contactHref} data-quote-cta>
               {general ? 'Calcular orçamento' : 'Solicitar orçamento'}
             </a>

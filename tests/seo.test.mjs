@@ -2,10 +2,10 @@ import test from 'node:test';import assert from 'node:assert/strict';import {exi
 const ctx={waitUntil(){},passThroughOnException(){}},env={ASSETS:{fetch:async()=>new Response('',{status:404})}};
 const origin='https://www.ravyt.digital';const request=(path,options)=>worker.fetch(new Request(origin+path,options),env,ctx);
 const verticals=['/sites-para-escritorios-de-arquitetura','/sites-para-empresas-de-engenharia'];
-const articleRoutes=[];
+const articleRoutes=['/blog/checklist-site-arquitetos-engenheiros'];
 const removedArticleRoutes=['/quanto-custa-criar-um-site','/site-institucional-paginas-essenciais','/blog/instagram-nao-substitui-site-proprio','/blog/site-bonito-nao-basta','/blog/dominio-e-hospedagem','/blog/como-escolher-tecnologia-do-site','/blog/como-montar-portfolio-de-arquitetura-e-engenharia'];
 const serviceRoutes=['/site-profissional','/criacao-de-sites-em-teresina','/criacao-de-sites-para-arquitetos','/criacao-de-sites-para-engenheiros','/desenvolvimento-de-aplicativos-em-teresina'];
-const routes=['/','/indique',...serviceRoutes];
+const routes=['/','/indique',...serviceRoutes,'/blog',...articleRoutes];
 const rendered=new Map();const html=async path=>{if(!rendered.has(path))rendered.set(path,await(await request(path)).text());return rendered.get(path)};
 const visible=h=>h.replace(/<script\b[\s\S]*?<\/script>/g,'').replace(/<style\b[\s\S]*?<\/style>/g,'');
 test('every indexable page has unique server-rendered metadata and a self canonical',async()=>{
@@ -33,28 +33,35 @@ test('sitemap, robots, structured data and meaningful legacy redirects agree wit
  }
 
 });
-test('all rendered internal links, fragment targets and images resolve; the blog is external',async()=>{
+test('all rendered internal links, fragment targets and images resolve; the blog is on the main site',async()=>{
  const home=visible(await html('/'));
  const services=visible(await html('/site-profissional'));
  for(const p of routes.slice(1)){
   if(p.startsWith('/criacao-de-sites-para-')) assert.ok(services.includes('href="'+p+'#projetos"'),p);
+  else if(articleRoutes.includes(p)) assert.ok(visible(await html('/blog')).includes('href="'+p+'"'),p);
   else assert.ok(home.includes('href="'+p+'"'),p);
  }
- assert.ok(home.includes('href="https://blog.ravytdigital.com/"'));
+ for(const path of routes) assert.doesNotMatch(visible(await html(path)),/href="https?:\/\/(?:www\.|blog\.)?ravytdigital\.com/i);
  for(const path of routes){const h=visible(await html(path));for(const [,href]of h.matchAll(/<a\b[^>]*href="([^"]+)"/g)){if(!href.startsWith('/')&&!href.startsWith('#'))continue;const u=new URL(href,origin+path);const target=visible(await html(u.pathname));assert.equal((await request(u.pathname)).status,200,path+' -> '+href);if(u.hash)assert.ok(target.includes('id="'+u.hash.slice(1)+'"'),path+' -> '+href);}
  for(const [tag,src]of [...h.matchAll(/(<img\b[^>]*src="([^"]+)"[^>]*>)/g)].map(m=>[m[1],m[2]])){assert.ok(existsSync('public'+src),src);assert.match(tag,/width="\d+"/);assert.match(tag,/height="\d+"/);}}
 });
-test('the old blog redirects to Blogger and removed articles return 410 without indexation',async()=>{
- for(const path of ['/blog','/blog/','/en/blog','/fr/blog']){
+test('Blogger visitors reach the main site and removed articles return 410',async()=>{
+ for(const [from,to] of [['/','/blog?ref=blogger'],['/?utm_source=email','/blog?utm_source=email'],['/2026/12/blog-post.html?m=1&utm_source=email',articleRoutes[0]+'?utm_source=email'],['/sitemap.xml','/sitemap.xml']]){
+  const response=await worker.fetch(new Request('https://blog.ravytdigital.com'+from),env,ctx);
+  assert.equal(response.status,301);
+  assert.equal(response.headers.get('location'),origin+to);
+  assert.equal((await request(to)).status,200);
+ }
+ for(const path of ['/blog/','/en/blog','/fr/blog']){
   const response=await request(path+'?utm_source=old&lang=pt');
   assert.equal(response.status,301,path);
-  assert.equal(response.headers.get('location'),'https://blog.ravytdigital.com/?utm_source=old');
+  assert.equal(response.headers.get('location'),origin+'/blog?utm_source=old');
  }
  for(const path of [...removedArticleRoutes,'/blog/antigo','/blog/como-escolher-tecnologia-site-ou-app','/blog/site-institucional-paginas-essenciais','/blog/criacao-de-site-profissional-para-empresas']){
   const response=await request(path);assert.equal(response.status,410,path);assert.equal(response.headers.get('x-robots-tag'),'noindex');
  }
  const sitemap=await(await request('/sitemap.xml')).text();
- assert.ok(!sitemap.includes('/blog'));for(const path of removedArticleRoutes)assert.ok(!sitemap.includes(path));
+ assert.ok(sitemap.includes('/blog'));for(const path of removedArticleRoutes)assert.ok(!sitemap.includes(path));
 });
 
 test('analytics accepts only documented events and never stores injected fields or contact URLs',async()=>{
@@ -64,7 +71,7 @@ test('analytics accepts only documented events and never stores injected fields 
 });
 
 test('old segment addresses lead to the corresponding service pages without losing campaign attribution',async()=>{
- const guide=routes.at(-1);
+ const guide=serviceRoutes.at(-1);
  const examples=['Nina Valença Arquitetura','Vértice Norte Engenharia'];
  const sitemap=await(await request('/sitemap.xml')).text();
  for(const [index,id] of ['arquitetura','engenharia'].entries()){

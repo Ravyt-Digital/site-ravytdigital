@@ -1,6 +1,7 @@
 import {handleImageOptimization,DEFAULT_DEVICE_SIZES,DEFAULT_IMAGE_SIZES} from 'vinext/server/image-optimization';
 import handler from 'vinext/server/app-router-entry';
 import {quotePath, websitePath} from '@/lib/services';
+import {blogPath, checklist} from '@/lib/blog';
 import {SITE_URL} from '@/lib/site';
 import {siteSegments} from '@/lib/site-segments';
 import {submitProposal, type ProposalDatabase} from './proposals';
@@ -27,15 +28,19 @@ const translatedRoutes = new Set([websitePath, quotePath]);
 export default {async fetch(request:Request,env:Env,ctx:ExecutionContext):Promise<Response>{
  const url=new URL(request.url),path=url.pathname.replace(/\/$/,'')||'/',raw=path.replace(/^\/(en|fr|es)(?=\/|$)/,'')||'/';
  const reading = request.method==='GET' || request.method==='HEAD';
- // The already submitted migration sitemap must list URLs on its own host.
- // Keep the list in sync with the canonical sitemap without duplicating routes.
- if(reading && url.origin==='https://ravytdigital.com' && url.pathname==='/sitemap.xml'){
-  const source=await handler.fetch(new Request(SITE_URL+'/sitemap.xml'),env,ctx);
-  if(!source.ok) return source;
-  const xml=(await source.text()).replaceAll('<loc>'+SITE_URL+'/', '<loc>'+url.origin+'/');
-  return new Response(request.method==='HEAD'?null:xml,{headers:{
-   'Content-Type':'application/xml; charset=utf-8','Cache-Control':'no-cache, max-age=0, must-revalidate'
-  }});
+ // Only the former Blogger hostname uses these legacy paths.
+ if(url.hostname==='blog.ravytdigital.com'){
+  if(!reading) return new Response(null,{status:405,headers:{Allow:'GET, HEAD'}});
+  const destination = path==='/2026/12/blog-post.html' ? checklist.path
+   : path==='/sitemap.xml' || path==='/robots.txt' ? path
+   : path==='/' || path.startsWith('/search') || path==='/2026/12' ? blogPath : null;
+  if(!destination) return new Response(null,{status:410,headers:{'X-Robots-Tag':'noindex'}});
+  const next=new URL(destination,SITE_URL);
+  next.search=url.search;
+  next.searchParams.delete('m');
+  // Avoid reusing cached 301 responses from the former /blog -> Blogger redirect.
+  if(destination===blogPath && !next.search) next.searchParams.set('ref','blogger');
+  return Response.redirect(next.href,301);
  }
  // Normalize before route-specific redirects so old campaigns land in a single hop.
  const redirectHost = reading && siteHosts.has(url.hostname) && url.origin!==SITE_URL;
@@ -44,8 +49,11 @@ export default {async fetch(request:Request,env:Env,ctx:ExecutionContext):Promis
   url.host=canonicalHost;
   url.port='';
  }
- // Preserve only the Blogger blog. Redirect the retired on-site index permanently.
- if(raw==='/blog'){url.protocol='https:';url.hostname='blog.ravytdigital.com';url.pathname='/';url.searchParams.delete('lang');return Response.redirect(url.href,301);}
+ if(raw===blogPath && url.pathname!==blogPath){
+  url.pathname=blogPath;
+  url.searchParams.delete('lang');
+  return Response.redirect(url.href,301);
+ }
  const target=(Object.hasOwn(contentRedirects,raw)?contentRedirects[raw]:undefined)??(path!==raw&&translatedRoutes.has(raw)?raw:undefined);
  if(target){url.pathname=target;url.searchParams.delete('lang');return Response.redirect(url.href,301);}
  if(raw!=='/'&&Object.hasOwn(sectionRedirects,raw)){url.pathname='/';url.hash=sectionRedirects[raw];url.searchParams.delete('lang');return Response.redirect(url.href,301);}
@@ -62,7 +70,7 @@ export default {async fetch(request:Request,env:Env,ctx:ExecutionContext):Promis
   return Response.redirect(url.href,301);
  }
  if(path!=='/'&&raw==='/'){url.pathname='/';url.searchParams.delete('lang');return Response.redirect(url.href,301);}
- if(retired.includes(raw)||/^\/blog(?:\/|$)/.test(raw)||/^\/recursos(?:\/|$)/.test(raw)||['/gestao-de-midias-sociais','/quanto-custa-gestao-de-midias-sociais','/social-media-para-psicologos-parentais'].includes(raw))return new Response('Este conteúdo foi retirado do site. Acesse a página principal em https://www.ravyt.digital.',{status:410,headers:{'Content-Type':'text/plain; charset=utf-8','X-Robots-Tag':'noindex'}});
+ if(retired.includes(raw)||(raw.startsWith('/blog/') && raw!==checklist.path)||/^\/recursos(?:\/|$)/.test(raw)||['/gestao-de-midias-sociais','/quanto-custa-gestao-de-midias-sociais','/social-media-para-psicologos-parentais'].includes(raw))return new Response('Este conteúdo foi retirado do site. Acesse a página principal em https://www.ravyt.digital.',{status:410,headers:{'Content-Type':'text/plain; charset=utf-8','X-Robots-Tag':'noindex'}});
  if(/^\/campanhas\/2026-11\/(?:criativos\.html|ravyt-59-90-(?:feed|stories)\.png)$/.test(path)){url.pathname='/site-profissional';return Response.redirect(url.href,302);}
  if(redirectHost) return Response.redirect(url.href,308);
  if(path==='/api/propostas'&&request.method==='POST')return submitProposal(request,env.DB);

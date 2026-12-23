@@ -60,7 +60,7 @@ test('only the public site aliases redirect to the canonical host with path and 
     assert.equal(r.headers.get('location'),'https://www.ravyt.digital'+suffix);
    }
   }
-  for(const [from,to] of [['/blog/','https://blog.ravytdigital.com/'],['/sites','https://www.ravyt.digital/site-profissional'],['/contato','https://www.ravyt.digital/proposta']]){
+  for(const [from,to] of [['/blog/','https://www.ravyt.digital/blog'],['/sites','https://www.ravyt.digital/site-profissional'],['/contato','https://www.ravyt.digital/proposta']]){
    const r=await worker.fetch(new Request(origin+from+'?ref=partner'),env,ctx);
    assert.equal(r.status,301);
    assert.equal(r.headers.get('location'),to+'?ref=partner');
@@ -69,18 +69,16 @@ test('only the public site aliases redirect to the canonical host with path and 
  assert.equal((await request('/')).headers.get('cache-control'),'no-cache, max-age=0, must-revalidate');
 });
 
-test('the legacy sitemap lists only old URLs and every one redirects to its canonical equivalent',async()=>{
+test('old page links and sitemap move to the matching canonical path',async()=>{
  const old='https://ravytdigital.com', current='https://www.ravyt.digital';
- const parse=xml=>[...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1]);
- const source=await worker.fetch(new Request(old+'/sitemap.xml'),env,ctx);
- assert.equal(source.status,200);
- const urls=parse(await source.text()), expected=parse(await(await request('/sitemap.xml')).text());
- assert.equal(urls.length,7);
- assert.deepEqual(urls,expected.map(url=>url.replace(current,old)));
- for(const [index,url] of urls.entries()){
-  const r=await worker.fetch(new Request(url),env,ctx);
+ const xml=await(await request('/sitemap.xml')).text();
+ const urls=[...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1]);
+ assert.equal(urls.length,9);
+ for(const url of [...urls,current+'/sitemap.xml']){
+  assert.equal(new URL(url).origin,current);
+  const r=await worker.fetch(new Request(url.replace(current,old)),env,ctx);
   assert.equal(r.status,308);
-  assert.equal(r.headers.get('location'),expected[index]);
+  assert.equal(r.headers.get('location'),url);
  }
 });
 
