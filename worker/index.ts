@@ -39,7 +39,7 @@ export default {async fetch(request:Request,env:Env,ctx:ExecutionContext):Promis
   next.search=url.search;
   next.searchParams.delete('m');
   // Avoid reusing cached 301 responses from the former /blog -> Blogger redirect.
-  if(destination===blogPath && !next.search) next.searchParams.set('ref','blogger');
+  if(destination===blogPath && !next.search) next.searchParams.set('via','blogger');
   return Response.redirect(next.href,301);
  }
  // Normalize before route-specific redirects so old campaigns land in a single hop.

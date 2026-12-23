@@ -38,6 +38,12 @@ test('all rendered internal links, fragment targets and images resolve; the blog
  const services=visible(await html('/site-profissional'));
  for(const p of routes.slice(1)){
   if(p.startsWith('/criacao-de-sites-para-')) assert.ok(services.includes('href="'+p+'#projetos"'),p);
+  else if(p==='/blog') {
+   assert.ok(home.includes('href="/blog?via=site"'));
+   const page=await html('/blog?via=site');
+   assert.ok(page.includes('rel="canonical" href="'+origin+'/blog"'));
+   assert.ok(visible(page).includes('href="'+articleRoutes[0]+'"'));
+  }
   else if(articleRoutes.includes(p)) assert.ok(visible(await html('/blog')).includes('href="'+p+'"'),p);
   else assert.ok(home.includes('href="'+p+'"'),p);
  }
@@ -46,7 +52,7 @@ test('all rendered internal links, fragment targets and images resolve; the blog
  for(const [tag,src]of [...h.matchAll(/(<img\b[^>]*src="([^"]+)"[^>]*>)/g)].map(m=>[m[1],m[2]])){assert.ok(existsSync('public'+src),src);assert.match(tag,/width="\d+"/);assert.match(tag,/height="\d+"/);}}
 });
 test('Blogger visitors reach the main site and removed articles return 410',async()=>{
- for(const [from,to] of [['/','/blog?ref=blogger'],['/?utm_source=email','/blog?utm_source=email'],['/2026/12/blog-post.html?m=1&utm_source=email',articleRoutes[0]+'?utm_source=email'],['/sitemap.xml','/sitemap.xml']]){
+ for(const [from,to] of [['/','/blog?via=blogger'],['/?utm_source=email','/blog?utm_source=email'],['/2026/12/blog-post.html?m=1&utm_source=email',articleRoutes[0]+'?utm_source=email'],['/sitemap.xml','/sitemap.xml']]){
   const response=await worker.fetch(new Request('https://blog.ravytdigital.com'+from),env,ctx);
   assert.equal(response.status,301);
   assert.equal(response.headers.get('location'),origin+to);

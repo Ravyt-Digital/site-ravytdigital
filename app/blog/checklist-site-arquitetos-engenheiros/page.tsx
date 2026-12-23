@@ -1,7 +1,7 @@
 import HomeNavigation from '@/components/HomeNavigation';
 import SiteFooter from '@/components/SiteFooter';
 import StructuredData from '@/components/StructuredData';
-import { blogPath, checklist } from '@/lib/blog';
+import { blogLink, blogPath, checklist } from '@/lib/blog';
 import { pageMetadata, webpage, breadcrumb } from '@/lib/seo';
 import { SITE_URL } from '@/lib/site';
 
@@ -22,7 +22,7 @@ export default function Checklist() {
     ]}} />
     <main id="conteudo" className="studio journal">
       <article className="frame journal-reading">
-        <a className="kicker" href="/blog">← Blog da Ravyt Digital</a>
+        <a className="kicker" href={blogLink}>← Blog da Ravyt Digital</a>
         <h1>{title}</h1>
         <p className="byline">Equipe Ravyt Digital · Atualizado em <time dateTime="2026-12-23">23 de dezembro de 2026</time></p>
         <p>Você tem fotos de vários projetos e quer montar o site do escritório. Por onde começar? Escolha um trabalho parecido com os que você quer fechar e explique o que o cliente pediu, o que sua equipe fez e qual foi o resultado.</p>

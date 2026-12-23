@@ -1,4 +1,5 @@
 'use client';
+import { blogLink } from '@/lib/blog';
 import { homePath, contactHref } from '@/lib/services';
 import { useState } from 'react';
 import { websitePath } from '@/lib/services';
@@ -7,14 +8,14 @@ const links = [
   ['Início', '/'],
   ['Sites', websitePath],
   ['Aplicativos', '/#aplicativos'],
-  ['Blog', '/blog'],
+  ['Blog', blogLink],
 ];
 const homeLinks = [
   ['Início', '#inicio'],
   ['Como funciona', '#como-funciona'],
   ['Valores', '#simular-site'],
   ['Dúvidas', '#perguntas'],
-  ['Blog', '/blog'],
+  ['Blog', blogLink],
 ];
 export default function HomeNavigation({ calculator = false }: { calculator?: boolean }) {
   const [open, setOpen] = useState(false);
