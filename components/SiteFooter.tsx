@@ -25,7 +25,7 @@ export default function SiteFooter({ general = false }: { general?: boolean }) {
                 loading="lazy"
               />
             </a>
-            <p>{general ? 'Criação de sites profissionais, SEO e GEO.' : 'Sites e aplicativos para engenheiros e arquitetos.'}</p>
+            <p>Criação de sites profissionais, SEO e GEO.</p>
             <p>
               Teresina, Piauí
               <br />
@@ -37,7 +37,7 @@ export default function SiteFooter({ general = false }: { general?: boolean }) {
             <a href="/site-profissional">{general ? 'Valores e escopo dos sites' : 'Criação de sites'}</a>
             <a id={general ? 'aplicativos' : undefined} href="/desenvolvimento-de-aplicativos-em-teresina">Desenvolvimento de aplicativos</a>
             <a href={general ? '#simular-site' : contactHref}>Reformulação de sites</a>
-            <a href="/criacao-de-sites-em-teresina">Criação de sites em Teresina</a>
+            <a href="/criacao-de-sites-em-teresina">Orçamento de site em Teresina</a>
           </div>
           <div id="guias">
             <strong>Conheça a Ravyt</strong>

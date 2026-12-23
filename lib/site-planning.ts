@@ -4,7 +4,7 @@ export const websiteStartingPriceAnswer = `Na Ravyt, a estrutura de um site de u
 
 export const websitePlanningFaqs = [
   {
-    question:'Quanto custa um site para arquitetos ou engenheiros?',
+    question:'Quanto custa um site para minha empresa?',
     answer:websiteStartingPriceAnswer,
   },
   {
@@ -12,8 +12,8 @@ export const websitePlanningFaqs = [
     answer:'Uma galeria com vários projetos no mesmo endereço pode ocupar uma única página. Se cada projeto tiver um endereço próprio, com fotos e descrição, cada endereço conta como uma página de projeto. Essa organização é definida no orçamento.',
   },
   {
-    question:'O que devo preparar para criar o site do meu escritório?',
-    answer:'Separe a descrição dos serviços, as regiões atendidas, os contatos e uma seleção de projetos ou obras. Para cada trabalho, informe tipologia, escopo, etapa, imagens autorizadas e créditos. O orçamento define quem prepara os textos e as imagens.',
+    question:'O que devo preparar para criar o site da minha empresa?',
+    answer:'Separe a descrição dos serviços, as regiões atendidas, os contatos e exemplos de trabalhos realizados. Inclua uma breve descrição, imagens autorizadas e créditos. O orçamento define quem prepara os textos e as imagens.',
   },
   {
     question:'O site inclui domínio e hospedagem?',

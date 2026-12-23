@@ -1,12 +1,12 @@
 export const pages = {
   teresina: {
     slug: 'criacao-de-sites-em-teresina',
-    title: 'Criação de sites em Teresina',
+    title: 'Orçamento de site em Teresina',
     label: 'Teresina • Piauí',
     description:
-      'A Ravyt Digital desenvolve sites em Teresina para profissionais e empresas. Veja projetos, compare opções e simule o investimento a partir de R$ 700.',
+      'Veja quanto custa criar um site em Teresina. Compare os valores de uma e três páginas e calcule o orçamento para divulgar seus serviços na região.',
     intro:
-      'Seu cliente recebeu uma indicação e pesquisou seu nome. O que ele encontra? Criamos sites para que as pessoas conheçam seu trabalho e saibam como pedir um orçamento.',
+      'A partir de R$ 700, sua empresa pode apresentar os serviços, mostrar os bairros de Teresina onde atende e receber pedidos pelo WhatsApp em uma única página.',
     heading: 'O que seu cliente quer saber antes de ligar?',
     items: [
       [
@@ -15,7 +15,7 @@ export const pages = {
       ],
       [
         'Já fez algo parecido?',
-        'Mostre uma obra ou um projeto do seu portfólio com fotos autorizadas e uma breve explicação do que sua equipe entregou.',
+        'Mostre um serviço que você realizou na região. Com autorização do cliente, inclua fotos e explique como resolveu o problema.',
       ],
       [
         'Como pedir um orçamento?',
@@ -23,7 +23,7 @@ export const pages = {
       ],
     ],
     detail: 'Quanto custa criar um site em Teresina?',
-    body: 'O site de uma página com até cinco seções começa em R$ 700. Uma estrutura possível reúne apresentação, serviços, portfólio, dúvidas e contato. Páginas extras, produção de conteúdo, integrações e domínio dependem da proposta.',
+    body: 'Uma página com até cinco seções custa R$ 700. Se você quiser uma página inicial e duas páginas para detalhar serviços diferentes, a estrutura fica em R$ 1.400. Os dois exemplos consideram textos e imagens enviados por você. Domínio, integrações e produção de conteúdo podem ter custos à parte.',
     note: 'A Ravyt Digital tem sede em Teresina, PI. O planejamento, a aprovação e a publicação podem ser feitos online, inclusive para quem está em outra cidade.',
   },
   arquitetos: {

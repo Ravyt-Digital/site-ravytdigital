@@ -26,6 +26,8 @@ const questions = [
     'Não. Selecione “Outra quantidade ou ainda não sei”. Conte o que sua empresa vende e o que o visitante precisa fazer no site. A gente ajuda a definir a estrutura.'],
   ['Já tenho um site. Posso pedir uma reformulação?',
     'Sim. Escolha as páginas e os recursos que deseja manter ou acrescentar. Inclua o endereço atual na revisão do orçamento para avaliarmos o que pode ser aproveitado.'],
+  ['Minha empresa fica em São Paulo. Posso contratar a Ravyt?',
+    'Sim. Nossa equipe fica em Teresina e atende todo o Brasil online. Você monta o orçamento, envia suas escolhas pelo WhatsApp e combina o prazo com a gente. Depois, você revisa as páginas e aprova o site antes da publicação.'],
   ['Vou pagar mensalidade?',
     'Para sites estáticos, oferecemos hospedagem na Cloudflare com endereço rvt.bio. Domínio próprio, hospedagem externa e assinaturas de ferramentas podem gerar cobranças recorrentes.'],
   ['O valor da calculadora é definitivo?',
@@ -54,9 +56,9 @@ export default function Home() {
         <section id="inicio" className="estimate-hero">
           <div className="frame estimate-grid">
             <div className="estimate-intro">
-              <span className="kicker">Criação de sites profissionais</span>
-              <h1>Quanto custa criar um site para a <span>sua empresa?</span></h1>
-              <p>Monte seu orçamento em quatro etapas. Escolha o que seu site precisa ter, acompanhe o valor e envie suas escolhas para a Ravyt pelo WhatsApp.</p>
+              <span className="kicker">De Teresina para todo o Brasil</span>
+              <h1>Criação de sites <span>profissionais</span></h1>
+              <p>Quanto custa criar um site para sua empresa? Escolha as páginas e os recursos em quatro etapas, veja o valor e envie seu orçamento pelo WhatsApp.</p>
               <p className="estimate-from"><b>Sites a partir de R$ {rates.base}</b>
                 Uma página com até cinco seções, botão de WhatsApp e conteúdo fornecido por você.
               </p>
@@ -122,7 +124,7 @@ export default function Home() {
             <div>
               <span className="kicker">SEO e GEO</span>
               <h2>Quer que mais clientes encontrem sua empresa?</h2>
-              <p>A Ravyt Digital é uma agência de <a href="/criacao-de-sites-em-teresina">criação de sites em Teresina</a>, especializada em SEO e GEO. Atendemos empresas e profissionais de todo o Brasil.</p>
+              <p>A Ravyt Digital é uma agência de criação de sites em Teresina, especializada em SEO e GEO. Atendemos empresas e profissionais de todo o Brasil.</p>
             </div>
             <div>
               <h3>Buscas no Google</h3>

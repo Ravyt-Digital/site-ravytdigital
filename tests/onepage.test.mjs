@@ -8,7 +8,7 @@ test('home offers professional websites nationwide and keeps the estimator witho
  const h=await home(),v=visible(h);assert.equal((await request('/')).status,200);assert.equal((v.match(/<h1[ >]/g)||[]).length,1);
  for(const id of ['inicio','servicos','aplicativos','simular-site','perguntas','como-funciona','contato','guias'])assert.ok(v.includes('id="'+id+'"'),id);
  for(const text of ['Criação de sites','Quanto custa criar um site','Teresina, Piauí','Calculadora de orçamento','De quantas páginas seu site precisa?','todo o Brasil','Blog ou portal','SEO e GEO','Desenvolvimento de aplicativos'])assert.ok(v.includes(text),text);
- assert.match(v,/Criação de sites profissionais/);
+ assert.equal(v.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)?.[1].replace(/<[^>]*>/g,''),'Criação de sites profissionais');
  assert.doesNotMatch(v,/Nina Valença|Vértice Norte|Projetos conceituais|id="(?:projetos|arquitetura|engenharia)"|href="[^"]*#projetos"|src="\/projects\//i);
  assert.doesNotMatch(v,/href="\/criacao-de-sites-para-(?:arquitetos|engenheiros)/);
  const logo = '/brand/ravyt-logo-high-contrast.webp';
@@ -26,6 +26,8 @@ test('home offers professional websites nationwide and keeps the estimator witho
  assert.doesNotMatch(v.match(/<h1[ >][\s\S]*?<\/h1>/)?.[0] || '',/arquiteto|engenheiro/i);
  assert.doesNotMatch(v,/Qual é a sua área de atuação|perdendo clientes|class="wa-float"|<form[ >]/);
  const intro=v.split('id="inicio"')[1].split('id="servicos"')[0];
+ assert.ok(intro.includes('De Teresina para todo o Brasil'));
+ assert.ok(v.includes('Minha empresa fica em São Paulo. Posso contratar a Ravyt?'));
  assert.ok(intro.includes('href="#simular-site"'));
  assert.equal((v.match(/id="simular-site"/g)||[]).length,1);
  assert.ok(intro.includes('id="simular-site"'));
@@ -35,7 +37,7 @@ test('home offers professional websites nationwide and keeps the estimator witho
  assert.doesNotMatch(v,/projeto-antonia-moreira|francisca-antonia-neuro|\/projects\/antonia-moreira/);
  assert.doesNotMatch(h,/id="clientes"|Quem já trabalhou|depoimentos|\/testimonials\//i);
  assert.doesNotMatch(v,/59,90|Cartão NFC|domínio grátis|Google Meu Negócio|data-plan-click|href="\/#planos"/);
- assert.match(h,/<title>Criação de Sites Profissionais com Orçamento Online – Ravyt Digital<\/title>/);
+ assert.match(h,/<title>Criação de Sites em Teresina \| Ravyt Digital<\/title>/);
 });
 test('old diagnostic and contact URLs lead to the quote form; retired content keeps Gone semantics',async()=>{
  for(const path of ['/contato','/diagnostico','/diagnosticos','/en/diagnostico','/fr/diagnostico']){const r=await request(path);assert.equal(r.status,301);assert.equal(r.headers.get('location'),'https://ravytdigital.com/proposta');}
@@ -56,7 +58,7 @@ test('quote buttons lead to a working home contact or estimate destination',asyn
  const h=visible(await home());
  assert.ok(!h.includes('href="https://wa.me/'), 'WhatsApp only after review');
  for(const tag of h.match(/<a [^>]*data-quote-cta[^>]*>/g)||[]) assert.ok(tag.includes('href="#simular-site"'),tag);
- assert.equal((h.split('id="perguntas"')[1].split('</section>')[0].match(/<details[ >]/g)||[]).length,7);
+ assert.equal((h.split('id="perguntas"')[1].split('</section>')[0].match(/<details[ >]/g)||[]).length,8);
  assert.doesNotMatch(h, /<details[^>]+open/);
  for(const path of ['/aplicativos','/criacao-de-aplicativos']){
  const response=await request(path);assert.equal(response.status,301);assert.equal(new URL(response.headers.get('location')).pathname,'/desenvolvimento-de-aplicativos-em-teresina');
