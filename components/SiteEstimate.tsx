@@ -56,17 +56,21 @@ export default function SiteEstimate() {
   const result = calculateEstimate(estimate);
   const hasPendingItems = result.pending.length > 0;
   const allItemsPending = hasPendingItems && !result.rows.length;
-  const shownTotal = !estimate.structure ? 'Escolha o tipo de site' : allItemsPending ? 'Sob orçamento' : money.format(result.total);
+  const shownTotal = allItemsPending ? 'Sob análise' : money.format(result.total);
   const totalLabel = allItemsPending || !estimate.structure ? 'Valor do serviço' :
     hasPendingItems ? 'Subtotal · pode mudar' : step ? 'Itens selecionados' : 'Total do serviço';
   const maxContentPages = commercialPages(estimate.structure) || contentPageLimit;
-  const singlePage = estimate.structure === '1';
+  const nextLabels = ['Escolher como receber contatos', 'Escolher quem prepara o conteúdo', 'Escolher onde publicar', 'Revisar meu orçamento'];
   const titles = [
-    category === 'special' ? 'O que você quer publicar?' : 'Qual é a estrutura do seu site?',
-    singlePage ? 'Como o visitante entra em contato nessa página?' : 'Como o visitante entra em contato no site?',
-    'Quem prepara os textos e as imagens?', 'Onde você quer publicar?',
+    category === 'special' ? 'O que você quer publicar?' : 'De quantas páginas seu site precisa?',
+    'Como seus clientes vão falar com você?',
+    'Quem prepara os textos e as imagens?', 'Onde seu site vai ficar?',
   ];
   const summary = !step ? estimateSummary(estimate) : '';
+  useEffect(() => {
+    setCopyStatus('');
+    setShowCopyText(false);
+  }, [summary]);
   const canReview = steps.every(({key}) => Boolean(estimate[key]));
 
   useEffect(() => {
@@ -87,14 +91,17 @@ export default function SiteEstimate() {
     setIndex(next);
     setCopyStatus('');
     setShowCopyText(false);
-    requestAnimationFrame(() => heading.current?.focus());
+    requestAnimationFrame(() => {
+      heading.current?.focus({preventScroll:true});
+      document.getElementById(estimateId)?.scrollIntoView({block:'start'});
+    });
   }
 
   function changeCategory(next: Category) {
     if (next === category) return;
     const currentStructureIsSpecial = specialProjects.some(({id}) => id === estimate.structure);
     if (estimate.structure && currentStructureIsSpecial !== (next === 'special')) {
-      setEstimate(current => ({...initialEstimate, timing:current.timing}));
+      setEstimate(current => ({...initialEstimate, timing:current.timing, business:current.business, currentUrl:current.currentUrl, notes:current.notes}));
     }
     setCategory(next);
     setIndex(0);
@@ -141,13 +148,13 @@ export default function SiteEstimate() {
   }
 
   const change = (value: string) => { if (step) select(step.key, value); };
-  return <section id={estimateId} className="rd-estimate" aria-labelledby="site-estimate-heading" tabIndex={-1}>
+  return <section id={estimateId} className="rd-estimate" data-started={Boolean(estimate.structure)} aria-labelledby="site-estimate-heading" tabIndex={-1}>
     <div className="rd-estimate-top">
       <div>
-        <p className="rd-estimate-name">Simulador de orçamento</p>
+        <p className="rd-estimate-name">Calculadora de orçamento</p>
         <p className="rd-estimate-step">{step ? `Etapa ${index+1} de ${steps.length} · ${step.label}` : 'Resumo do orçamento'}</p>
       </div>
-      <p className="rd-estimate-total" role="status"><small>{totalLabel}</small><strong className={!estimate.structure ? 'rd-estimate-prompt' : undefined}>{shownTotal}</strong></p>
+      {estimate.structure && <p className="rd-estimate-total" role="status"><small>{totalLabel}</small><strong>{shownTotal}</strong></p>}
     </div>
 
     {index === 0 && <fieldset className="rd-estimate-types">
@@ -158,15 +165,18 @@ export default function SiteEstimate() {
       </label>)}
     </fieldset>}
 
+    {index === 0 && <p className="rd-estimate-note">{category === 'site'
+      ? 'Apresente sua empresa e receba pedidos de orçamento.'
+      : 'Publique artigos, notícias e outros conteúdos com frequência.'}</p>}
     <progress aria-label="Progresso da simulação" max={steps.length} value={Math.min(index+1,steps.length)} />
-    <h2 id="site-estimate-heading" tabIndex={-1} ref={heading}>{step ? titles[index] : 'Seu orçamento de site'}</h2>
+    <h2 id="site-estimate-heading" tabIndex={-1} ref={heading}>{step ? titles[index] : 'Revise suas escolhas'}</h2>
 
     {step?.key === 'structure' && <>
       {category === 'site' && <>
-        <p className="rd-estimate-note">Uma página pode reunir até cinco seções no mesmo endereço, como Início, Sobre, Serviços, Dúvidas e Contato.</p>
+        <p className="rd-estimate-note">Uma página reúne até cinco seções no mesmo endereço. Os exemplos abaixo são sugestões.</p>
         <details className="rd-estimate-details rd-estimate-page-guide">
           <summary>Como contar as páginas do site</summary>
-          <p className="rd-estimate-note">Uma galeria com várias fotos pode ocupar uma única página. Se cada serviço tiver um endereço próprio, conte uma página para cada um. A Política de Privacidade e o aviso de cookies já estão incluídos.</p>
+          <p className="rd-estimate-note">Se o visitante vê tudo ao rolar a tela, conte uma página. Se abre Serviços e Contato em endereços separados, conte essas duas páginas e a inicial. A Política de Privacidade e o aviso de cookies já estão incluídos.</p>
         </details>
       </>}
       <div className={'rd-estimate-options'+(category === 'site' ? ' rd-estimate-pages' : '')} role="radiogroup" aria-labelledby="site-estimate-heading">
@@ -221,6 +231,7 @@ export default function SiteEstimate() {
     </>}
 
     {!step && <>
+      <p className="rd-estimate-note">Confira o projeto. Você pode alterar as opções antes de enviar.</p>
       <ul className="rd-estimate-edits" aria-label="Editar escolhas do orçamento">
         <li><button type="button" className="rd-estimate-back" onClick={()=>editStep(0)}>Editar estrutura</button></li>
         <li><button type="button" className="rd-estimate-back" onClick={()=>editStep(1)}>Editar contato</button></li>
@@ -238,26 +249,35 @@ export default function SiteEstimate() {
       </> : <p className="rd-estimate-note"><strong>{fixedNotice}</strong></p>}
       <p className="rd-estimate-note"><strong>Publicação.</strong> {result.hosting} {publicationFee}</p>
       {result.providerCosts.length > 0 && <p className="rd-estimate-note"><strong>Custos de fornecedores.</strong> {result.providerCosts.join(' ')}</p>}
+      <p className="rd-estimate-note"><strong>Textos e imagens.</strong> {result.materials}</p>
       <details className="rd-estimate-details">
-        <summary>O que está incluído e como funciona a contratação</summary>
-        <p className="rd-estimate-note"><strong>Textos e imagens.</strong> {result.materials}</p>
+        <summary>Como funciona a contratação</summary>
         <p className="rd-estimate-note">{termsNote}</p>
       </details>
       <p className="rd-estimate-note"><strong>Incluído na criação.</strong> {legalItems}. {revisionPolicy}</p>
+      <label className="rd-estimate-field">Nome do negócio (opcional)
+        <input maxLength={80} value={estimate.business} onChange={e=>setEstimate({...estimate,business:e.target.value})} />
+      </label>
+      <label className="rd-estimate-field">Vai reformular um site? Informe o endereço (opcional)
+        <input inputMode="url" maxLength={180} value={estimate.currentUrl} onChange={e=>setEstimate({...estimate,currentUrl:e.target.value})} />
+      </label>
+      <label className="rd-estimate-field">Mais alguma informação? (opcional)
+        <textarea rows={2} maxLength={240} placeholder="Ex.: também tenho interesse em SEO ou GEO" value={estimate.notes} onChange={e=>setEstimate({...estimate,notes:e.target.value})} />
+      </label>
       <div className="rd-estimate-controls">
-        <button type="button" className="rd-estimate-back" onClick={copySummary}>Copiar orçamento</button>
+        <button type="button" className="rd-estimate-back" onClick={copySummary}>Copiar resumo</button>
         <a className="rv-button" href={estimateWhatsApp(summary,referral)} target="_blank" rel="noopener noreferrer"
-          data-contact-cta>{hasPendingItems ? 'Pedir análise pelo WhatsApp' : 'Continuar no WhatsApp'} <span className="rd-arrow rd-arrow-up" aria-hidden="true" /></a>
+          data-contact-cta>{hasPendingItems ? 'Enviar para análise pelo WhatsApp' : 'Enviar minhas escolhas pelo WhatsApp'} <span className="rd-arrow rd-arrow-up" aria-hidden="true" /></a>
       </div>
       {copyStatus && <p className="rd-estimate-note" role="status">{copyStatus}</p>}
       {showCopyText && <label className="rd-estimate-field">Resumo para copiar<textarea ref={summaryField} value={summary} rows={5} readOnly /></label>}
-      <p className="rd-estimate-note">O WhatsApp abre com suas escolhas preenchidas. Você revisa a mensagem antes de enviar.</p>
+      <p className="rd-estimate-note">O WhatsApp abre com suas escolhas preenchidas. Revise e toque em Enviar para a Ravyt receber o seu pedido.</p>
     </>}
 
     {step && <div className="rd-estimate-controls">
       {index > 0 && <button type="button" className="rd-estimate-back" onClick={()=>goTo(index-1)}>Voltar</button>}
       <button type="button" className="rv-button" disabled={!estimate[step.key]} onClick={()=>goTo(editing && canReview ? steps.length : index+1)}>
-        {index === steps.length-1 || (editing && canReview) ? 'Ver orçamento' : 'Continuar'} <span className="rd-arrow rd-arrow-up" aria-hidden="true" />
+        {editing && canReview ? 'Voltar ao resumo' : nextLabels[index]} <span className="rd-arrow rd-arrow-up" aria-hidden="true" />
       </button>
     </div>}
     <noscript><p className="rd-estimate-note"><a href={quoteHref()}>Descreva seu projeto pelo formulário</a>.</p></noscript>

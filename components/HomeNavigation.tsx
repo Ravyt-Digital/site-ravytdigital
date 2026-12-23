@@ -9,11 +9,18 @@ const links = [
   ['Aplicativos', '/#aplicativos'],
   ['Blog', 'https://blog.ravytdigital.com/'],
 ];
-export default function HomeNavigation({ sitesHref = websitePath }: { sitesHref?: string }) {
+const homeLinks = [
+  ['Início', '#inicio'],
+  ['Como funciona', '#como-funciona'],
+  ['Valores', '#simular-site'],
+  ['Dúvidas', '#perguntas'],
+  ['Blog', 'https://blog.ravytdigital.com/'],
+];
+export default function HomeNavigation({ calculator = false }: { calculator?: boolean }) {
   const [open, setOpen] = useState(false);
   return (
     <header
-      className="brand-header"
+      className={calculator ? 'brand-header estimate-header' : 'brand-header'}
       onKeyDown={(e) => {
         if (e.key === 'Escape') setOpen(false);
       }}
@@ -45,14 +52,14 @@ export default function HomeNavigation({ sitesHref = websitePath }: { sitesHref?
           />
         </a>
         <nav id="home-menu" className={open ? 'expanded' : ''} aria-label="Menu principal">
-          {links.map(([label, url]) => (
-            <a key={url} href={url === websitePath ? sitesHref : url} onClick={() => setOpen(false)}>
+          {(calculator ? homeLinks : links).map(([label, url]) => (
+            <a key={url} href={url} onClick={() => setOpen(false)}>
               {label}
             </a>
           ))}
         </nav>
-        <a className="nav-contact" href={contactHref} data-quote-cta onClick={() => setOpen(false)}>
-          Solicitar orçamento <span aria-hidden="true">↗</span>
+        <a className="nav-contact" href={calculator ? '#simular-site' : contactHref} data-quote-cta onClick={() => setOpen(false)}>
+          {calculator ? <><span className="quote-new">Calcular orçamento</span><span className="quote-resume">Continuar orçamento</span></> : 'Solicitar orçamento'} <span aria-hidden="true">↗</span>
         </a>
         <button
           type="button"

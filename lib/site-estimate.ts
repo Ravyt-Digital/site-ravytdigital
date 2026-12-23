@@ -16,7 +16,7 @@ const blog = 'Blog em WordPress';
 const customStructure = 'Quantidade de páginas a definir';
 export const pageOptions: Option[] = Array.from({length:5}, (_, i) => ({
   id:String(i+1), label:pagesLabel(i+1), price:rates.base+i*rates.page,
-  ...(i === 0 ? {detail:'Até cinco seções'} : {}),
+  detail:['Até cinco seções','Início e serviços','Ex.: inclua contato','Ex.: inclua a empresa','Ex.: inclua produtos'][i],
 }));
 pageOptions.push({id:'custom',label:'Outra quantidade ou ainda não sei',detail:'Sob orçamento'});
 
@@ -26,16 +26,16 @@ export const specialProjects: Option[] = [
   {id:'wordpress',label:'Portal de conteúdo em WordPress',detail:'Sob orçamento'},
 ];
 export const contactOptions: Option[] = [
-  {id:'whatsapp',label:'Só o botão de WhatsApp',detail:'Sem custo adicional'},
-  {id:'crm',label:'Integração com CRM',detail:'Um formulário com conector compatível.',price:rates.crm},
-  {id:'other',label:'Integração com outra plataforma',detail:'Uma plataforma externa com integração padrão.',price:rates.other},
+  {id:'whatsapp',label:'Botão de WhatsApp',detail:'Sem custo adicional'},
+  {id:'crm',label:'Formulário ligado ao CRM',detail:'Receba os pedidos no sistema em que acompanha seus clientes.',price:rates.crm},
+  {id:'other',label:'Integração com outra plataforma',detail:'Conecte uma ferramenta por integração padrão.',price:rates.other},
   {id:'custom',label:'Integração personalizada',detail:'Automações, APIs ou várias ferramentas sob orçamento.'},
-  {id:'undecided',label:'Ainda não sei como receber contatos',detail:'A Ravyt ajuda a escolher a forma de contato.'},
+  {id:'undecided',label:'Ainda não sei',detail:'A Ravyt ajuda a escolher a forma de contato.'},
 ];
 export const materialOptions: Option[] = [
-  {id:'ready',label:'Já tenho os materiais',detail:'Envio meus textos e imagens.'},
+  {id:'ready',label:'Já tenho o material',detail:'Envio meus textos e imagens.'},
   {id:'preparing',label:'Ainda estou preparando',detail:'Vou produzir e entregar os materiais.'},
-  {id:'ravyt',label:'Quero que a Ravyt produza',detail:'Uma página por R$ 250,00. Duas ou mais sob orçamento.'},
+  {id:'ravyt',label:'Quero que a Ravyt produza',detail:'R$ 250 para uma página. Duas ou mais sob análise.'},
 ];
 
 const externalHosting = {id:'external',label:'Meu domínio e hospedagem externa',detail:'Você contrata e paga os fornecedores.'};
@@ -47,7 +47,7 @@ const publicationDetails: Record<string,string> = {
 
 const specialHostingDetails = 'Publicação com domínio próprio e hospedagem externa compatível.';
 const integrationCosts = 'Assinaturas do CRM, da plataforma ou do conector, se necessárias, são pagas aos fornecedores.';
-export const initialEstimate = {structure:'', brief:'', contact:'', contactDetail:'', materials:'', contentPages:1, hosting:'', timing:''};
+export const initialEstimate = {structure:'', brief:'', contact:'', contactDetail:'', materials:'', contentPages:1, hosting:'', timing:'',business:'',currentUrl:'',notes:''};
 export type Estimate = typeof initialEstimate;
 
 export function commercialPages(structure: string) {
@@ -73,10 +73,10 @@ export function publicationFor(estimate: Estimate) {
   return {
     help:'Para sites estáticos, a Ravyt oferece hospedagem na Cloudflare e endereço em rvt.bio. Se escolher uma integração, a Ravyt confirma se ela funciona na hospedagem escolhida.',
     options:[
-      {id:'ravyt',label:'Cloudflare e endereço em rvt.bio',detail:'Use um endereço como suaempresa.rvt.bio.'},
-      {id:'own-domain',label:'Cloudflare e domínio próprio',detail:'O cliente registra e renova o domínio.'},
+      {id:'ravyt',label:'Quero usar um endereço da Ravyt',detail:'Use um endereço como suaempresa.rvt.bio.'},
+      {id:'own-domain',label:'Quero usar meu domínio',detail:'O cliente registra e renova o domínio.'},
       externalHosting,
-      {id:'undecided',label:'Ainda preciso decidir'},
+      {id:'undecided',label:'Preciso de orientação'},
     ],
     detail:'Publicação a definir. Cloudflare e rvt.bio estão disponíveis para sites estáticos.',
   };
@@ -139,6 +139,9 @@ export function estimateSummary(estimate: Estimate) {
   const {rows,pending,hosting,providerCosts,materials,structure,contact,total} = calculateEstimate(estimate);
   return [
     'Orçamento do meu projeto com a Ravyt Digital',
+    ...(estimate.business?.trim() ? ['Negócio: '+estimate.business.trim()] : []),
+    ...(estimate.currentUrl?.trim() ? ['Site para reformulação: '+estimate.currentUrl.trim()] : []),
+    ...(estimate.notes?.trim() ? ['Observações: '+estimate.notes.trim()] : []),
     'Estrutura: '+structure,
     ...(estimate.brief.trim() ? ['O que preciso: '+estimate.brief.trim()] : []),
     ...(estimate.timing ? ['Quando preciso: '+estimate.timing] : []),
@@ -158,5 +161,5 @@ export function estimateSummary(estimate: Estimate) {
 export function estimateWhatsApp(summary: string, referral = '') {
   const source = referral ? '\nCódigo de indicação: ' + referral : '';
   return 'https://wa.me/5588996777332?text=' +
-    encodeURIComponent('Olá, Ravyt! Quero conversar sobre este projeto.\n\n' + summary + source);
+    encodeURIComponent('Olá, Ravyt! Montei meu orçamento no site. Podem confirmar o prazo e as condições de pagamento?\n\n' + summary + source);
 }

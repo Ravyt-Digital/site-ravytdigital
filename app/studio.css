@@ -1223,3 +1223,147 @@ body .cookie-actions button {
   #pedido-exemplo { padding: 22px; }
   #pedido-exemplo blockquote { padding: 14px 16px; max-width: 100%; }
 }
+
+/* Home — orçamento em quatro etapas. */
+.estimate-header {
+  position: sticky;
+  top: 0;
+}
+.estimate-header .nav-contact .quote-new,
+.estimate-header .nav-contact .quote-resume {
+  font-size: inherit;
+}
+.estimate-header .quote-resume,
+.estimate-header:has(~ .estimate-home [data-started="true"]) .quote-new {
+  display: none;
+}
+.estimate-header:has(~ .estimate-home [data-started="true"]) .quote-resume { display: inline; }
+.estimate-home :is(section, #contato, #investimento, input, textarea, select, summary, button) {
+  scroll-margin-top: 110px;
+}
+.estimate-home .estimate-hero {
+  padding-block: clamp(32px, 3.6vw, 58px) clamp(46px, 5vw, 84px);
+}
+.estimate-grid {
+  display: grid;
+  grid-template-columns: minmax(0, .93fr) minmax(0, 1.07fr);
+  gap: clamp(32px, 5vw, 78px);
+  align-items: start;
+}
+.estimate-intro { padding-top: clamp(12px, 3vw, 44px); }
+.estimate-intro .kicker { font-size: clamp(14px, 1.2vw, 17px); }
+.estimate-intro h1 {
+  font-size: clamp(42px, 4.6vw, 67px);
+  line-height: 1.04;
+  letter-spacing: -.05em;
+}
+.estimate-intro h1 span { color: #c34308; }
+.estimate-home .estimate-intro .estimate-from {
+  padding-left: 16px;
+  border-left: 3px solid var(--tangerine);
+  font-size: 16px;
+}
+.estimate-from b { display: block; font-size: 1.35em; color: var(--heading); }
+.estimate-home p a { text-decoration: underline; text-underline-offset: 3px; }
+.estimate-home p + h3 { margin-top: 28px; }
+.estimate-home .columns:last-child { margin-bottom: 0; }
+.estimate-home .columns + .action { margin-top: 0; }
+.estimate-end { text-align: center; }
+.estimate-end :is(h2, .action) { margin-inline: auto; }
+.estimate-home .rd-estimate {
+  color-scheme: dark;
+  --muted: #d2dee6;
+  background: var(--blue);
+  border: none;
+  padding: clamp(18px, 2.1vw, 30px);
+  box-shadow: 0 14px 32px #071a2917;
+  overflow-wrap: anywhere;
+}
+.estimate-home .rd-estimate-name { font-size: 1.12rem; letter-spacing: -.025em; }
+.estimate-home #site-estimate-heading {
+  font-size: clamp(20px, 1.75vw, 25px);
+  line-height: 1.18;
+  font-weight: 720;
+  letter-spacing: -.035em;
+  margin-bottom: 12px;
+}
+.estimate-home .rd-estimate-choice,
+.estimate-home .rd-estimate-types label,
+.estimate-home .rd-estimate-back {
+  border-color: #617483;
+  color: white;
+}
+.estimate-home .rd-estimate label:has(input:checked) {
+  border-color: #ff8348;
+  background: #ef53091a;
+  box-shadow: inset 0 0 0 1px #ff8348;
+}
+.estimate-home .rd-estimate-choice:hover { border-color: #ff8348; }
+.estimate-home .rd-estimate-choice strong { font-size: .9rem; }
+.estimate-home .rd-estimate-choice small { font-size: .78rem; margin-top: 3px; }
+.estimate-home .rd-estimate-note,
+.estimate-home .rd-estimate-step,
+.estimate-home .rd-estimate-details summary,
+.estimate-home .rd-estimate-price,
+.estimate-home .rd-estimate-field { font-size: .86rem; }
+.estimate-home .rd-estimate-pages .rd-estimate-choice {
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 3px 9px;
+}
+.estimate-home .rd-estimate-pages .rd-estimate-price { grid-column: 2; text-align: left; }
+.estimate-home .rd-estimate-field :is(input,textarea,select) {
+  font-size: 16px;
+  min-width: 0;
+}
+.estimate-home .rd-estimate-controls .rv-button {
+  display: inline-flex;
+  flex: 1 1 200px;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 13px 12px;
+  gap: 10px;
+  min-height: 48px;
+  white-space: normal;
+  border: none;
+  background: #ff7635;
+  color: var(--blue);
+  font-weight: 740;
+  font-size: 15px;
+  line-height: 1.25;
+  box-shadow: none;
+  cursor: pointer;
+}
+.estimate-home .rd-estimate-controls .rv-button:disabled {
+  background: #364d60;
+  color: #dfebf3;
+  text-decoration: none;
+  transform: none;
+  cursor: not-allowed;
+}
+.estimate-home .rd-estimate-controls .rv-button:hover:not(:disabled) { background: #ff915c; }
+@media (max-width: 900px) {
+  .estimate-grid { grid-template-columns: 100%; max-width: 665px; gap: 24px; }
+  .estimate-intro { padding-top: 0; }
+  .estimate-intro .action { display: none; }
+  .estimate-header .frame { gap: 12px; }
+  .estimate-home :is(section, #contato, #investimento, input, textarea, select, summary, button) { scroll-margin-top: 84px; }
+}
+@media (max-width: 600px) {
+  .estimate-header .frame { gap: 6px; }
+  .estimate-header .nav-contact > span[aria-hidden] { display: none; }
+  .estimate-intro h1 { font-size: clamp(33px, 8.8vw, 43px); }
+  .estimate-intro .kicker { margin-bottom: 14px; font-size: 13px; }
+  .estimate-home .estimate-intro p.fine { font-size: 14px; }
+  .estimate-home .rd-estimate-name { font-size: 1rem; }
+  .estimate-home .rd-estimate-total { text-align: left; }
+  .estimate-home .rd-estimate-controls .rv-button { flex-basis: 150px; }
+  .estimate-home .rd-estimate-pages .rd-estimate-choice { gap: 4px; padding-inline: 7px; }
+  .estimate-home .rd-estimate-choice strong { font-size: .84rem; }
+  .estimate-home .rd-estimate-pages .rd-estimate-price { font-size: .78rem; }
+}
+@media (max-width: 370px) {
+  .estimate-header .nav-contact { padding-inline: 6px; font-size: 11px; }
+  .estimate-home .rd-estimate-pages .rd-estimate-choice { grid-template-columns: auto minmax(0,1fr); }
+  .estimate-home .rd-estimate-pages .rd-estimate-price { grid-column: 1 / -1; text-align: center; }
+}

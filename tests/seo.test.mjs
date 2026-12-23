@@ -114,10 +114,10 @@ test('engineering includes its own quote examples, portfolio, pricing and contac
  assert.equal((page.split('id="duvidas"')[1].split('</section>')[0].match(/<details[ >]/g)||[]).length,6);
  const content=page.replace(/<[^>]+>/g,'');
  const values=visible(await html('/')).split('id="inicio"')[1].split('</section>')[0];
- const prices=[...values.matchAll(/<dd>R\$\s*([\d.]+),00<\/dd>/g)].map(m=>Number(m[1].replaceAll('.','')));
- assert.equal(prices.length,3);
+ const prices=[...values.matchAll(/<span class="rd-estimate-price">R\$\s*([\d.]+),00<\/span>/g)].map(m=>Number(m[1].replaceAll('.','')));
+ assert.deepEqual(prices,[700,1050,1400,1750,2100]);
  assert.ok(content.includes('A partir de R$ '+prices[0]));
- assert.ok(content.includes('adicional custa R$ '+((prices[1]-prices[0])/2)));
+ assert.ok(content.includes('adicional custa R$ '+(prices[1]-prices[0])));
  for(const route of ['/','/criacao-de-sites-para-arquitetos','/criacao-de-sites-em-teresina','/desenvolvimento-de-aplicativos-em-teresina']){
    assert.ok(!visible(await html(route)).includes('id="pedido-exemplo"'),route);
  }

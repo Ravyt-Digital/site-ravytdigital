@@ -3,7 +3,7 @@ import { whatsapp, WhatsIcon } from './Showcase';
 export default function SiteFooter({ general = false }: { general?: boolean }) {
   return (
     <footer className="brand-footer">
-      <a
+      {!general && <a
         href={whatsapp}
         className="wa-float"
         data-contact-cta
@@ -12,7 +12,7 @@ export default function SiteFooter({ general = false }: { general?: boolean }) {
         rel="noopener noreferrer"
       >
         <WhatsIcon />
-      </a>
+      </a>}
       <div className="frame">
         <div className="foot-grid">
           <div>
@@ -25,7 +25,7 @@ export default function SiteFooter({ general = false }: { general?: boolean }) {
                 loading="lazy"
               />
             </a>
-            <p>{general ? 'Sites e aplicativos para empresas e profissionais.' : 'Sites e aplicativos para engenheiros e arquitetos.'}</p>
+            <p>{general ? 'Criação de sites profissionais, SEO e GEO.' : 'Sites e aplicativos para engenheiros e arquitetos.'}</p>
             <p>
               Teresina, Piauí
               <br />
@@ -35,24 +35,24 @@ export default function SiteFooter({ general = false }: { general?: boolean }) {
           <div>
             <strong>Soluções</strong>
             <a href="/site-profissional">{general ? 'Valores e escopo dos sites' : 'Criação de sites'}</a>
-            <a href="/desenvolvimento-de-aplicativos-em-teresina">Desenvolvimento de aplicativos</a>
-            <a href={contactHref}>Reformulação de sites</a>
+            <a id={general ? 'aplicativos' : undefined} href="/desenvolvimento-de-aplicativos-em-teresina">Desenvolvimento de aplicativos</a>
+            <a href={general ? '#simular-site' : contactHref}>Reformulação de sites</a>
             <a href="/criacao-de-sites-em-teresina">Criação de sites em Teresina</a>
           </div>
           <div id="guias">
             <strong>Conheça a Ravyt</strong>
             {!general && <a href={projectsHref}>Projetos</a>}
             <a href="https://blog.ravytdigital.com/">Blog</a>
-            <a href={contactHref} data-quote-cta>
-              Solicitar orçamento
+            <a href={general ? '#simular-site' : contactHref} data-quote-cta>
+              {general ? 'Calcular orçamento' : 'Solicitar orçamento'}
             </a>
             <a href="/indique">Indique a Ravyt</a>
           </div>
           <div>
             <strong>Fale conosco</strong>
-            <a href={whatsapp} data-contact-cta>
+            {general ? <a href="#simular-site" data-quote-cta>Montar meu orçamento</a> : <a href={whatsapp} data-contact-cta>
               WhatsApp ↗
-            </a>
+            </a>}
             <a href="https://www.instagram.com/ravyt.digital/">Instagram · @ravyt.digital ↗</a>
             <a href="https://www.linkedin.com/company/ravytdigital/">LinkedIn ↗</a>
           </div>

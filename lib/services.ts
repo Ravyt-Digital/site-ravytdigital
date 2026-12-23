@@ -6,8 +6,8 @@ export const contactHref = '/#contato';
 export const estimateId = 'simular-site';
 export const estimateHref = '/#' + estimateId;
 
-export const agencyTitle = 'Criação de Sites Profissionais | Ravyt Digital';
-export const agencyDescription = 'Criação e reformulação de sites para empresas e profissionais de todo o Brasil. Veja exemplos e simule seu orçamento com a Ravyt Digital, de Teresina (PI).';
+export const agencyTitle = 'Criação de Sites Profissionais com Orçamento Online – Ravyt Digital';
+export const agencyDescription = 'Calcule o valor do seu site em quatro etapas. Escolha páginas, contato, conteúdo e publicação. A Ravyt Digital fica em Teresina e atende todo o Brasil.';
 
 export const projectTypes = [
   {id: 'site', label: 'Criação ou reformulação de site'},
