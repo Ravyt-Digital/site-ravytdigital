@@ -745,6 +745,93 @@
   font-size: min(10.7vw, clamp(40px, 4.5vw, 64px));
   overflow-wrap: anywhere;
 }
+/* Subheadings and stacked paragraphs in the pricing page. */
+.rd-planning-section h3 {
+  margin-top: 34px;
+  font-size: clamp(20px, 1.7vw, 24px);
+}
+.rd-service-hero h1 ~ p + p {
+  margin-top: 14px;
+}
+/* Outline of a site for professions without a sample project. */
+.site-plan {
+  border: 1px solid #ccd1d4;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #fff;
+  box-shadow: 0 24px 60px #071a2924;
+}
+.site-plan-bar {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 13px 18px;
+  background: #eef1f3;
+  font-size: 14px;
+  color: #34414d;
+}
+.site-plan-bar i {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #b9c2c9;
+}
+.site-plan-bar span {
+  margin-left: 10px;
+}
+.site-plan-body {
+  padding: clamp(22px, 3vw, 40px);
+  display: grid;
+  gap: 12px;
+}
+.site-plan-body > b {
+  font-size: clamp(22px, 2.2vw, 31px);
+  line-height: 1.15;
+  letter-spacing: -0.035em;
+  margin-bottom: 10px;
+}
+.site-plan-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  border: 1px solid #dde2e5;
+  border-radius: 9px;
+  padding: 13px 16px;
+  font-size: clamp(16px, 1.3vw, 18px);
+  letter-spacing: -0.02em;
+}
+.site-plan-row i {
+  font-style: normal;
+  font-weight: 750;
+  color: #c94506;
+}
+.site-plan-action {
+  margin-top: 8px;
+  width: fit-content;
+  background: var(--blue);
+  color: #fff;
+  border-radius: 7px;
+  padding: 12px 20px;
+  font-weight: 650;
+  font-size: 16px;
+}
+.studio .landing-prices {
+  margin-top: 30px;
+  border-collapse: collapse;
+}
+.studio .landing-prices caption {
+  text-align: left;
+  padding-bottom: 10px;
+  color: var(--body);
+}
+.studio .landing-prices th {
+  font-size: 1em;
+  color: #fff;
+}
+.studio .landing-prices td:last-child {
+  white-space: nowrap;
+  font-weight: 700;
+}
 .landing .hero-photo {
   max-width: 110%;
   margin-right: -6%;

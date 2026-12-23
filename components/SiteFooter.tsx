@@ -38,7 +38,11 @@ export default function SiteFooter({ general = false }: { general?: boolean }) {
             <a href="/site-profissional">{general ? 'Valores e escopo dos sites' : 'Criação de sites'}</a>
             <a id={general ? 'aplicativos' : undefined} href="/desenvolvimento-de-aplicativos-em-teresina">Desenvolvimento de aplicativos</a>
             <a href={general ? '#simular-site' : contactHref}>Reformulação de sites</a>
-            <a href="/criacao-de-sites-em-teresina">Orçamento de site em Teresina</a>
+            <a href="/criacao-de-sites-em-teresina">Criação de sites em Teresina</a>
+            {!general && <>
+              <a href="/criacao-de-sites-para-advogados">Sites para advogados</a>
+              <a href="/criacao-de-sites-para-dentistas">Sites para dentistas</a>
+            </>}
           </div>
           <div id="guias">
             <strong>Conheça a Ravyt</strong>
@@ -141,7 +145,7 @@ export default function SiteFooter({ general = false }: { general?: boolean }) {
               <h2>Finalidade do site</h2>
               <p>
                 Este site apresenta os serviços de criação de sites e aplicativos da Ravyt Digital para{' '}
-                {general ? 'empresas e profissionais' : 'arquitetos e engenheiros'} e recebe solicitações de orçamento pelo formulário ou pelo WhatsApp.
+                empresas e profissionais e recebe solicitações de orçamento pelo formulário ou pelo WhatsApp.
               </p>
               <h2>Limites e responsabilidades</h2>
               <p>

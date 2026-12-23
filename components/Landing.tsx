@@ -1,4 +1,4 @@
-import { projectsHref, contactHref, estimateHref } from '@/lib/services';
+import { contactHref, estimateHref } from '@/lib/services';
 import ArchitectureQuestions from './ArchitectureQuestions';
 import EngineeringExamples from './EngineeringExamples';
 import EngineeringQuestions from './EngineeringQuestions';
@@ -9,6 +9,8 @@ import SiteFooter from './SiteFooter';
 import StructuredData from './StructuredData';
 import { Photo, AppDemo, HeroPhoto, whatsapp } from './Showcase';
 import { pages } from '@/lib/landing';
+import { detailsFor } from '@/lib/landing-details';
+import { SitePlan, LandingAreas, LandingPrices, LandingRules, LandingRequest, LandingQuestions } from './LandingSections';
 import { webpage, breadcrumb } from '@/lib/seo';
 import { SITE_URL } from '@/lib/site';
 
@@ -19,7 +21,11 @@ export default function Landing({ kind }: { kind: keyof typeof pages }) {
     architecture = kind === 'arquitetos',
     engineering = kind === 'engenheiros',
     app = kind === 'apps',
-    local = kind === 'teresina' || app;
+    local = kind === 'teresina' || app,
+    details = detailsFor(kind),
+    sector = !local;
+  const examplesHref = architecture || engineering ? '#projetos' : details?.prices ? '#precos' : '#duvidas';
+  const examplesLabel = architecture || engineering ? 'Ver exemplo de site' : details?.prices ? 'Ver preços' : 'Tirar dúvidas';
   const service = {
     '@type': 'Service',
     '@id': url + '#service',
@@ -50,12 +56,12 @@ export default function Landing({ kind }: { kind: keyof typeof pages }) {
                 Solicitar orçamento <span>→</span>
               </a>
               {!app && (
-                <a className="underline-link" href={local ? projectsHref : '#projetos'}>
-                  {local ? 'Ver projetos' : 'Ver exemplo de site'} ↗
+                <a className="underline-link" href={examplesHref}>
+                  {examplesLabel} <span aria-hidden="true">↓</span>
                 </a>
               )}
             </div>
-            {app ? <AppDemo /> : local || architecture ? <HeroPhoto /> : <Photo priority />}
+            {app ? <AppDemo /> : details?.plan ? <SitePlan plan={details.plan} /> : local || architecture ? <HeroPhoto /> : <Photo priority />}
           </div>
         </section>
         <section className="night">
@@ -72,6 +78,10 @@ export default function Landing({ kind }: { kind: keyof typeof pages }) {
             </ol>
           </div>
         </section>
+        {details?.areas && <LandingAreas areas={details.areas} />}
+        {details?.prices && <LandingPrices prices={details.prices} />}
+        {details?.rules && <LandingRules rules={details.rules} />}
+        {details?.request && <LandingRequest request={details.request} />}
         {(architecture || engineering) && (
           <section id="projetos">
             <div className="frame">
@@ -103,7 +113,7 @@ export default function Landing({ kind }: { kind: keyof typeof pages }) {
           <div className="frame two">
             <div>
               <h2>{p.detail}</h2>
-              {(architecture || engineering) && (
+              {sector && (
                 <p>
                   <b>A partir de R$ {rates.base} para uma página com até cinco seções.</b>{' '}
                   Cada página adicional custa R$ {rates.page} na estrutura de até cinco páginas. Conteúdo, integrações e domínio podem ter custos à parte.
@@ -147,6 +157,7 @@ export default function Landing({ kind }: { kind: keyof typeof pages }) {
         </section>
         {architecture && <ArchitectureQuestions />}
         {engineering && <EngineeringQuestions />}
+        {details && <LandingQuestions questions={details.questions} />}
       </main>
       <SiteFooter />
     </>

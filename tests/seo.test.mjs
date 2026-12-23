@@ -4,13 +4,14 @@ const origin='https://www.ravyt.digital';const request=(path,options)=>worker.fe
 const verticals=['/sites-para-escritorios-de-arquitetura','/sites-para-empresas-de-engenharia'];
 const articleRoutes=['/blog/checklist-site-arquitetos-engenheiros'];
 const removedArticleRoutes=['/quanto-custa-criar-um-site','/site-institucional-paginas-essenciais','/blog/instagram-nao-substitui-site-proprio','/blog/site-bonito-nao-basta','/blog/dominio-e-hospedagem','/blog/como-escolher-tecnologia-do-site','/blog/como-montar-portfolio-de-arquitetura-e-engenharia'];
-const serviceRoutes=['/site-profissional','/criacao-de-sites-em-teresina','/criacao-de-sites-para-arquitetos','/criacao-de-sites-para-engenheiros','/desenvolvimento-de-aplicativos-em-teresina'];
+const serviceRoutes=['/site-profissional','/criacao-de-sites-em-teresina','/criacao-de-sites-para-arquitetos','/criacao-de-sites-para-engenheiros','/criacao-de-sites-para-advogados','/criacao-de-sites-para-dentistas','/desenvolvimento-de-aplicativos-em-teresina'];
 const routes=['/','/indique',...serviceRoutes,'/blog',...articleRoutes];
 const rendered=new Map();const html=async path=>{if(!rendered.has(path))rendered.set(path,await(await request(path)).text());return rendered.get(path)};
 const visible=h=>h.replace(/<script\b[\s\S]*?<\/script>/g,'').replace(/<style\b[\s\S]*?<\/style>/g,'');
 test('every indexable page has unique server-rendered metadata and a self canonical',async()=>{
  const titles=new Set(),descriptions=new Set();for(const path of routes){const r=await request(path);assert.equal(r.status,200,path);const h=await html(path);const title=h.match(/<title>(.*?)<\/title>/s)?.[1],description=h.match(/<meta name="description" content="([^"]+)"/)?.[1];assert.ok(title);assert.ok(description);titles.add(title);descriptions.add(description);assert.equal((visible(h).match(/<h1(?:\s|>)/g)||[]).length,1,path);assert.ok(h.includes('lang="pt-BR"'));assert.ok(h.includes('rel="canonical" href="'+origin+path+'"'));assert.ok(h.includes('property="og:url" content="'+origin+path+'"'));assert.ok(h.includes('name="twitter:title" content="'+title+'"'));assert.doesNotMatch(h,/<meta[^>]+content="noindex/);}
- assert.ok(titles.has('Orçamento de site em Teresina | Ravyt Digital'));
+ assert.ok(titles.has('Criação de Sites em Teresina: Preços e Etapas | Ravyt Digital'));
+ for(const p of [...titles])assert.ok(p.length<=65,p);for(const d of descriptions)assert.ok(d.length<=165,d);
  assert.equal(titles.size,routes.length);assert.equal(descriptions.size,routes.length);
 });
 test('sitemap, robots, structured data and meaningful legacy redirects agree with current routes',async()=>{
@@ -37,7 +38,8 @@ test('all rendered internal links, fragment targets and images resolve; the blog
  const home=visible(await html('/'));
  const services=visible(await html('/site-profissional'));
  for(const p of routes.slice(1)){
-  if(p.startsWith('/criacao-de-sites-para-')) assert.ok(services.includes('href="'+p+'#projetos"'),p);
+  if(/para-(?:advogados|dentistas)$/.test(p)) assert.ok(services.includes('href="'+p+'"'),p);
+  else if(p.startsWith('/criacao-de-sites-para-')) assert.ok(services.includes('href="'+p+'#projetos"'),p);
   else if(p==='/blog') {
    assert.ok(home.includes('href="/blog?via=site"'));
    const page=await html('/blog?via=site');
@@ -134,5 +136,28 @@ test('engineering includes its own quote examples, portfolio, pricing and contac
  assert.ok(content.includes('adicional custa R$ '+(prices[1]-prices[0])));
  for(const route of ['/','/criacao-de-sites-para-arquitetos','/criacao-de-sites-em-teresina','/desenvolvimento-de-aplicativos-em-teresina']){
    assert.ok(!visible(await html(route)).includes('id="pedido-exemplo"'),route);
+ }
+});
+
+test('Teresina page answers price, area served and common questions in the initial HTML', async () => {
+ const page=visible(await html('/criacao-de-sites-em-teresina'));
+ assert.match(page,/<h1[^>]*>Criação de sites em Teresina<\/h1>/);
+ const table=page.match(/<table\b[\s\S]*?<\/table>/)?.[0] || '';
+ for(const price of ['700,00','1.050,00','1.400,00','1.750,00','2.100,00'])assert.ok(table.includes(price),price);
+ assert.ok(page.includes('Timon'));
+ assert.equal((page.split('id="duvidas"')[1].split('</section>')[0].match(/<details[ >]/g)||[]).length,6);
+ assert.ok(!visible(await html('/')).includes('<h1>Criação de sites em Teresina'));
+});
+
+test('regulated professions show the advertising rules, the source and no invented client', async () => {
+ for(const [path,rule,source] of [
+  ['/criacao-de-sites-para-advogados','Provimento 205/2021','oabes.org.br'],
+  ['/criacao-de-sites-para-dentistas','responsável técnico','website.cfo.org.br'],
+ ]){
+  const page=visible(await html(path));
+  assert.ok(page.includes(rule),path);assert.ok(page.includes(source),path);
+  assert.ok(page.includes('não substitui a consulta'),path);
+  assert.ok(page.includes('href="/#simular-site"'),path);
+  assert.doesNotMatch(page,/Nina Valença|Vértice Norte|depoimento|nossos clientes/i,path);
  }
 });

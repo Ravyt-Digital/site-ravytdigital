@@ -6,7 +6,7 @@ export const contactHref = '/#contato';
 export const estimateId = 'simular-site';
 export const estimateHref = '/#' + estimateId;
 
-export const agencyTitle = 'Criação de Sites em Teresina | Ravyt Digital';
+export const agencyTitle = 'Criação de Sites Profissionais | Ravyt Digital';
 export const agencyDescription = 'Agência de criação de sites em Teresina com atendimento online em todo o Brasil. Sites profissionais a partir de R$ 700. Calcule seu orçamento em quatro etapas.';
 
 export const projectTypes = [

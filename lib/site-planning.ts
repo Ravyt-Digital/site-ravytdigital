@@ -1,4 +1,24 @@
-import {money, rates} from './site-estimate';
+import {calculateEstimate, initialEstimate, money, pageOptions, rates, type Estimate} from './site-estimate';
+
+const pricedPages = pageOptions.filter(option => option.price !== undefined);
+const topPrice = pricedPages.at(-1)!;
+export const websitePriceSummary = `Na Ravyt, um site profissional custa de ${money.format(rates.base)}, com uma página, a ${money.format(topPrice.price!)}, com cinco páginas. Você envia os textos e as imagens. Conteúdo, integrações e domínio próprio podem ter custos à parte.`;
+
+export const priceFactors = [
+  ['Páginas extras', `${money.format(rates.page)} por página, nas opções de até cinco páginas`],
+  ['Textos e imagens', `${money.format(rates.content)} para a Ravyt produzir o material de uma página; duas ou mais são orçadas à parte`],
+  ['Formulário ligado ao CRM', `${money.format(rates.crm)}, mais a assinatura da ferramenta, se houver`],
+  ['Integração com outra plataforma', `${money.format(rates.other)} por integração padrão`],
+  ['Blog em WordPress', `${money.format(rates.blog)}, com domínio e hospedagem externa pagos aos fornecedores`],
+] as const;
+
+const total = (choices: Partial<Estimate>) => calculateEstimate({...initialEstimate, ...choices}).total;
+export const priceExamples = [
+  {scope: 'Uma página, com textos e imagens enviados por você', total: total({structure:'1', contact:'whatsapp', materials:'ready'})},
+  {scope: 'Uma página, com material produzido pela Ravyt', total: total({structure:'1', contact:'whatsapp', materials:'ravyt'})},
+  {scope: 'Três páginas e formulário ligado ao CRM', total: total({structure:'3', contact:'crm', materials:'ready'})},
+  {scope: 'Blog em WordPress, com artigos enviados por você', total: total({structure:'blog', contact:'whatsapp', materials:'ready'})},
+];
 
 export const websiteStartingPriceAnswer = `Na Ravyt, a estrutura de um site de uma página, com até cinco seções, custa ${money.format(rates.base)}. Cada página comercial adicional custa ${money.format(rates.page)}, nas opções de até cinco páginas. Produção de materiais, integrações e custos de fornecedores dependem das escolhas no simulador e do escopo da proposta.`;
 

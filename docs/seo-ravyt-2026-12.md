@@ -78,3 +78,12 @@ Condição para expansão: dados próprios suficientes para que cada URL resolva
 - `node --test tests/*.test.mjs`: 23 testes aprovados, incluindo navegação, canonical, sitemap, privacidade, formulários, preços renderizados e consistência das entidades.
 - A prévia local iniciou, mas não ficou acessível ao navegador desta sessão; inspeção visual das alterações ainda não confirmada.
 - O Worker de produção `site-ravyt-digital` está associado a `ravytdigital.com` e ao repositório confirmado. O painel da Cloudflare informou que o projeto está desconectado da conta Git. A CLI local também não está autenticada. Publicação pendente de restabelecer um desses meios de acesso, preservando a vinculação D1 comercial existente.
+
+## Atualização de 23 de dezembro de 2026
+
+- O domínio canônico passou a ser https://www.ravyt.digital. Na Cloudflare, ravytdigital.com redireciona por 301 para o mesmo caminho.
+- `/criacao-de-sites-em-teresina` passa a responder à busca "criação de sites em Teresina". O título da home foi trocado para "Criação de Sites Profissionais" para as duas páginas não disputarem o mesmo termo.
+- `/site-profissional` responde a "quanto custa um site profissional" logo no início e mostra os itens que mudam o preço. As somas usam `calculateEstimate`, a mesma função do simulador.
+- Páginas para advogados e dentistas criadas depois de validar a procura em ferramenta de palavras-chave, como pedia a condição de expansão acima. Cada uma tem conteúdo próprio sobre as regras de publicidade da profissão, com link para a norma. Não há clientes, casos nem depoimentos.
+- Revisar as regras da OAB e do CFO a cada seis meses. Em 2026 havia notícia de revisão do Provimento 205/2021.
+- Pendente de decisão: `LocalBusiness` nos dados estruturados, que depende de confirmar endereço público, telefone e horários.

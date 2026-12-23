@@ -7,10 +7,10 @@ import {breadcrumb, pageMetadata, webpage} from '@/lib/seo';
 import {websitePath as path} from '@/lib/services';
 import {websiteService} from '@/lib/structured-data';
 import {money, pageOptions, publicationFee, revisionPolicy} from '@/lib/site-estimate';
-import {websitePlanningFaqs, websiteStartingPriceAnswer} from '@/lib/site-planning';
+import {priceExamples, priceFactors, websitePlanningFaqs, websitePriceSummary, websiteStartingPriceAnswer} from '@/lib/site-planning';
 
-const title = 'Criação de Sites: Valores e Escopo | Ravyt Digital';
-const description = 'Compare os preços de sites de uma a cinco páginas. Veja o que está incluído, quais materiais enviar e como calcular o orçamento online com a Ravyt Digital.';
+const title = 'Quanto Custa um Site Profissional? | Ravyt Digital';
+const description = 'Um site profissional custa de R$ 700 a R$ 2.100 na Ravyt, de uma a cinco páginas. Veja o que está incluído, o que muda o preço e calcule seu orçamento.';
 export const metadata = pageMetadata(path, title, description);
 
 export default function ProfessionalPage() {
@@ -21,8 +21,9 @@ export default function ProfessionalPage() {
         <li><a href={homePath}>Início</a></li><li aria-current="page">Criação de sites</li>
       </ol></nav></div>
       <section className="rv-section shell rd-split rd-service-hero">
-        <div><h1>Quanto custa criar um <em>site profissional?</em></h1>
-          <p>Compare o valor de uma a cinco páginas e escolha o que faz sentido para sua empresa. Do orçamento à publicação, atendemos online em todo o Brasil.</p>
+        <div><h1>Quanto custa um <em>site profissional?</em></h1>
+          <p>{websitePriceSummary}</p>
+          <p>Do orçamento à publicação, atendemos online em todo o Brasil.</p>
           <div className="rv-actions"><QuoteLink /></div>
         </div>
         <aside className="rd-service-panel" aria-labelledby="site-examples">
@@ -33,21 +34,6 @@ export default function ProfessionalPage() {
             <li><strong>Página de divulgação</strong><span>Para apresentar uma oferta e receber pedidos de orçamento pelo WhatsApp.</span></li>
           </ul>
         </aside>
-      </section>
-      <section className="rv-section shell rv-seo-section"><h2>Como definimos o escopo</h2>
-        <div className="rv-seo-grid">
-          <article><h3>Páginas e conteúdo</h3><p>Definimos como apresentar serviços, equipe e portfólio. O orçamento indica quais páginas serão criadas, quem prepara fotos e textos e quais revisões estão previstas.</p></article>
-          <article><h3>Navegação e funcionalidades</h3><p>Projetamos a navegação para celular e computador. Você escolhe se precisa de galeria de fotos, páginas para cada serviço ou formulários de orçamento.</p></article>
-          <article><h3>Publicação e busca</h3><p>Definimos domínio, hospedagem e acessos. Na publicação, conferimos navegação, links e a configuração das páginas que devem aparecer nas buscas.</p></article>
-        </div>
-      </section>
-      <section className="rv-section shell rv-seo-section" aria-labelledby="site-planning">
-        <h2 id="site-planning">Antes de pedir um orçamento</h2>
-        <div className="rv-seo-grid">
-          <article><h3><a href="#investimento">Custos e escopo</a></h3><p>Compare os valores de estrutura e entenda o que pode mudar conforme os recursos e os materiais.</p></article>
-          <article><h3><a href="#materiais">Páginas e portfólio</a></h3><p>Confira a lista de textos, fotos e contatos para enviar.</p></article>
-          <article><h3><a href="#publicacao">Domínio e hospedagem</a></h3><p>Confira custos de fornecedores, acessos e responsabilidades após a publicação.</p></article>
-        </div>
       </section>
       <section className="rv-section shell rv-seo-section rd-planning-section" id="investimento" aria-labelledby="investment-title">
         <h2 id="investment-title">Preço do site por número de páginas</h2>
@@ -64,6 +50,32 @@ export default function ProfessionalPage() {
         <p>{publicationFee} {revisionPolicy}</p>
         <a className="rv-text-link" href={estimateHref}>Simule o valor com os recursos do seu site</a>
       </section>
+      <section className="rv-section shell rv-seo-section rd-planning-section" aria-labelledby="factors-title">
+        <h2 id="factors-title">O que muda o preço de um site?</h2>
+        <p>O número de páginas define a base. Estes itens entram no valor quando você precisa deles:</p>
+        <ul>{priceFactors.map(([name,text]) => <li key={name}><strong>{name}:</strong> {text}</li>)}</ul>
+        <h3>Exemplos de orçamento</h3>
+        <table className="rd-planning-table">
+          <caption>Somas feitas com a mesma tabela do simulador, sem custos de fornecedores</caption>
+          <thead><tr><th scope="col">O que o site inclui</th><th scope="col">Valor da criação</th></tr></thead>
+          <tbody>{priceExamples.map(({scope,total}) => <tr key={scope}><th scope="row">{scope}</th><td>{money.format(total)}</td></tr>)}</tbody>
+        </table>
+      </section>
+      <section className="rv-section shell rv-seo-section"><h2>Como definimos o escopo</h2>
+        <div className="rv-seo-grid">
+          <article><h3>Páginas e conteúdo</h3><p>Definimos como apresentar serviços, equipe e portfólio. O orçamento indica quais páginas serão criadas, quem prepara fotos e textos e quais revisões estão previstas.</p></article>
+          <article><h3>Navegação e funcionalidades</h3><p>Projetamos a navegação para celular e computador. Você escolhe se precisa de galeria de fotos, páginas para cada serviço ou formulários de orçamento.</p></article>
+          <article><h3>Publicação e busca</h3><p>Definimos domínio, hospedagem e acessos. Na publicação, conferimos navegação, links e a configuração das páginas que devem aparecer nas buscas.</p></article>
+        </div>
+      </section>
+      <section className="rv-section shell rv-seo-section" aria-labelledby="site-planning">
+        <h2 id="site-planning">Antes de pedir um orçamento</h2>
+        <div className="rv-seo-grid">
+          <article><h3><a href="#investimento">Custos e escopo</a></h3><p>Compare os valores de estrutura e entenda o que pode mudar conforme os recursos e os materiais.</p></article>
+          <article><h3><a href="#materiais">Páginas e portfólio</a></h3><p>Confira a lista de textos, fotos e contatos para enviar.</p></article>
+          <article><h3><a href="#publicacao">Domínio e hospedagem</a></h3><p>Confira custos de fornecedores, acessos e responsabilidades após a publicação.</p></article>
+        </div>
+      </section>
       <section className="rv-section shell rv-seo-section rd-planning-section" id="materiais" aria-labelledby="materials-title">
         <h2 id="materials-title">O que preparar para o site e o portfólio</h2>
         <p>O site precisa ajudar o visitante a entender o que sua empresa faz e como contratar seus serviços. Use esta lista para organizar o material antes do briefing.</p>
@@ -76,9 +88,12 @@ export default function ProfessionalPage() {
         </ul>
         <p>Para arquitetura e interiores, organize os projetos por tipologia e explique as decisões de cada trabalho. Para engenharia, apresente especialidades e escopo, distinguindo projetos, vistorias e obras executadas.</p>
         <div id="projetos">
-          <h3>Exemplos de sites por área</h3>
+          <h3>Sites por área e região</h3>
           <p><a className="rv-text-link" href="/criacao-de-sites-para-arquitetos#projetos">Ver exemplo de site para arquitetos</a></p>
           <p><a className="rv-text-link" href="/criacao-de-sites-para-engenheiros#projetos">Ver exemplo de site para engenheiros</a></p>
+          <p><a className="rv-text-link" href="/criacao-de-sites-para-advogados">Como planejar um site para advogado</a></p>
+          <p><a className="rv-text-link" href="/criacao-de-sites-para-dentistas">Como planejar um site para dentista</a></p>
+          <p><a className="rv-text-link" href="/criacao-de-sites-em-teresina">Criação de sites em Teresina</a></p>
         </div>
       </section>
       <section className="rv-section shell rv-seo-section rd-planning-section" id="publicacao" aria-labelledby="publication-title">

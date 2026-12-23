@@ -1,12 +1,12 @@
 export const pages = {
   teresina: {
     slug: 'criacao-de-sites-em-teresina',
-    title: 'Orçamento de site em Teresina',
+    title: 'Criação de sites em Teresina',
     label: 'Teresina • Piauí',
     description:
-      'Veja quanto custa criar um site em Teresina. Compare os valores de uma e três páginas e calcule o orçamento para divulgar seus serviços na região.',
+      'Crie o site da sua empresa em Teresina a partir de R$ 700. Compare preços de uma a cinco páginas, entenda as etapas e calcule seu orçamento online.',
     intro:
-      'A partir de R$ 700, sua empresa pode apresentar os serviços, mostrar os bairros de Teresina onde atende e receber pedidos pelo WhatsApp em uma única página.',
+      'Criar um site em Teresina com a Ravyt Digital custa a partir de R$ 700. Você escolhe as páginas, vê o valor na calculadora e revisa o site antes da publicação.',
     heading: 'O que seu cliente quer saber antes de ligar?',
     items: [
       [
@@ -22,8 +22,8 @@ export const pages = {
         'Dê ao visitante uma forma simples de indicar o serviço, o local e o prazo antes de iniciar a conversa no WhatsApp.',
       ],
     ],
-    detail: 'Quanto custa criar um site em Teresina?',
-    body: 'Uma página com até cinco seções custa R$ 700. Se você quiser uma página inicial e duas páginas para detalhar serviços diferentes, a estrutura fica em R$ 1.400. Os dois exemplos consideram textos e imagens enviados por você. Domínio, integrações e produção de conteúdo podem ter custos à parte.',
+    detail: 'Como funciona a criação do site?',
+    body: 'Você monta o orçamento na calculadora e envia pelo WhatsApp. Conferimos suas escolhas e confirmamos prazo e pagamento na proposta. Depois, criamos as páginas e você pode pedir até seis ajustes pontuais antes da aprovação final.',
     note: 'A Ravyt Digital tem sede em Teresina, PI. O planejamento, a aprovação e a publicação podem ser feitos online, inclusive para quem está em outra cidade.',
   },
   arquitetos: {
@@ -79,6 +79,60 @@ export const pages = {
     detail: 'Quanto custa um site de engenharia?',
     body: 'Para começar, uma página pode reunir apresentação, serviços, obras, cidades atendidas e contato. Se você oferece laudos, projetos e acompanhamento de obras, pode reservar uma página para cada serviço.',
     note: 'A Ravyt atende engenheiros autônomos e empresas de engenharia em todo o Brasil.',
+  },
+  advogados: {
+    slug: 'criacao-de-sites-para-advogados',
+    title: 'Criação de sites para advogados',
+    label: 'Advocacia',
+    description:
+      'Site para advogado com áreas de atuação, equipe e contato, planejado conforme as regras de publicidade da OAB. A partir de R$ 700. Simule o valor.',
+    intro:
+      'Alguém recebeu a indicação do seu nome e foi pesquisar no Google. Criamos um site que explica suas áreas de atuação, apresenta a equipe e mostra como falar com o escritório, respeitando as regras de publicidade da OAB.',
+    heading: 'O que um site para advogado precisa responder?',
+    items: [
+      [
+        'Você cuida desse assunto?',
+        'O cliente fala em demissão, herança ou contrato, não em ramos do Direito. Explicamos cada área de atuação com palavras que ele reconhece.',
+      ],
+      [
+        'Quem vai me atender?',
+        'Apresentamos os advogados com nome, foto, formação e inscrição na OAB. Quem chega por indicação confirma que encontrou a pessoa certa.',
+      ],
+      [
+        'Como falo com o escritório?',
+        'Mostramos endereço, horários, atendimento online e canais de contato. O visitante sabe o que acontece depois que envia a mensagem.',
+      ],
+    ],
+    detail: 'Quanto custa um site para advogado?',
+    body: 'Uma página pode reunir apresentação, áreas de atuação, equipe, dúvidas e contato. Se o escritório atua em áreas com públicos diferentes, cada uma pode ganhar uma página própria.',
+    note: 'A Ravyt atende advogados autônomos e escritórios de advocacia em todo o Brasil.',
+  },
+  dentistas: {
+    slug: 'criacao-de-sites-para-dentistas',
+    title: 'Criação de sites para dentistas',
+    label: 'Odontologia',
+    description:
+      'Site para dentista ou clínica com tratamentos, equipe, CRO e contato, planejado conforme as regras de publicidade do CFO. A partir de R$ 700. Simule o valor.',
+    intro:
+      'O paciente quer saber se você faz o tratamento, onde fica o consultório e como marcar. Criamos um site que responde a essas perguntas e respeita as regras de publicidade da odontologia.',
+    heading: 'O que um site para dentista precisa responder?',
+    items: [
+      [
+        'Você faz esse tratamento?',
+        'Explicamos cada tratamento em linguagem simples: para que serve, como é a avaliação e quais cuidados o paciente deve ter.',
+      ],
+      [
+        'Quem vai me atender?',
+        'Apresentamos cada dentista com nome, foto, formação e número do CRO. Em clínicas, identificamos também o responsável técnico.',
+      ],
+      [
+        'Como marco uma avaliação?',
+        'Mostramos endereço, estacionamento, horários e contato. O paciente chega à conversa sabendo o que precisa informar.',
+      ],
+    ],
+    detail: 'Quanto custa um site para dentista?',
+    body: 'Uma página pode reunir apresentação, tratamentos, equipe, localização e contato. Se alguns tratamentos geram muitas dúvidas, cada um pode ganhar uma página própria.',
+    note: 'A Ravyt atende dentistas autônomos e clínicas odontológicas em todo o Brasil.',
   },
   apps: {
     slug: 'desenvolvimento-de-aplicativos-em-teresina',

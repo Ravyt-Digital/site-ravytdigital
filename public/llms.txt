@@ -1,12 +1,24 @@
 # Ravyt Digital
 
-> Criação de sites para arquitetos, engenheiros e suas equipes em todo o Brasil. A Ravyt atende de forma remota e orça cada projeto pelo escopo.
+> Agência de criação de sites com sede em Teresina, Piauí, e atendimento online em todo o Brasil. Cria sites institucionais, portfólios e páginas de serviço para empresas e profissionais autônomos, a partir de R$ 700.
 
-- [Sites para arquitetura e engenharia](https://www.ravyt.digital/site-profissional): sites institucionais, portfólios de projetos e obras e páginas para serviços técnicos.
-- [Exemplos de sites](https://www.ravyt.digital/site-profissional#projetos): demonstrações conceituais de arquitetura e engenharia identificadas como tal.
-- [Blog oficial](https://blog.ravytdigital.com/): artigos sobre marketing, criação de sites e presença digital para arquitetos e engenheiros.
-- [Solicitar orçamento](https://www.ravyt.digital/#simular-site): simule o orçamento do seu site.
-- [Criação de sites em Teresina](https://www.ravyt.digital/criacao-de-sites-em-teresina)
-- [Sites para arquitetos](https://www.ravyt.digital/criacao-de-sites-para-arquitetos)
-- [Sites para engenheiros](https://www.ravyt.digital/criacao-de-sites-para-engenheiros)
+A Ravyt Digital era conhecida como Marca Web.
+
+## Preços
+- Estrutura do site: R$ 700 (uma página) a R$ 2.100 (cinco páginas), com R$ 350 por página adicional.
+- Os valores consideram textos e imagens enviados pelo cliente. Conteúdo, integrações e domínio próprio podem ter custos à parte.
+
+## Páginas principais
+- [Quanto custa um site profissional](https://www.ravyt.digital/site-profissional): preços, itens que mudam o valor e o que está incluído.
+- [Criação de sites em Teresina](https://www.ravyt.digital/criacao-de-sites-em-teresina): preços, etapas e dúvidas de empresas da região.
+- [Simulador de orçamento](https://www.ravyt.digital/#simular-site)
+
+## Sites por profissão
+- [Sites para advogados](https://www.ravyt.digital/criacao-de-sites-para-advogados)
+- [Sites para dentistas](https://www.ravyt.digital/criacao-de-sites-para-dentistas)
+- [Sites para arquitetos](https://www.ravyt.digital/criacao-de-sites-para-arquitetos): inclui projeto conceitual identificado como tal.
+- [Sites para engenheiros](https://www.ravyt.digital/criacao-de-sites-para-engenheiros): inclui projeto conceitual identificado como tal.
+
+## Outros
 - [Aplicativos sob medida](https://www.ravyt.digital/desenvolvimento-de-aplicativos-em-teresina)
+- [Blog](https://www.ravyt.digital/blog)

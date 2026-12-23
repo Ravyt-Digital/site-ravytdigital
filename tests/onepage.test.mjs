@@ -37,7 +37,7 @@ test('home offers professional websites nationwide and keeps the estimator witho
  assert.doesNotMatch(v,/projeto-antonia-moreira|francisca-antonia-neuro|\/projects\/antonia-moreira/);
  assert.doesNotMatch(h,/id="clientes"|Quem já trabalhou|depoimentos|\/testimonials\//i);
  assert.doesNotMatch(v,/59,90|Cartão NFC|domínio grátis|Google Meu Negócio|data-plan-click|href="\/#planos"/);
- assert.match(h,/<title>Criação de Sites em Teresina \| Ravyt Digital<\/title>/);
+ assert.match(h,/<title>Criação de Sites Profissionais \| Ravyt Digital<\/title>/);
 });
 test('old diagnostic and contact URLs lead to the quote form; retired content keeps Gone semantics',async()=>{
  for(const path of ['/contato','/diagnostico','/diagnosticos','/en/diagnostico','/fr/diagnostico']){const r=await request(path);assert.equal(r.status,301);assert.equal(r.headers.get('location'),'https://www.ravyt.digital/proposta');}
@@ -73,7 +73,7 @@ test('old page links and sitemap move to the matching canonical path',async()=>{
  const old='https://ravytdigital.com', current='https://www.ravyt.digital';
  const xml=await(await request('/sitemap.xml')).text();
  const urls=[...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1]);
- assert.equal(urls.length,9);
+ assert.equal(urls.length,11);
  for(const url of [...urls,current+'/sitemap.xml']){
   assert.equal(new URL(url).origin,current);
   const r=await worker.fetch(new Request(url.replace(current,old)),env,ctx);
