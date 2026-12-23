@@ -1,7 +1,7 @@
 import test from 'node:test';import assert from 'node:assert/strict';import {readFileSync,existsSync} from 'node:fs';
 import worker from '../dist/server/index.js';
 const env={ASSETS:{fetch:async()=>new Response('',{status:404})}},ctx={waitUntil(){},passThroughOnException(){}};
-const request=(path,headers={})=>worker.fetch(new Request('https://ravytdigital.com'+path,{headers}),env,ctx);
+const request=(path,headers={})=>worker.fetch(new Request('https://www.ravyt.digital'+path,{headers}),env,ctx);
 const visible=s=>s.replace(/<script\b[\s\S]*?<\/script>/g,'').replace(/<style\b[\s\S]*?<\/style>/g,'');
 let html;const home=async()=>html??=(await(await request('/')).text());
 test('home offers professional websites nationwide and keeps the estimator without sector portfolios',async()=>{
@@ -19,7 +19,7 @@ test('home offers professional websites nationwide and keeps the estimator witho
  assert.ok(!existsSync('public/brand/ravyt-logo-2026.webp'));
  const oldLogo=await request('/brand/ravyt-logo-2026.webp');
  assert.equal(oldLogo.status,301);
- assert.equal(oldLogo.headers.get('location'),'https://ravytdigital.com'+logo);
+ assert.equal(oldLogo.headers.get('location'),'https://www.ravyt.digital'+logo);
  assert.ok(v.includes('href="#como-funciona"'));
  assert.ok(h.includes('/brand/ravyt-sites-profissionais.webp'));
  assert.match(v,/empresas e profissionais de todo o Brasil/);
@@ -40,7 +40,7 @@ test('home offers professional websites nationwide and keeps the estimator witho
  assert.match(h,/<title>Criação de Sites em Teresina \| Ravyt Digital<\/title>/);
 });
 test('old diagnostic and contact URLs lead to the quote form; retired content keeps Gone semantics',async()=>{
- for(const path of ['/contato','/diagnostico','/diagnosticos','/en/diagnostico','/fr/diagnostico']){const r=await request(path);assert.equal(r.status,301);assert.equal(r.headers.get('location'),'https://ravytdigital.com/proposta');}
+ for(const path of ['/contato','/diagnostico','/diagnosticos','/en/diagnostico','/fr/diagnostico']){const r=await request(path);assert.equal(r.status,301);assert.equal(r.headers.get('location'),'https://www.ravyt.digital/proposta');}
  for(const [path,id]of [['/politica-de-privacidade','privacidade'],['/politica-de-cookies','cookies'],['/termos','termos']]){const r=await request(path);assert.equal(r.status,301);assert.equal(new URL(r.headers.get('location')).hash,'#'+id);}
  for(const path of ['/seo','/cases','/sobre','/fr/seo','/google-meu-negocio','/blog/antigo','/blog/site-ou-aplicativo','/recursos/checklist-presenca-google']){const r=await request(path);assert.equal(r.status,410,path);assert.equal(r.headers.get('x-robots-tag'),'noindex');}
  assert.equal((await request('/inexistente')).status,404);
@@ -49,9 +49,39 @@ test('local brand assets, legal dialogs and responsive safeguards remain availab
  for(const path of ['/','/indique','/site-profissional']){const h=visible(await(await request(path)).text());for(const [tag]of h.matchAll(/<img\b[^>]*>/g)){assert.match(tag,/width="\d+"/);assert.match(tag,/height="\d+"/);assert.match(tag,/alt="[^"]+"/);const src=tag.match(/src="([^"]+)"/)[1];assert.ok(existsSync('public'+src));}for(const id of ['privacidade','termos'])assert.ok(h.includes('id="'+id+'"'));}
  const css=readFileSync('app/globals.css','utf8');assert.match(css,/prefers-reduced-motion/);assert.match(css,/max-width:600px/);assert.match(css,/--paper:#050C13/);assert.match(css,/--copper:#EF5309/);const analytics=readFileSync('components/Analytics.tsx','utf8');assert.doesNotMatch(analytics,/leadFields|\.answers|\.phone|\.name|profile:/);
 });
-test('domain upgrades preserve campaigns and HTML remains revalidated',async()=>{
- for(const origin of ['http://ravytdigital.com','http://www.ravytdigital.com','https://www.ravytdigital.com']){const r=await worker.fetch(new Request(origin+'/?utm_source=campaign&utm_medium=cpc'),env,ctx);assert.equal(r.status,308);assert.equal(r.headers.get('location'),'https://ravytdigital.com/?utm_source=campaign&utm_medium=cpc');}
+test('only the public site aliases redirect to the canonical host with path and campaign intact',async()=>{
+ const origins=['http://ravytdigital.com','https://ravytdigital.com','http://www.ravytdigital.com','https://www.ravytdigital.com','http://ravyt.digital','https://ravyt.digital','http://www.ravyt.digital'];
+ for(const origin of origins){
+  for(const method of ['GET','HEAD']){
+   for(const path of ['/','/criacao-de-sites-em-teresina','/site-profissional']){
+    const suffix=path+'?utm_source=campaign&utm_medium=cpc&ref=a%2Fb';
+    const r=await worker.fetch(new Request(origin+suffix,{method}),env,ctx);
+    assert.equal(r.status,308,origin+suffix);
+    assert.equal(r.headers.get('location'),'https://www.ravyt.digital'+suffix);
+   }
+  }
+  for(const [from,to] of [['/blog/','https://blog.ravytdigital.com/'],['/sites','https://www.ravyt.digital/site-profissional'],['/contato','https://www.ravyt.digital/proposta']]){
+   const r=await worker.fetch(new Request(origin+from+'?ref=partner'),env,ctx);
+   assert.equal(r.status,301);
+   assert.equal(r.headers.get('location'),to+'?ref=partner');
+  }
+ }
  assert.equal((await request('/')).headers.get('cache-control'),'no-cache, max-age=0, must-revalidate');
+});
+
+test('the legacy sitemap lists only old URLs and every one redirects to its canonical equivalent',async()=>{
+ const old='https://ravytdigital.com', current='https://www.ravyt.digital';
+ const parse=xml=>[...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1]);
+ const source=await worker.fetch(new Request(old+'/sitemap.xml'),env,ctx);
+ assert.equal(source.status,200);
+ const urls=parse(await source.text()), expected=parse(await(await request('/sitemap.xml')).text());
+ assert.equal(urls.length,7);
+ assert.deepEqual(urls,expected.map(url=>url.replace(current,old)));
+ for(const [index,url] of urls.entries()){
+  const r=await worker.fetch(new Request(url),env,ctx);
+  assert.equal(r.status,308);
+  assert.equal(r.headers.get('location'),expected[index]);
+ }
 });
 
 test('quote buttons lead to a working home contact or estimate destination',async()=>{
@@ -68,14 +98,14 @@ test('quote buttons lead to a working home contact or estimate destination',asyn
  for(const [legacyPath,destination] of [['/?projeto=aplicativo&utm_source=old','/?utm_source=old'],['/proposta?projeto=site-e-aplicativo','/proposta']]){
   const response=await request(legacyPath);
   assert.equal(response.status,301);
-  assert.equal(response.headers.get('location'),'https://ravytdigital.com'+destination);
+  assert.equal(response.headers.get('location'),'https://www.ravyt.digital'+destination);
  }
  for(const path of ['/','/site-profissional']){
   const page=visible(await(await request(path)).text());
   const links=[...page.matchAll(/href="([^"]+)" data-quote-cta/g)];
   assert.ok(links.length>0,path);
   for(const [,href] of links) {
-    const target=new URL(href,'https://ravytdigital.com');
+    const target=new URL(href,'https://www.ravyt.digital');
     assert.ok(['/#simular-site','/#contato','/criacao-de-sites-para-arquitetos','/criacao-de-sites-para-engenheiros','/desenvolvimento-de-aplicativos-em-teresina'].includes(target.pathname+target.hash),href);
     assert.equal(target.search,'',path);
   }
@@ -93,7 +123,7 @@ test('quote buttons lead to a working home contact or estimate destination',asyn
  assert.ok(!target.searchParams.has('plano'));
 });
 test('proposal submissions require same origin and consent, preserve attribution and tolerate retries',async()=>{
- const origin='https://ravytdigital.com',records=new Map();
+ const origin='https://www.ravyt.digital',records=new Map();
  const database={prepare:()=>({bind:(...params)=>({run:async()=>{if(!records.has(params[0]))records.set(params[0],params);}})})};
  const fields={requestId:'382317da-11e4-4b00-8f91-13695b3c6c18',kind:'proposta',consent:'sim',name:'Teste',business:'Empresa teste',contact:'teste@example.com',description:'Dados fictícios para teste.',projectType:'site',referral:'parceiro-1',campaign:{utm_source:'instagram'}};
  const send=(data,from=origin)=>worker.fetch(new Request(origin+'/api/propostas',{method:'POST',headers:{origin:from,'Content-Type':'application/json'},body:JSON.stringify(data)}),{...env,DB:database},ctx);
