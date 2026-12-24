@@ -73,7 +73,7 @@ test('old page links and sitemap move to the matching canonical path',async()=>{
  const old='https://ravytdigital.com', current='https://www.ravyt.digital';
  const xml=await(await request('/sitemap.xml')).text();
  const urls=[...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1]);
- assert.equal(urls.length,11);
+ assert.equal(urls.length,12);
  for(const url of [...urls,current+'/sitemap.xml']){
   assert.equal(new URL(url).origin,current);
   const r=await worker.fetch(new Request(url.replace(current,old)),env,ctx);

@@ -1467,5 +1467,14 @@ body .cookie-actions button {
 .journal-reading h2 { padding-top: 1.4em; }
 .studio .journal-reading p:not(.rd-estimate *) { line-height: 1.65; }
 .studio .journal-reading p.byline { font-size: 15px; margin: 22px 0 38px; }
+.studio .journal-reading h3 { margin-top: 1.5em; }
+.studio .journal-reading :is(ul, ol) { margin-top: 18px; }
+.studio .journal-reading li { display: block; position: relative; padding-left: 1.9em; margin-bottom: 12px; line-height: 1.6; }
+.studio .journal-reading li strong { display: inline; font-size: inherit; line-height: inherit; letter-spacing: normal; }
+.studio .journal-reading li::before { position: absolute; left: 0; }
+.studio .journal-reading ol { counter-reset: step; }
+.studio .journal-reading ol > li { counter-increment: step; }
+.studio .journal-reading ol > li::before { content: counter(step) "."; font-weight: 700; }
+.studio .journal-reading li a { text-decoration: underline; text-underline-offset: .18em; color: #ab3a05; }
 .journal-reading p a { text-decoration: underline; text-underline-offset: .18em; color: #ab3a05; }
 @media (max-width: 760px) { .journal-feature { grid-template-columns: 1fr; } }

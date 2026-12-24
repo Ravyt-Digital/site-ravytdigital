@@ -2,7 +2,7 @@ import test from 'node:test';import assert from 'node:assert/strict';import {exi
 const ctx={waitUntil(){},passThroughOnException(){}},env={ASSETS:{fetch:async()=>new Response('',{status:404})}};
 const origin='https://www.ravyt.digital';const request=(path,options)=>worker.fetch(new Request(origin+path,options),env,ctx);
 const verticals=['/sites-para-escritorios-de-arquitetura','/sites-para-empresas-de-engenharia'];
-const articleRoutes=['/blog/checklist-site-arquitetos-engenheiros'];
+const articleRoutes=['/blog/checklist-site-arquitetos-engenheiros','/blog/meu-site-nao-aparece-no-google'];
 const removedArticleRoutes=['/quanto-custa-criar-um-site','/site-institucional-paginas-essenciais','/blog/instagram-nao-substitui-site-proprio','/blog/site-bonito-nao-basta','/blog/dominio-e-hospedagem','/blog/como-escolher-tecnologia-do-site','/blog/como-montar-portfolio-de-arquitetura-e-engenharia'];
 const serviceRoutes=['/site-profissional','/criacao-de-sites-em-teresina','/criacao-de-sites-para-arquitetos','/criacao-de-sites-para-engenheiros','/criacao-de-sites-para-advogados','/criacao-de-sites-para-dentistas','/desenvolvimento-de-aplicativos-em-teresina'];
 const routes=['/','/indique',...serviceRoutes,'/blog',...articleRoutes];

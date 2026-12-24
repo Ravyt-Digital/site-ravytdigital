@@ -1,7 +1,7 @@
 import HomeNavigation from '@/components/HomeNavigation';
 import SiteFooter from '@/components/SiteFooter';
 import StructuredData from '@/components/StructuredData';
-import { blogPath, checklist } from '@/lib/blog';
+import { articles, blogPath, checklist, notOnGoogle } from '@/lib/blog';
 import { pageMetadata, webpage, breadcrumb } from '@/lib/seo';
 import { SITE_URL } from '@/lib/site';
 
@@ -13,7 +13,7 @@ export default function Blog() {
   return <>
     <HomeNavigation />
     <StructuredData data={{'@context':'https://schema.org','@graph':[
-      {...webpage(blogPath,title,description),'@type':'CollectionPage',hasPart:{'@id':SITE_URL+checklist.path+'#article'}},
+      {...webpage(blogPath,title,description),'@type':'CollectionPage',hasPart:articles.map(a=>({'@id':SITE_URL+a.path+'#article'}))},
       breadcrumb(blogPath,'Blog'),
     ]}} />
     <main id="conteudo" className="studio journal">
@@ -22,16 +22,24 @@ export default function Blog() {
         <h1>Como planejar o site da sua empresa</h1>
         <article className="journal-feature">
           <div>
-            <span className="kicker">Arquitetura e engenharia</span>
-            <h2><a href={checklist.path}>{checklist.title}</a></h2>
-            <p>{checklist.description}</p>
-            <a className="underline-link" href={checklist.path}>Ler o checklist →</a>
+            <span className="kicker">Aparecer no Google</span>
+            <h2><a href={notOnGoogle.path}>{notOnGoogle.title}</a></h2>
+            <p>{notOnGoogle.description}</p>
+            <a className="underline-link" href={notOnGoogle.path}>Ler o guia →</a>
           </div>
           <aside className="night">
             <h2>Quanto custa criar seu site?</h2>
             <p>Escolha o número de páginas e os recursos que precisa. Veja o valor antes de falar com a equipe.</p>
             <a className="action" href="/#simular-site" data-quote-cta>Calcular orçamento →</a>
           </aside>
+        </article>
+        <article className="journal-feature">
+          <div>
+            <span className="kicker">Arquitetura e engenharia</span>
+            <h2><a href={checklist.path}>{checklist.title}</a></h2>
+            <p>{checklist.description}</p>
+            <a className="underline-link" href={checklist.path}>Ler o checklist →</a>
+          </div>
         </article>
       </section>
     </main>

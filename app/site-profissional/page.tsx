@@ -3,6 +3,7 @@ import HomeNavigation from '@/components/HomeNavigation';
 import SiteFooter from '@/components/SiteFooter';
 import StructuredData from '@/components/StructuredData';
 import QuoteLink from '@/components/QuoteLink';
+import {notOnGoogle} from '@/lib/blog';
 import {breadcrumb, pageMetadata, webpage} from '@/lib/seo';
 import {websitePath as path} from '@/lib/services';
 import {websiteService} from '@/lib/structured-data';
@@ -65,7 +66,7 @@ export default function ProfessionalPage() {
         <div className="rv-seo-grid">
           <article><h3>Páginas e conteúdo</h3><p>Definimos como apresentar serviços, equipe e portfólio. O orçamento indica quais páginas serão criadas, quem prepara fotos e textos e quais revisões estão previstas.</p></article>
           <article><h3>Navegação e funcionalidades</h3><p>Projetamos a navegação para celular e computador. Você escolhe se precisa de galeria de fotos, páginas para cada serviço ou formulários de orçamento.</p></article>
-          <article><h3>Publicação e busca</h3><p>Definimos domínio, hospedagem e acessos. Na publicação, conferimos navegação, links e a configuração das páginas que devem aparecer nas buscas.</p></article>
+          <article><h3>Publicação e busca</h3><p>Definimos domínio, hospedagem e acessos. Na publicação, conferimos navegação, links e a configuração das páginas que devem aparecer nas buscas. Já tem um site e ele não aparece? <a href={notOnGoogle.path}>Veja o que fazer</a>.</p></article>
         </div>
       </section>
       <section className="rv-section shell rv-seo-section" aria-labelledby="site-planning">

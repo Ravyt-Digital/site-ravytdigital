@@ -1,7 +1,7 @@
 import {handleImageOptimization,DEFAULT_DEVICE_SIZES,DEFAULT_IMAGE_SIZES} from 'vinext/server/image-optimization';
 import handler from 'vinext/server/app-router-entry';
 import {quotePath, websitePath} from '@/lib/services';
-import {blogPath, checklist} from '@/lib/blog';
+import {articles, blogPath, checklist} from '@/lib/blog';
 import {SITE_URL} from '@/lib/site';
 import {siteSegments} from '@/lib/site-segments';
 import {submitProposal, type ProposalDatabase} from './proposals';
@@ -70,7 +70,7 @@ export default {async fetch(request:Request,env:Env,ctx:ExecutionContext):Promis
   return Response.redirect(url.href,301);
  }
  if(path!=='/'&&raw==='/'){url.pathname='/';url.searchParams.delete('lang');return Response.redirect(url.href,301);}
- if(retired.includes(raw)||(raw.startsWith('/blog/') && raw!==checklist.path)||/^\/recursos(?:\/|$)/.test(raw)||['/gestao-de-midias-sociais','/quanto-custa-gestao-de-midias-sociais','/social-media-para-psicologos-parentais'].includes(raw))return new Response('Este conteúdo foi retirado do site. Acesse a página principal em https://www.ravyt.digital.',{status:410,headers:{'Content-Type':'text/plain; charset=utf-8','X-Robots-Tag':'noindex'}});
+ if(retired.includes(raw)||(raw.startsWith('/blog/') && !articles.some(a=>a.path===raw))||/^\/recursos(?:\/|$)/.test(raw)||['/gestao-de-midias-sociais','/quanto-custa-gestao-de-midias-sociais','/social-media-para-psicologos-parentais'].includes(raw))return new Response('Este conteúdo foi retirado do site. Acesse a página principal em https://www.ravyt.digital.',{status:410,headers:{'Content-Type':'text/plain; charset=utf-8','X-Robots-Tag':'noindex'}});
  if(/^\/campanhas\/2026-11\/(?:criativos\.html|ravyt-59-90-(?:feed|stories)\.png)$/.test(path)){url.pathname='/site-profissional';return Response.redirect(url.href,302);}
  if(redirectHost) return Response.redirect(url.href,308);
  if(path==='/api/propostas'&&request.method==='POST')return submitProposal(request,env.DB);
