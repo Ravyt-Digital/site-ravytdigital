@@ -3,10 +3,12 @@ import { blogLink } from '@/lib/blog';
 import { homePath, contactHref } from '@/lib/services';
 import { useState } from 'react';
 import { websitePath } from '@/lib/services';
+import { projectsPath } from '@/lib/projects';
 
 const links = [
   ['Início', '/'],
   ['Sites', websitePath],
+  ['Projetos', projectsPath],
   ['Aplicativos', '/#aplicativos'],
   ['Blog', blogLink],
 ];

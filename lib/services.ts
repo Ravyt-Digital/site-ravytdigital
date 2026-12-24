@@ -1,7 +1,6 @@
 export const websitePath = '/site-profissional';
 export const quotePath = '/proposta';
 export const homePath = '/';
-export const projectsHref = websitePath + '#projetos';
 export const contactHref = '/#contato';
 export const estimateId = 'simular-site';
 export const estimateHref = '/#' + estimateId;

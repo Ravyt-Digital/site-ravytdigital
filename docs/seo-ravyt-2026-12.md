@@ -95,3 +95,10 @@ Condição para expansão: dados próprios suficientes para que cada URL resolva
 - Descartados por intenção: psicólogos, nutricionistas, fisioterapeutas e barbearias (o Google mostra plataformas e aplicativos), arquitetura no termo "site para arquitetura" (programas de projeto) e casamento (sites de convite).
 - Imobiliárias e corretores de imóveis têm muito volume, mas a primeira página é de sistemas com catálogo e CRM por assinatura. Só criar página se a Ravyt tiver uma oferta para isso.
 - Revisar a Resolução CFM 2.336/2023 e a NBC PG 01 junto com as regras da OAB e do CFO. A Resolução CNSP 493/2026 muda o registro de corretores de seguros a partir de janeiro de 2027.
+
+## Portfólio de projetos reais (24 de dezembro de 2026)
+
+- `/projetos` reúne somente sites publicados de clientes, com dados em `lib/projects.ts`. Os estudos conceituais continuam nas páginas de arquitetura e engenharia, identificados como tal.
+- A captura da Capoeira Haute-Savoie usa a segunda foto da galeria para não destacar menores de idade.
+- O nome de cidade do CEREST aparece só no portfólio. A home e `/site-profissional` continuam sem citar a região, como já exigia o teste de geografia.
+- Não publicar resultado, número ou depoimento sem dado e autorização do cliente.

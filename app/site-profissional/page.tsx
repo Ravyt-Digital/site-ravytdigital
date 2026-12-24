@@ -89,7 +89,8 @@ export default function ProfessionalPage() {
         </ul>
         <p>Para arquitetura e interiores, organize os projetos por tipologia e explique as decisões de cada trabalho. Para engenharia, apresente especialidades e escopo, distinguindo projetos, vistorias e obras executadas.</p>
         <div id="projetos">
-          <h3>Sites por área e região</h3>
+          <h3>Sites publicados e exemplos por área</h3>
+          <p><a className="rv-text-link" href="/projetos">Ver sites reais criados pela Ravyt</a></p>
           <p><a className="rv-text-link" href="/criacao-de-sites-para-arquitetos#projetos">Ver exemplo de site para arquitetos</a></p>
           <p><a className="rv-text-link" href="/criacao-de-sites-para-engenheiros#projetos">Ver exemplo de site para engenheiros</a></p>
           <p><a className="rv-text-link" href="/criacao-de-sites-para-advogados">Como planejar um site para advogado</a></p>

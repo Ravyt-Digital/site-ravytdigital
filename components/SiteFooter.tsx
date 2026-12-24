@@ -1,5 +1,6 @@
 import { blogLink } from '@/lib/blog';
-import { homePath, projectsHref, contactHref } from '@/lib/services';
+import { homePath, contactHref } from '@/lib/services';
+import { projectsPath } from '@/lib/projects';
 import { whatsapp, WhatsIcon } from './Showcase';
 export default function SiteFooter({ general = false }: { general?: boolean }) {
   return (
@@ -46,7 +47,7 @@ export default function SiteFooter({ general = false }: { general?: boolean }) {
           </div>
           <div id="guias">
             <strong>Conheça a Ravyt</strong>
-            {!general && <a href={projectsHref}>Projetos</a>}
+            <a href={projectsPath}>Projetos</a>
             <a href={blogLink}>Blog</a>
             <a href={general ? '#simular-site' : contactHref} data-quote-cta>
               {general ? 'Calcular orçamento' : 'Solicitar orçamento'}

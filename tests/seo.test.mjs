@@ -5,7 +5,7 @@ const verticals=['/sites-para-escritorios-de-arquitetura','/sites-para-empresas-
 const articleRoutes=['/blog/checklist-site-arquitetos-engenheiros','/blog/meu-site-nao-aparece-no-google'];
 const removedArticleRoutes=['/quanto-custa-criar-um-site','/site-institucional-paginas-essenciais','/blog/instagram-nao-substitui-site-proprio','/blog/site-bonito-nao-basta','/blog/dominio-e-hospedagem','/blog/como-escolher-tecnologia-do-site','/blog/como-montar-portfolio-de-arquitetura-e-engenharia'];
 const serviceRoutes=['/site-profissional','/criacao-de-sites-em-teresina','/criacao-de-sites-para-arquitetos','/criacao-de-sites-para-engenheiros','/criacao-de-sites-para-advogados','/criacao-de-sites-para-dentistas','/criacao-de-sites-para-medicos','/criacao-de-sites-para-contabilidade','/criacao-de-sites-para-industrias','/criacao-de-sites-para-corretoras-de-seguros','/desenvolvimento-de-aplicativos-em-teresina'];
-const routes=['/','/indique',...serviceRoutes,'/blog',...articleRoutes];
+const routes=['/','/projetos','/indique',...serviceRoutes,'/blog',...articleRoutes];
 const rendered=new Map();const html=async path=>{if(!rendered.has(path))rendered.set(path,await(await request(path)).text());return rendered.get(path)};
 const visible=h=>h.replace(/<script\b[\s\S]*?<\/script>/g,'').replace(/<style\b[\s\S]*?<\/style>/g,'');
 test('every indexable page has unique server-rendered metadata and a self canonical',async()=>{
@@ -162,4 +162,18 @@ test('regulated professions show the advertising rules, the source and no invent
   assert.ok(page.includes('href="/#simular-site"'),path);
   assert.doesNotMatch(page,/Nina Valença|Vértice Norte|depoimento|nossos clientes/i,path);
  }
+});
+
+test('the portfolio lists published client sites with working captures and no invented result', async () => {
+ const page=visible(await html('/projetos'));
+ for(const [id,name,url] of [
+  ['ananda-oliveira','Ananda Oliveira','https://anandaoliveira.rvt.bio'],
+  ['capoeira-haute-savoie','Capoeira Haute-Savoie','https://capoeirahautesavoie.rvt.bio'],
+  ['cerest-tiangua','CEREST Tianguá','https://site-cerest-tiangua.tianguacerest.workers.dev/'],
+ ]){
+  assert.ok(page.includes(name),name);assert.ok(page.includes('href="'+url+'"'),url);
+  for(const size of ['','-800','-480'])assert.ok(existsSync('public/projects/'+id+size+'.webp'),id+size);
+ }
+ assert.doesNotMatch(page,/Projeto conceitual|depoimento|\d+% (?:mais|de aumento)/i);
+ for(const path of ['/site-profissional','/criacao-de-sites-para-medicos'])assert.ok(visible(await html(path)).includes('href="/projetos"'),path);
 });

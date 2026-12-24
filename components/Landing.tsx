@@ -140,6 +140,9 @@ export default function Landing({ kind }: { kind: keyof typeof pages }) {
                   <a className="action" href={estimateHref} data-quote-cta>
                     Simular o valor do meu site <span>→</span>
                   </a>
+                  <a href="/projetos" className="underline-link">
+                    Ver sites criados pela Ravyt ↗
+                  </a>
                   <a href="/site-profissional#investimento" className="underline-link">
                     Comparar valores por página ↗
                   </a>
