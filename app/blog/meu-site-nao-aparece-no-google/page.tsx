@@ -42,12 +42,14 @@ export default function NotOnGoogle() {
           <li><strong>O site é novo.</strong> O Google leva de um dia a algumas semanas para visitar e incluir uma página. Depois de pedir a inclusão, espere pelo menos uma semana antes de procurar um defeito.</li>
           <li><strong>A página está marcada para não aparecer.</strong> Um código chamado “noindex” tira a página da busca. Ele é comum em sites em construção, e às vezes ninguém lembra de removê-lo na publicação.</li>
           <li><strong>O Google não consegue entrar.</strong> A página pode pedir senha ou ter o acesso dos robôs de busca bloqueado no arquivo robots.txt.</li>
+          <li><strong>A página dá erro.</strong> Abra o endereço em uma janela anônima. Se aparecer “página não encontrada” ou erro do servidor, o Google também não consegue ler o conteúdo.</li>
           <li><strong>Nenhum link leva até a página.</strong> Se ela não está no menu, em outra página nem no sitemap (a lista de endereços do site), o Google pode não saber que ela existe.</li>
           <li><strong>Há outra página igual.</strong> Quando o mesmo conteúdo está em dois endereços, o Google costuma mostrar só um deles.</li>
           <li><strong>O site mudou de endereço.</strong> Sem um redirecionamento permanente do domínio antigo para o novo, o Google pode tratar o novo como um site desconhecido.</li>
           <li><strong>Existe uma punição ou um problema de segurança.</strong> O Search Console mostra os dois casos em “Segurança e ações manuais”.</li>
         </ul>
-        <p>Na inspeção do Search Console, o motivo aparece em “Indexação das páginas”. Corrija o que ele apontar e clique em “Solicitar indexação”. O pedido não garante a inclusão, mas avisa o Google de que a página mudou.</p>
+        <p>Na inspeção do Search Console, o motivo aparece em “Indexação das páginas”. Corrija o que ele apontar e clique em “Testar URL publicado” para confirmar que o problema acabou. Se o teste passar, clique em “Solicitar indexação”. O pedido não garante a inclusão, mas avisa o Google de que a página mudou.</p>
+        <p>No caso de uma punição, chamada de ação manual, corrigir não basta: peça também uma revisão no próprio relatório de ações manuais.</p>
 
         <h2>O site está no Google, mas ninguém encontra</h2>
         <p>Aqui o problema não é entrar na busca, e sim mostrar que sua página responde ao que a pessoa procurou. Confira três pontos:</p>
