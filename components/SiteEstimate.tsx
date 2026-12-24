@@ -267,7 +267,7 @@ export default function SiteEstimate() {
       <div className="rd-estimate-controls">
         <button type="button" className="rd-estimate-back" onClick={copySummary}>Copiar resumo</button>
         <a className="rv-button" href={estimateWhatsApp(summary,referral)} target="_blank" rel="noopener noreferrer"
-          data-contact-cta>{hasPendingItems ? 'Enviar para análise pelo WhatsApp' : 'Enviar minhas escolhas pelo WhatsApp'} <span className="rd-arrow rd-arrow-up" aria-hidden="true" /></a>
+          data-contact-cta data-estimate-whatsapp>{hasPendingItems ? 'Enviar para análise pelo WhatsApp' : 'Enviar minhas escolhas pelo WhatsApp'} <span className="rd-arrow rd-arrow-up" aria-hidden="true" /></a>
       </div>
       {copyStatus && <p className="rd-estimate-note" role="status">{copyStatus}</p>}
       {showCopyText && <label className="rd-estimate-field">Resumo para copiar<textarea ref={summaryField} value={summary} rows={5} readOnly /></label>}

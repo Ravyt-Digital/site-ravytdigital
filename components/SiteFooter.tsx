@@ -127,8 +127,11 @@ export default function SiteFooter({ general = false }: { general?: boolean }) {
               <p>
                 O armazenamento essencial lembra sua preferência de privacidade e a origem da campanha durante a
                 sessão. Metricool, Google e Meta só são ativados com seu aceite para medir visitas e interações.
-                Recusar a medição mantém o formulário disponível. A medição registra visitas, cliques e o envio
-                confirmado, sem incluir o conteúdo do formulário. A escolha de medição pode ser revista no final da
+                Com seu aceite, o Google Analytics e o Google Ads podem usar cookies e identificadores de clique
+                para atribuir ações a anúncios, sem incluir o conteúdo do formulário. Medimos a abertura do WhatsApp pela calculadora separadamente
+                do envio do formulário. Esse clique não confirma o envio da mensagem. Não incluímos o texto do
+                orçamento nesses eventos. Recusar a medição mantém o formulário disponível e a calculadora funciona normalmente.
+                A escolha de medição pode ser revista no final da
                 página.
               </p>
             </div>

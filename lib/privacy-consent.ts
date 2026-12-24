@@ -15,10 +15,17 @@ export function savedConsent(): 'accepted' | 'rejected' | null {
   return choice === 'accepted' || choice === 'rejected' ? choice : null;
  } catch { return null; }
 }
+// Existing decisions remain effective. Older receipts do not enable Ads attribution.
+export function hasAttributionConsent(): boolean {
+ if (savedConsent() !== 'accepted') return false;
+ try {
+  return JSON.parse(localStorage.getItem(RECEIPT_KEY) || 'null')?.adsMeasurement === true;
+ } catch { return false; }
+}
 export function saveConsent(accepted: boolean) {
  const choice = accepted && !privacySignalActive() ? 'accepted' : 'rejected';
  try {
-  localStorage.setItem(RECEIPT_KEY, JSON.stringify({choice, at: Date.now(), version: CONSENT_VERSION}));
+  localStorage.setItem(RECEIPT_KEY, JSON.stringify({choice, at: Date.now(), version: CONSENT_VERSION, adsMeasurement: choice === 'accepted'}));
   localStorage.setItem(CONSENT_KEY, choice);
   localStorage.removeItem(`${CONSENT_KEY}_categories`);
  } catch { return 'rejected' as const; }

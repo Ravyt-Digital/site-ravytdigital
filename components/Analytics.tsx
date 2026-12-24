@@ -3,8 +3,10 @@ import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
 import { metaEvents, type AnalyticsEvent } from "@/lib/analytics";
 
-import {savedConsent} from "@/lib/privacy-consent";
+import {savedConsent, hasAttributionConsent} from "@/lib/privacy-consent";
 
+// The existing Google tag is initialized by GTM. Do not configure a second page_view.
+const GA4_ID = "G-ZVNJCHW09P";
 const GTM_ID = "GTM-T9C5DS9C";
 const META_PIXEL_ID = "2030474547612558";
 
@@ -21,6 +23,12 @@ declare global {
 
 function consent() { return savedConsent() === "accepted"; }
 
+function estimateEvent(name: "estimate_start" | "estimate_complete" | "estimate_copy" | "whatsapp_orcamento") {
+  if (!consent()) return;
+  // Never forward the anchor URL, the estimate summary or free text to Analytics.
+  window.gtag?.("event", name, {send_to: GA4_ID, funnel: "site_estimate"});
+}
+
 function send(event: AnalyticsEvent, path: string, context: Record<string, string> = {}) {
   if (!consent()) return;
   const eventId = crypto.randomUUID();
@@ -36,13 +44,20 @@ function send(event: AnalyticsEvent, path: string, context: Record<string, strin
   void fetch("/api/analytics", { method: "POST", headers: { "content-type": "application/json" }, body: payload, keepalive: true }).catch(() => {});
 }
 
+// gtag uses an Arguments object, unlike a dataLayer event object or an array.
+function queueGoogleCommand() {
+  // eslint-disable-next-line prefer-rest-params -- gtag requires the Arguments object.
+  window.dataLayer.push(arguments);
+}
+
 function updateGoogleConsent(granted: boolean) {
+  const ads = granted && hasAttributionConsent() ? "granted" : "denied";
   window.dataLayer = window.dataLayer || [];
-  window.gtag = window.gtag || function gtag(...args: unknown[]) { window.dataLayer.push(args); };
+  window.gtag = window.gtag || queueGoogleCommand;
   window.gtag("consent", "update", {
     analytics_storage: granted ? "granted" : "denied",
-    ad_storage: "denied",
-    ad_user_data: "denied",
+    ad_storage: ads,
+    ad_user_data: ads,
     ad_personalization: "denied",
   });
 }
@@ -87,7 +102,7 @@ export default function Analytics() {
   const viewedPath = useRef<string | null>(null);
   useEffect(() => {
     window.dataLayer = window.dataLayer || [];
-    window.gtag = window.gtag || function gtag(...args: unknown[]) { window.dataLayer.push(args); };
+    window.gtag = window.gtag || queueGoogleCommand;
     window.gtag("consent", "default", {
       analytics_storage: "denied",
       ad_storage: "denied",
@@ -133,12 +148,18 @@ export default function Analytics() {
           const placement = section && ["inicio", "planos", "equipe", "contato"].includes(section) ? section : "outro";
           send("primary_cta_click", path, {cta_location: placement});
         }
+        if (anchor?.hasAttribute("data-estimate-whatsapp") && !event.defaultPrevented) {
+          estimateEvent("whatsapp_orcamento");
+        }
         send("whatsapp_click", path, {contact_channel: "whatsapp"});
       }
       else if (anchor?.hasAttribute('data-quote-cta')) send('quote_click', path);
     };
     const sales = (event: Event) => {
       const name = (event as CustomEvent).detail;
+      if (name === "estimate_start" || name === "estimate_complete" || name === "estimate_copy") {
+        estimateEvent(name);
+      }
       if (['form_submit', 'diagnostic_complete', 'diagnostic_contact_request', 'estimate_start', 'estimate_complete', 'estimate_copy'].includes(name)) send(name, path);
     };
     document.addEventListener("click", click);
