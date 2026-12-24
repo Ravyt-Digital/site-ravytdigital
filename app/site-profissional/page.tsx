@@ -94,6 +94,10 @@ export default function ProfessionalPage() {
           <p><a className="rv-text-link" href="/criacao-de-sites-para-engenheiros#projetos">Ver exemplo de site para engenheiros</a></p>
           <p><a className="rv-text-link" href="/criacao-de-sites-para-advogados">Como planejar um site para advogado</a></p>
           <p><a className="rv-text-link" href="/criacao-de-sites-para-dentistas">Como planejar um site para dentista</a></p>
+          <p><a className="rv-text-link" href="/criacao-de-sites-para-medicos">Como planejar um site para médico</a></p>
+          <p><a className="rv-text-link" href="/criacao-de-sites-para-contabilidade">Como planejar um site para contabilidade</a></p>
+          <p><a className="rv-text-link" href="/criacao-de-sites-para-industrias">Como planejar um site para indústria</a></p>
+          <p><a className="rv-text-link" href="/criacao-de-sites-para-corretoras-de-seguros">Como planejar um site para corretora de seguros</a></p>
           <p><a className="rv-text-link" href="/criacao-de-sites-em-teresina">Criação de sites em Teresina</a></p>
         </div>
       </section>

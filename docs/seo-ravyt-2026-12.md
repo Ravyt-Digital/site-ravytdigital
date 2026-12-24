@@ -87,3 +87,11 @@ Condição para expansão: dados próprios suficientes para que cada URL resolva
 - Páginas para advogados e dentistas criadas depois de validar a procura em ferramenta de palavras-chave, como pedia a condição de expansão acima. Cada uma tem conteúdo próprio sobre as regras de publicidade da profissão, com link para a norma. Não há clientes, casos nem depoimentos.
 - Revisar as regras da OAB e do CFO a cada seis meses. Em 2026 havia notícia de revisão do Provimento 205/2021.
 - Pendente de decisão: `LocalBusiness` nos dados estruturados, que depende de confirmar endereço público, telefone e horários.
+
+## Nichos avaliados em 24 de dezembro de 2026
+
+- Critério: volume no Brasil (Semrush e Ubersuggest) e tipo de resultado na primeira página. Só entram nichos em que o Google mostra agências ou guias de criação de site.
+- Páginas criadas: médicos, contabilidade, indústrias e corretoras de seguros.
+- Descartados por intenção: psicólogos, nutricionistas, fisioterapeutas e barbearias (o Google mostra plataformas e aplicativos), arquitetura no termo "site para arquitetura" (programas de projeto) e casamento (sites de convite).
+- Imobiliárias e corretores de imóveis têm muito volume, mas a primeira página é de sistemas com catálogo e CRM por assinatura. Só criar página se a Ravyt tiver uma oferta para isso.
+- Revisar a Resolução CFM 2.336/2023 e a NBC PG 01 junto com as regras da OAB e do CFO. A Resolução CNSP 493/2026 muda o registro de corretores de seguros a partir de janeiro de 2027.

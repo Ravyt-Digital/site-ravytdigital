@@ -4,7 +4,7 @@ const origin='https://www.ravyt.digital';const request=(path,options)=>worker.fe
 const verticals=['/sites-para-escritorios-de-arquitetura','/sites-para-empresas-de-engenharia'];
 const articleRoutes=['/blog/checklist-site-arquitetos-engenheiros','/blog/meu-site-nao-aparece-no-google'];
 const removedArticleRoutes=['/quanto-custa-criar-um-site','/site-institucional-paginas-essenciais','/blog/instagram-nao-substitui-site-proprio','/blog/site-bonito-nao-basta','/blog/dominio-e-hospedagem','/blog/como-escolher-tecnologia-do-site','/blog/como-montar-portfolio-de-arquitetura-e-engenharia'];
-const serviceRoutes=['/site-profissional','/criacao-de-sites-em-teresina','/criacao-de-sites-para-arquitetos','/criacao-de-sites-para-engenheiros','/criacao-de-sites-para-advogados','/criacao-de-sites-para-dentistas','/desenvolvimento-de-aplicativos-em-teresina'];
+const serviceRoutes=['/site-profissional','/criacao-de-sites-em-teresina','/criacao-de-sites-para-arquitetos','/criacao-de-sites-para-engenheiros','/criacao-de-sites-para-advogados','/criacao-de-sites-para-dentistas','/criacao-de-sites-para-medicos','/criacao-de-sites-para-contabilidade','/criacao-de-sites-para-industrias','/criacao-de-sites-para-corretoras-de-seguros','/desenvolvimento-de-aplicativos-em-teresina'];
 const routes=['/','/indique',...serviceRoutes,'/blog',...articleRoutes];
 const rendered=new Map();const html=async path=>{if(!rendered.has(path))rendered.set(path,await(await request(path)).text());return rendered.get(path)};
 const visible=h=>h.replace(/<script\b[\s\S]*?<\/script>/g,'').replace(/<style\b[\s\S]*?<\/style>/g,'');
@@ -38,7 +38,7 @@ test('all rendered internal links, fragment targets and images resolve; the blog
  const home=visible(await html('/'));
  const services=visible(await html('/site-profissional'));
  for(const p of routes.slice(1)){
-  if(/para-(?:advogados|dentistas)$/.test(p)) assert.ok(services.includes('href="'+p+'"'),p);
+  if(p.startsWith('/criacao-de-sites-para-') && !/para-(?:arquitetos|engenheiros)$/.test(p)) assert.ok(services.includes('href="'+p+'"'),p);
   else if(p.startsWith('/criacao-de-sites-para-')) assert.ok(services.includes('href="'+p+'#projetos"'),p);
   else if(p==='/blog') {
    assert.ok(home.includes('href="/blog?via=site"'));
@@ -153,6 +153,8 @@ test('regulated professions show the advertising rules, the source and no invent
  for(const [path,rule,source] of [
   ['/criacao-de-sites-para-advogados','Provimento 205/2021','oabes.org.br'],
   ['/criacao-de-sites-para-dentistas','responsável técnico','website.cfo.org.br'],
+  ['/criacao-de-sites-para-medicos','Resolução CFM 2.336/2023','sistemas.cfm.org.br'],
+  ['/criacao-de-sites-para-contabilidade','NBC PG 01','sindcontsp.org.br'],
  ]){
   const page=visible(await html(path));
   assert.ok(page.includes(rule),path);assert.ok(page.includes(source),path);

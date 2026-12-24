@@ -134,6 +134,114 @@ export const pages = {
     body: 'Uma página pode reunir apresentação, tratamentos, equipe, localização e contato. Se alguns tratamentos geram muitas dúvidas, cada um pode ganhar uma página própria.',
     note: 'A Ravyt atende dentistas autônomos e clínicas odontológicas em todo o Brasil.',
   },
+  medicos: {
+    slug: 'criacao-de-sites-para-medicos',
+    title: 'Criação de sites para médicos',
+    label: 'Consultórios e clínicas',
+    description:
+      'Site para médico ou clínica com especialidades, CRM, RQE e contato, planejado conforme as regras de publicidade do CFM. A partir de R$ 700. Simule o valor.',
+    intro:
+      'Antes de marcar, o paciente pesquisa seu nome para saber sua especialidade, onde você atende e como agendar. Criamos um site que responde a isso e segue as regras de publicidade do CFM.',
+    heading: 'O que um site para médico precisa responder?',
+    items: [
+      [
+        'Você trata o meu problema?',
+        'O paciente pesquisa “dor no joelho” antes de pensar em ortopedia. Explicamos o que você atende com as palavras que ele usa, sem diagnosticar pelo site.',
+      ],
+      [
+        'Quem é você?',
+        'Apresentamos nome, foto, formação, CRM e, para especialistas, o RQE. Quem chega por indicação confirma que encontrou a pessoa certa.',
+      ],
+      [
+        'Como marco uma consulta?',
+        'Mostramos endereço, horários, atendimento particular ou por convênio e o canal de agendamento. A secretária deixa de repetir as mesmas informações.',
+      ],
+    ],
+    detail: 'Quanto custa um site para médico?',
+    body: 'Uma página pode reunir apresentação, áreas de atendimento, formação, localização e contato. Clínicas com várias especialidades podem ter uma página para cada uma e outra para o corpo clínico.',
+    note: 'A Ravyt atende médicos, consultórios e clínicas em todo o Brasil.',
+  },
+  contabilidade: {
+    slug: 'criacao-de-sites-para-contabilidade',
+    title: 'Criação de sites para contabilidade',
+    label: 'Contadores e escritórios contábeis',
+    description:
+      'Site para escritório de contabilidade ou contador com serviços, equipe, CRC e contato, conforme o Código de Ética. A partir de R$ 700. Simule o valor.',
+    intro:
+      'O empresário quer trocar de contador e recebeu três indicações. Criamos um site que mostra que tipo de empresa você atende, o que está incluído no serviço e como começar.',
+    heading: 'O que o empresário quer saber antes de mudar de contador?',
+    items: [
+      [
+        'Você atende empresas como a minha?',
+        'Um restaurante, uma clínica e um MEI têm dúvidas diferentes. Organizamos seus serviços por tipo de cliente para cada um se reconhecer.',
+      ],
+      [
+        'O que está incluído?',
+        'Folha de pagamento, impostos e abertura de empresa podem ou não fazer parte do contrato. Explicamos o que você faz e o que é cobrado à parte.',
+      ],
+      [
+        'É difícil trocar de escritório?',
+        'Mostramos as etapas da mudança, os documentos necessários e quem acompanha o cliente. É a dúvida que costuma adiar a decisão.',
+      ],
+    ],
+    detail: 'Quanto custa um site para contabilidade?',
+    body: 'Uma página pode reunir apresentação, serviços, equipe, dúvidas e contato. Se você quer atrair públicos diferentes, como profissionais de saúde e comércio, cada um pode ganhar uma página própria.',
+    note: 'A Ravyt atende contadores autônomos e escritórios de contabilidade em todo o Brasil.',
+  },
+  industrias: {
+    slug: 'criacao-de-sites-para-industrias',
+    title: 'Criação de sites para indústrias',
+    label: 'Indústrias e fabricantes',
+    description:
+      'Site para indústria com linhas de produtos, dados técnicos e pedido de cotação para compradores e distribuidores. A partir de R$ 700. Simule o valor.',
+    intro:
+      'O comprador precisa de um fornecedor e está comparando três fabricantes. Criamos um site em que ele encontra seus produtos, confere os dados técnicos e pede uma cotação completa.',
+    heading: 'O que o comprador quer saber antes de pedir cotação?',
+    items: [
+      [
+        'Você fabrica o que eu preciso?',
+        'Organizamos os produtos por linha e aplicação, com medidas, materiais e capacidade. O comprador descobre em minutos se vale a pena falar com você.',
+      ],
+      [
+        'Posso confiar no fornecedor?',
+        'Fotos da fábrica, certificações válidas, normas atendidas e setores que você já fornece ajudam quem precisa justificar a escolha para a empresa.',
+      ],
+      [
+        'Você entrega para mim?',
+        'Informamos região de entrega, pedido mínimo e se a venda é direta ou por representantes. Seu comercial recebe menos pedidos que não consegue atender.',
+      ],
+    ],
+    detail: 'Quanto custa um site para indústria?',
+    body: 'Um site de três a cinco páginas costuma separar empresa, linhas de produtos, qualidade e contato. Catálogos com muitos itens, área para representantes e versões em outros idiomas são orçados à parte.',
+    note: 'A Ravyt atende indústrias, fabricantes e distribuidores em todo o Brasil.',
+  },
+  seguros: {
+    slug: 'criacao-de-sites-para-corretoras-de-seguros',
+    title: 'Criação de sites para corretoras de seguros',
+    label: 'Corretores e corretoras',
+    description:
+      'Site para corretora de seguros com ramos atendidos, registro na Susep, apoio em sinistros e pedido de cotação. A partir de R$ 700. Simule o valor.',
+    intro:
+      'Quem busca um seguro encontra comparadores e grandes marcas antes de encontrar você. Criamos um site que mostra os seguros com que trabalha, quem atende o cliente e como pedir uma cotação.',
+    heading: 'O que o cliente quer saber antes de pedir uma cotação?',
+    items: [
+      [
+        'Você trabalha com esse seguro?',
+        'Auto, vida, residencial, empresarial e saúde atraem pessoas diferentes. Explicamos cada ramo em linguagem simples, com o que perguntar antes de contratar.',
+      ],
+      [
+        'Quem me ajuda se algo acontecer?',
+        'É aqui que o corretor se diferencia de um comparador. Mostramos como você acompanha um sinistro e por qual canal o cliente fala com uma pessoa.',
+      ],
+      [
+        'O que preciso informar?',
+        'Listamos os dados básicos de cada cotação. A conversa começa com o que você precisa para consultar as seguradoras.',
+      ],
+    ],
+    detail: 'Quanto custa um site para corretora de seguros?',
+    body: 'Uma página pode reunir apresentação, seguros oferecidos, etapas da cotação, apoio em sinistros e contato. Os ramos que você mais quer vender podem ganhar páginas próprias.',
+    note: 'A Ravyt atende corretores autônomos e corretoras de seguros em todo o Brasil.',
+  },
   apps: {
     slug: 'desenvolvimento-de-aplicativos-em-teresina',
     title: 'Desenvolvimento de aplicativos em Teresina',
