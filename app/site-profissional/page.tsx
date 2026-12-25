@@ -3,7 +3,7 @@ import HomeNavigation from '@/components/HomeNavigation';
 import SiteFooter from '@/components/SiteFooter';
 import StructuredData from '@/components/StructuredData';
 import QuoteLink from '@/components/QuoteLink';
-import {notOnGoogle} from '@/lib/blog';
+import {notOnGoogle, upkeepCost} from '@/lib/blog';
 import {breadcrumb, pageMetadata, webpage} from '@/lib/seo';
 import {websitePath as path} from '@/lib/services';
 import {websiteService} from '@/lib/structured-data';
@@ -106,6 +106,7 @@ export default function ProfessionalPage() {
         <h2 id="publication-title">Como ficam domínio, hospedagem e acessos?</h2>
         <p>Para sites estáticos, a Ravyt oferece hospedagem na Cloudflare e endereço em rvt.bio. Você também pode usar domínio próprio ou hospedagem externa. Registro, renovação e serviços de fornecedores, quando necessários, são pagos separadamente.</p>
         <p>Blogs e portais em WordPress precisam de domínio e hospedagem externa compatível. A proposta confirma os requisitos, a compatibilidade das integrações, os acessos e as responsabilidades depois da publicação.</p>
+        <p><a className="rv-text-link" href={upkeepCost.path}>Veja quanto custa manter um site no ar</a></p>
       </section>
       <section className="rv-faq-section" aria-labelledby="planning-faq-title">
         <div className="shell rv-faq-grid">

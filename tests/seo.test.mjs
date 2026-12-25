@@ -2,7 +2,7 @@ import test from 'node:test';import assert from 'node:assert/strict';import {exi
 const ctx={waitUntil(){},passThroughOnException(){}},env={ASSETS:{fetch:async()=>new Response('',{status:404})}};
 const origin='https://www.ravyt.digital';const request=(path,options)=>worker.fetch(new Request(origin+path,options),env,ctx);
 const verticals=['/sites-para-escritorios-de-arquitetura','/sites-para-empresas-de-engenharia'];
-const articleRoutes=['/blog/checklist-site-arquitetos-engenheiros','/blog/meu-site-nao-aparece-no-google'];
+const articleRoutes=['/blog/checklist-site-arquitetos-engenheiros','/blog/meu-site-nao-aparece-no-google','/blog/quanto-custa-manter-um-site'];
 const removedArticleRoutes=['/quanto-custa-criar-um-site','/site-institucional-paginas-essenciais','/blog/instagram-nao-substitui-site-proprio','/blog/site-bonito-nao-basta','/blog/dominio-e-hospedagem','/blog/como-escolher-tecnologia-do-site','/blog/como-montar-portfolio-de-arquitetura-e-engenharia'];
 const serviceRoutes=['/site-profissional','/criacao-de-sites-em-teresina','/criacao-de-sites-para-arquitetos','/criacao-de-sites-para-engenheiros','/criacao-de-sites-para-advogados','/criacao-de-sites-para-dentistas','/criacao-de-sites-para-medicos','/criacao-de-sites-para-contabilidade','/criacao-de-sites-para-industrias','/criacao-de-sites-para-corretoras-de-seguros','/desenvolvimento-de-aplicativos-em-teresina'];
 const routes=['/','/projetos','/indique',...serviceRoutes,'/blog',...articleRoutes];
@@ -191,4 +191,12 @@ test('pages arrive as complete, ordered HTML for crawlers that do not run script
  for(const path of ['/','/site-profissional','/projetos','/blog/meu-site-nao-aparece-no-google']){
   assert.doesNotMatch(await(await request(path)).text(),/<template id="[PB]:|<div hidden id="S:/,path);
  }
+});
+
+test('the upkeep article shows sums that match the quoted supplier prices',async()=>{
+ const page=visible(await html('/blog/quanto-custa-manter-um-site')).replace(/<!-- -->/g,'').replace(/\u00a0/g,' ');
+ // 40; 40+38.99*12; +40.90*2*12; +100*12 and +400*12
+ for(const value of ['R$ 40','R$ 508','R$ 1.489','R$ 2.689 a R$ 6.289','R$ 224 a R$ 524'])assert.ok(page.includes(value),value);
+ assert.match(page,/consultados em 25 de dezembro de 2026/);
+ assert.ok(visible(await html('/site-profissional')).includes('href="/blog/quanto-custa-manter-um-site"'));
 });

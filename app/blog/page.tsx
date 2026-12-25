@@ -1,7 +1,7 @@
 import HomeNavigation from '@/components/HomeNavigation';
 import SiteFooter from '@/components/SiteFooter';
 import StructuredData from '@/components/StructuredData';
-import { articles, blogPath, checklist, notOnGoogle } from '@/lib/blog';
+import { articles, blogPath, checklist, notOnGoogle, upkeepCost } from '@/lib/blog';
 import { pageMetadata, webpage, breadcrumb } from '@/lib/seo';
 import { SITE_URL } from '@/lib/site';
 
@@ -22,16 +22,24 @@ export default function Blog() {
         <h1>Como planejar o site da sua empresa</h1>
         <article className="journal-feature">
           <div>
-            <span className="kicker">Aparecer no Google</span>
-            <h2><a href={notOnGoogle.path}>{notOnGoogle.title}</a></h2>
-            <p>{notOnGoogle.description}</p>
-            <a className="underline-link" href={notOnGoogle.path}>Ler o guia →</a>
+            <span className="kicker">Custos do site</span>
+            <h2><a href={upkeepCost.path}>{upkeepCost.title}</a></h2>
+            <p>{upkeepCost.description}</p>
+            <a className="underline-link" href={upkeepCost.path}>Ver as contas →</a>
           </div>
           <aside className="night">
             <h2>Quanto custa criar seu site?</h2>
             <p>Escolha o número de páginas e os recursos que precisa. Veja o valor antes de falar com a equipe.</p>
             <a className="action" href="/#simular-site" data-quote-cta>Calcular orçamento →</a>
           </aside>
+        </article>
+        <article className="journal-feature">
+          <div>
+            <span className="kicker">Aparecer no Google</span>
+            <h2><a href={notOnGoogle.path}>{notOnGoogle.title}</a></h2>
+            <p>{notOnGoogle.description}</p>
+            <a className="underline-link" href={notOnGoogle.path}>Ler o guia →</a>
+          </div>
         </article>
         <article className="journal-feature">
           <div>

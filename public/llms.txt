@@ -28,3 +28,4 @@ A Ravyt Digital era conhecida como Marca Web.
 - [Aplicativos sob medida](https://www.ravyt.digital/desenvolvimento-de-aplicativos-em-teresina)
 - [Blog](https://www.ravyt.digital/blog)
 - [Meu site não aparece no Google: o que fazer?](https://www.ravyt.digital/blog/meu-site-nao-aparece-no-google)
+- [Quanto custa manter um site no ar?](https://www.ravyt.digital/blog/quanto-custa-manter-um-site): domínio, hospedagem, e-mail e manutenção, com exemplos somados.

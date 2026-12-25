@@ -1488,4 +1488,10 @@ body .cookie-actions button {
 .studio .journal-reading ol > li::before { content: counter(step) "."; font-weight: 700; }
 .studio .journal-reading li a { text-decoration: underline; text-underline-offset: .18em; color: #ab3a05; }
 .journal-reading p a { text-decoration: underline; text-underline-offset: .18em; color: #ab3a05; }
+.studio .journal-reading table { width: 100%; margin: 24px 0; }
+.journal-reading caption { text-align: left; font-size: 15px; padding-bottom: 12px; }
+.journal-reading tbody th { font-weight: 700; text-align: left; }
+.studio .journal-reading :is(th, td) { border-inline: 0; padding: 14px 16px 14px 0; color: inherit; font-size: 17px; line-height: 1.4; vertical-align: top; }
+.studio .journal-reading :is(th, td):last-child { padding-right: 0; }
+.journal-reading th small { display: block; margin-top: 4px; font-size: 14px; font-weight: 400; line-height: 1.4; }
 @media (max-width: 760px) { .journal-feature { grid-template-columns: 1fr; } }
