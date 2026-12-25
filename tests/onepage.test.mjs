@@ -9,7 +9,7 @@ test('home offers professional websites nationwide and keeps the estimator witho
  for(const id of ['inicio','servicos','aplicativos','simular-site','perguntas','como-funciona','contato','guias'])assert.ok(v.includes('id="'+id+'"'),id);
  for(const text of ['Criação de sites','Quanto custa criar um site','Teresina, Piauí','Calculadora de orçamento','De quantas páginas seu site precisa?','todo o Brasil','Blog ou portal','SEO e GEO','Desenvolvimento de aplicativos'])assert.ok(v.includes(text),text);
  assert.equal(v.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)?.[1].replace(/<[^>]*>/g,''),'Criação de sites profissionais');
- assert.doesNotMatch(v,/Nina Valença|Vértice Norte|Projetos conceituais|id="(?:projetos|arquitetura|engenharia)"|href="[^"]*#projetos"|src="\/projects\//i);
+ assert.doesNotMatch(v,/Nina Valença|Vértice Norte|Projetos conceituais|id="(?:projetos|arquitetura|engenharia)"|href="[^"]*#projetos"/i);
  assert.doesNotMatch(v,/href="\/criacao-de-sites-para-(?:arquitetos|engenheiros)/);
  const logo = '/brand/ravyt-logo-high-contrast.webp';
  for(const region of ['header','footer']){
@@ -33,7 +33,10 @@ test('home offers professional websites nationwide and keeps the estimator witho
  assert.ok(intro.includes('id="simular-site"'));
  assert.equal((intro.match(/name="site-estimate-structure"/g)||[]).length,6);
  for(const amount of ['700,00','1.050,00','1.400,00','1.750,00','2.100,00'])assert.ok(intro.includes(amount),amount);
- assert.doesNotMatch(v,/R\$\s*0,00|Ananda Oliveira|Capoeira Haute-Savoie|CEREST|lojas? virtu(?:al|ais)/i);
+ assert.doesNotMatch(v,/R\$\s*0,00|lojas? virtu(?:al|ais)/i);
+ const work=v.split('id="sites-criados"')[1].split('</section>')[0];
+ assert.deepEqual([...work.matchAll(/href="([^"]+)"/g)].map(m=>m[1]),['/projetos#ananda-oliveira','/projetos#capoeira-haute-savoie','/projetos#cerest-tiangua','/projetos']);
+ assert.equal((v.match(/src="\/projects\//g)||[]).length,3);
  assert.doesNotMatch(v,/projeto-antonia-moreira|francisca-antonia-neuro|\/projects\/antonia-moreira/);
  assert.doesNotMatch(h,/id="clientes"|Quem já trabalhou|depoimentos|\/testimonials\//i);
  assert.doesNotMatch(v,/59,90|Cartão NFC|domínio grátis|Google Meu Negócio|data-plan-click|href="\/#planos"/);

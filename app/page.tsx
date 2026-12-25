@@ -7,6 +7,7 @@ import { SITE_URL } from '@/lib/site';
 import { agencyTitle, agencyDescription } from '@/lib/services';
 import { websiteService } from '@/lib/structured-data';
 import { rates } from '@/lib/site-estimate';
+import { projects, projectsPath } from '@/lib/projects';
 
 const homeMeta = pageMetadata('/', agencyTitle, agencyDescription);
 const shareImage = SITE_URL + '/brand/ravyt-sites-profissionais.webp';
@@ -68,6 +69,30 @@ export default function Home() {
             <div id="contato">
               <div id="investimento"><SiteEstimate /></div>
             </div>
+          </div>
+        </section>
+
+        <section id="sites-criados" className="home-projects">
+          <div className="frame">
+            <h2>Sites que já criamos</h2>
+            <div className="home-projects-grid">
+              {projects.map(({ id, card }) => (
+                <a key={id} href={projectsPath + '#' + id}>
+                  <img
+                    src={'/projects/' + id + '-800.webp'}
+                    srcSet={`/projects/${id}-480.webp 480w, /projects/${id}-800.webp 800w`}
+                    sizes="(max-width:760px) 92vw, 400px"
+                    width={800}
+                    height={500}
+                    loading="lazy"
+                    alt={'Página inicial do site ' + card.name}
+                  />
+                  <h3>{card.name}</h3>
+                  <p>{card.area}</p>
+                </a>
+              ))}
+            </div>
+            <a className="underline-link" href={projectsPath}>Conhecer os três projetos <span aria-hidden="true">→</span></a>
           </div>
         </section>
 

@@ -407,6 +407,14 @@
 .studio .project ul { margin-top: 20px; }
 .project-shot { border-radius: 12px; overflow: hidden; border: 1px solid #8b98a34d; box-shadow: 0 18px 44px #00132333; }
 .project-shot img { display: block; width: 100%; height: auto; }
+.studio .home-projects { background: #eef2f5; }
+.home-projects-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; margin: 32px 0 12px; }
+.home-projects-grid a { display: block; color: inherit; text-decoration: none; }
+.home-projects-grid img { display: block; width: 100%; height: auto; border-radius: 10px; border: 1px solid #8b98a34d; box-shadow: 0 10px 26px #0013231f; }
+.studio .home-projects-grid h3 { margin: 18px 0 4px; }
+.studio .home-projects-grid p { margin: 0; }
+.home-projects-grid a:hover h3, .home-projects-grid a:focus-visible h3 { text-decoration: underline; text-underline-offset: 4px; }
+@media (max-width: 760px) { .home-projects-grid { grid-template-columns: 100%; gap: 30px; } }
 .display-kit {
   position: relative;
   padding: 10% 9% 12%;

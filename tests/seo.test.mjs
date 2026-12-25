@@ -186,3 +186,9 @@ test('every page and structured data use only the current WhatsApp number',async
  }
  assert.match(await(await request('/')).text(),/\+55-86-99550-2940/);
 });
+
+test('pages arrive as complete, ordered HTML for crawlers that do not run scripts',async()=>{
+ for(const path of ['/','/site-profissional','/projetos','/blog/meu-site-nao-aparece-no-google']){
+  assert.doesNotMatch(await(await request(path)).text(),/<template id="[PB]:|<div hidden id="S:/,path);
+ }
+});
