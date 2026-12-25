@@ -8,6 +8,7 @@ import { agencyTitle, agencyDescription } from '@/lib/services';
 import { websiteService } from '@/lib/structured-data';
 import { rates } from '@/lib/site-estimate';
 import { projects, projectsPath } from '@/lib/projects';
+import { notOnGoogle, upkeepCost } from '@/lib/blog';
 
 const homeMeta = pageMetadata('/', agencyTitle, agencyDescription);
 const shareImage = SITE_URL + '/brand/ravyt-sites-profissionais.webp';
@@ -111,6 +112,7 @@ export default function Home() {
                 <li>Publicação sem taxa da Ravyt</li>
               </ul>
               <a className="underline-link" href="/site-profissional#investimento">Ver valores por página e condições ↗</a>
+              <a className="underline-link" href={upkeepCost.path}>Ver quanto custa manter um site no ar ↗</a>
             </div>
           </div>
         </section>
@@ -157,6 +159,7 @@ export default function Home() {
               <h3>Respostas de inteligência artificial</h3>
               <p>Com GEO, analisamos como as ferramentas de IA apresentam sua empresa e quais fontes elas citam.</p>
               <p className="fine">Quer incluir SEO ou GEO? Mencione seu interesse na revisão do orçamento. As consultorias são orçadas à parte.</p>
+              <a className="underline-link" href={notOnGoogle.path}>Meu site não aparece no Google: o que fazer? ↗</a>
             </div>
           </div>
         </section>

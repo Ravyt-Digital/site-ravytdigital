@@ -200,3 +200,11 @@ test('the upkeep article shows sums that match the quoted supplier prices',async
  assert.match(page,/consultados em 25 de dezembro de 2026/);
  assert.ok(visible(await html('/site-profissional')).includes('href="/blog/quanto-custa-manter-um-site"'));
 });
+
+test('blog guides receive contextual links from the home and the service pages',async()=>{
+ const home=visible(await html('/'));
+ for(const path of articleRoutes.slice(1))assert.ok(home.includes('href="'+path+'"'),path);
+ assert.ok(home.includes('href="/site-profissional#profissoes"'));
+ assert.ok((await html('/site-profissional')).includes('id="profissoes"'));
+ for(const path of ['/criacao-de-sites-em-teresina','/criacao-de-sites-para-medicos'])assert.ok(visible(await html(path)).includes('href="/blog/quanto-custa-manter-um-site"'),path);
+});

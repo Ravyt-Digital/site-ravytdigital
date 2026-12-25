@@ -1,7 +1,7 @@
 import HomeNavigation from '@/components/HomeNavigation';
 import SiteFooter from '@/components/SiteFooter';
 import StructuredData from '@/components/StructuredData';
-import { blogLink, blogPath, notOnGoogle } from '@/lib/blog';
+import { blogLink, blogPath, notOnGoogle, upkeepCost } from '@/lib/blog';
 import { pageMetadata, webpage, breadcrumb } from '@/lib/seo';
 import { SITE_URL } from '@/lib/site';
 
@@ -91,7 +91,7 @@ export default function NotOnGoogle() {
 
         <h2>Preciso refazer o site?</h2>
         <p>Nem sempre. Um bloqueio, um título vago ou a falta de sitemap se resolvem no site atual. Vale pensar em um novo quando você não consegue editar as páginas, quando ele é difícil de usar no celular ou quando não há como criar uma página para cada serviço.</p>
-        <p>Nenhuma agência pode garantir o primeiro lugar no Google, e a Ravyt também não garante. Criamos sites que explicam o que você faz e que o Google consegue ler. Veja <a href="/site-profissional">quanto custa um site profissional</a> ou, se sua empresa é da região, como funciona a <a href="/criacao-de-sites-em-teresina">criação de sites em Teresina</a>.</p>
+        <p>Nenhuma agência pode garantir o primeiro lugar no Google, e a Ravyt também não garante. Criamos sites que explicam o que você faz e que o Google consegue ler. Veja <a href="/site-profissional">quanto custa um site profissional</a> e <a href={upkeepCost.path}>quanto custa mantê-lo no ar</a> ou, se sua empresa é da região, como funciona a <a href="/criacao-de-sites-em-teresina">criação de sites em Teresina</a>.</p>
         <a className="action" data-quote-cta href="/#simular-site">Calcular o valor do meu site →</a>
 
         <h2>Fontes</h2>

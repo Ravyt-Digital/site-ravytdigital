@@ -9,6 +9,7 @@ import SiteFooter from './SiteFooter';
 import StructuredData from './StructuredData';
 import { Photo, AppDemo, HeroPhoto, whatsapp } from './Showcase';
 import { pages } from '@/lib/landing';
+import { checklist, upkeepCost } from '@/lib/blog';
 import { detailsFor } from '@/lib/landing-details';
 import { SitePlan, LandingAreas, LandingPrices, LandingRules, LandingRequest, LandingQuestions } from './LandingSections';
 import { webpage, breadcrumb } from '@/lib/seo';
@@ -146,6 +147,12 @@ export default function Landing({ kind }: { kind: keyof typeof pages }) {
                   <a href="/site-profissional#investimento" className="underline-link">
                     Comparar valores por página ↗
                   </a>
+                  <a href={upkeepCost.path} className="underline-link">
+                    {upkeepCost.title} ↗
+                  </a>
+                  {(architecture || engineering) && <a href={checklist.path} className="underline-link">
+                    {checklist.title} ↗
+                  </a>}
                   {Object.values(pages)
                     .filter((s) => s !== p && s !== pages.apps)
                     .map((s) => (

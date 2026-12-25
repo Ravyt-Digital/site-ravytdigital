@@ -40,6 +40,7 @@ export default function SiteFooter({ general = false }: { general?: boolean }) {
             <a id={general ? 'aplicativos' : undefined} href="/desenvolvimento-de-aplicativos-em-teresina">Desenvolvimento de aplicativos</a>
             <a href={general ? '#simular-site' : contactHref}>Reformulação de sites</a>
             <a href="/criacao-de-sites-em-teresina">Criação de sites em Teresina</a>
+            {general && <a href="/site-profissional#profissoes">Sites por profissão</a>}
             {!general && <>
               <a href="/criacao-de-sites-para-advogados">Sites para advogados</a>
               <a href="/criacao-de-sites-para-dentistas">Sites para dentistas</a>

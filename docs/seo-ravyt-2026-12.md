@@ -102,3 +102,9 @@ Condição para expansão: dados próprios suficientes para que cada URL resolva
 - A captura da Capoeira Haute-Savoie usa a segunda foto da galeria para não destacar menores de idade.
 - O nome de cidade do CEREST aparece só no portfólio. A home e `/site-profissional` continuam sem citar a região, como já exigia o teste de geografia.
 - Não publicar resultado, número ou depoimento sem dado e autorização do cliente.
+
+## Links internos e artigo de custos (25 de dezembro de 2026)
+
+- `/blog/quanto-custa-manter-um-site` usa os preços de `lib/site-upkeep.ts`, consultados em 25/12/2026. Revisar a cada seis meses e atualizar a data na legenda da tabela.
+- A home e as páginas de serviço apontam para os guias do blog. Antes, os artigos só recebiam links do próprio blog e da página de preços.
+- `app/loading.tsx` foi removido: dividia o HTML da home em pedaços fora de ordem para robôs que não executam JavaScript.

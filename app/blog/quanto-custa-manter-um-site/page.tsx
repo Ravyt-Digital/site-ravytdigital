@@ -1,7 +1,7 @@
 import HomeNavigation from '@/components/HomeNavigation';
 import SiteFooter from '@/components/SiteFooter';
 import StructuredData from '@/components/StructuredData';
-import { blogLink, blogPath, upkeepCost } from '@/lib/blog';
+import { blogLink, blogPath, notOnGoogle, upkeepCost } from '@/lib/blog';
 import { pageMetadata, webpage, breadcrumb } from '@/lib/seo';
 import { SITE_URL } from '@/lib/site';
 import { upkeep, upkeepExamples } from '@/lib/site-upkeep';
@@ -95,6 +95,7 @@ export default function UpkeepCost() {
 
         <h2>E para criar o site?</h2>
         <p>A criação é paga uma vez e depende das páginas e dos recursos. Veja <a href="/site-profissional">quanto custa um site profissional</a>. Para sites estáticos, a Ravyt oferece hospedagem na Cloudflare, com seu domínio ou com um endereço em rvt.bio. Blogs e portais em WordPress precisam de domínio e hospedagem pagos aos fornecedores.</p>
+        <p>Já tem um site e ele não traz visitas? Leia <a href={notOnGoogle.path}>o que fazer quando o site não aparece no Google</a>.</p>
         <a className="action" data-quote-cta href="/#simular-site">Calcular o valor do meu site →</a>
 
         <h2>Fontes</h2>

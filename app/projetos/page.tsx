@@ -7,7 +7,7 @@ import { contactHref, estimateHref } from '@/lib/services';
 import { SITE_URL } from '@/lib/site';
 
 const list = SITE_URL + projectsPath + '#lista';
-export const metadata = pageMetadata(projectsPath, projectsTitle + ' | Portfólio', projectsDescription);
+export const metadata = pageMetadata(projectsPath, 'Portfólio de sites criados pela Ravyt Digital', projectsDescription);
 
 export default function Projects() {
   return (

@@ -47,7 +47,7 @@ export default function Checklist() {
         <h2>5. Contato e pedido de proposta</h2>
         <p>Defina quem recebe os pedidos pelo WhatsApp, telefone ou e-mail. Se optar por um formulário, peça apenas o que ajuda a responder ao cliente. Para uma reforma, cidade, metragem aproximada e prazo desejado podem ser um bom começo.</p>
         <h2>6. Domínio e publicação</h2>
-        <p>Confira quem administra o domínio e a hospedagem, quando vencem e quem cuidará das renovações. Compartilhe acessos com segurança e mantenha senhas fora da pasta de materiais.</p>
+        <p>Confira quem administra o domínio e a hospedagem, quando vencem e quem cuidará das renovações. Veja também <a href="/blog/quanto-custa-manter-um-site">quanto custa manter um site no ar</a>. Compartilhe acessos com segurança e mantenha senhas fora da pasta de materiais.</p>
         <p>Antes de aprovar a proposta, confira quem prepara os textos, trata as fotos e publica o site. Veja também quantas revisões estão incluídas e quais serviços têm custo recorrente.</p>
         <h2>Como transformar os materiais em páginas?</h2>
         <p>Uma galeria pode mostrar vários trabalhos em uma só página. Para explicar cada projeto em um endereço próprio, conte uma página por trabalho. Compare os <a href="/site-profissional#investimento">valores por página</a> e marque na calculadora os recursos que você precisa.</p>
