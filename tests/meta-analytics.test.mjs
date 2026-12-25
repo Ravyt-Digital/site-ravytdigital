@@ -32,14 +32,14 @@ function harness({accepted=true,ads=false,path='/'}={}) {
 }
 
 test('direct WhatsApp CTA measures intent and contact without sending message content',()=>{
- const h=harness();h.click('a','https://wa.me/5588996777332?text=private-message');
+ const h=harness();h.click('a','https://wa.me/5586995502940?text=private-message');
  assert.deepEqual(h.meta().map(c=>c[2]),['PageView','Falar com Especialistas','Contact']);
  assert.ok(h.meta().every(c=>c[1]==='2030474547612558'&&c[4].eventID));assert.equal(new Set(h.meta().map(c=>c[4].eventID)).size,h.meta().length);
- assert.doesNotMatch(JSON.stringify(h.meta()),/558899|private-message/);assert.equal(h.meta().filter(c=>c[2]==='Lead').length,0);
+ assert.doesNotMatch(JSON.stringify(h.meta()),/558699|private-message/);assert.equal(h.meta().filter(c=>c[2]==='Lead').length,0);
 });
 test('rejected consent prevents all transmissions; granting does not replay past clicks',()=>{
- const h=harness({accepted:false});h.click('a','https://wa.me/5588996777332');assert.equal(h.meta().length,0);assert.equal(h.beacons.length,0);
- h.choice(true);assert.deepEqual(h.meta().map(c=>c[2]),['PageView']);h.choice(false);const count=h.beacons.length;h.click('a','https://wa.me/5588996777332');assert.equal(h.beacons.length,count);
+ const h=harness({accepted:false});h.click('a','https://wa.me/5586995502940');assert.equal(h.meta().length,0);assert.equal(h.beacons.length,0);
+ h.choice(true);assert.deepEqual(h.meta().map(c=>c[2]),['PageView']);h.choice(false);const count=h.beacons.length;h.click('a','https://wa.me/5586995502940');assert.equal(h.beacons.length,count);
 });
 
 test('quote CTA measures intent without passing the destination or firing Lead',()=>{

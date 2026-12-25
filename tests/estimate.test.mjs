@@ -16,7 +16,7 @@ test('calculated prices and WhatsApp message reflect the selected project and re
   }
   const quote = estimateSummary({...site,business:'Pão & Cia',currentUrl:'https://example.org/',notes:'SEO e GEO',timing:'Em 1 a 3 meses'});
   const url = new URL(estimateWhatsApp(quote,'parceiro-1'));
-  assert.equal(url.origin+url.pathname,'https://wa.me/5588996777332');
+  assert.equal(url.origin+url.pathname,'https://wa.me/5586995502940');
   const message=url.searchParams.get('text');
   for (const term of ['Pão & Cia','https://example.org/','SEO e GEO','Em 1 a 3 meses','3 páginas','WhatsApp','1.400,00','rvt.bio','parceiro-1']) assert.ok(message.includes(term),term);
   assert.equal(calculateEstimate({...site,structure:'1',materials:'ravyt'}).total,950);

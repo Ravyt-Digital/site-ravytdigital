@@ -1,6 +1,6 @@
 import { homeContent } from '@/lib/home-content';
 
-export const whatsapp = 'https://wa.me/5588996777332';
+export const whatsapp = 'https://wa.me/5586995502940';
 export function WhatsIcon() {
   return (
     <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true" fill="currentColor">

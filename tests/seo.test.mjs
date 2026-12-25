@@ -107,7 +107,7 @@ test('architecture shows the portfolio, pricing, common questions and contact op
  assert.match(page,/Nina Valença Arquitetura/);
  assert.ok(page.includes('href="/#simular-site"'));
  assert.ok(page.includes('href="/#contato"'));
- assert.ok(page.includes('href="https://wa.me/5588996777332?text='));
+ assert.ok(page.includes('href="https://wa.me/5586995502940?text='));
  assert.ok(page.includes('Cada projeto conta como uma página?'));
  assert.ok(page.includes('sem expor o morador'));
  assert.ok((page.match(/<details[ >]/g)||[]).length>=5);
@@ -125,7 +125,7 @@ test('engineering includes its own quote examples, portfolio, pricing and contac
  }
  assert.ok(page.includes('href="/#simular-site"'));
  assert.ok(page.includes('href="/#contato"'));
- const contact=page.match(/href="(https:\/\/wa\.me\/5588996777332\?text=[^"]+)"/)?.[1];
+ const contact=page.match(/href="(https:\/\/wa\.me\/5586995502940\?text=[^"]+)"/)?.[1];
  assert.ok(contact && new URL(contact).searchParams.get('text').includes('serviços de engenharia'));
  assert.equal((page.split('id="duvidas"')[1].split('</section>')[0].match(/<details[ >]/g)||[]).length,6);
  const content=page.replace(/<[^>]+>/g,'');

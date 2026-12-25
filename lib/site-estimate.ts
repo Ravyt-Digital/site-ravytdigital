@@ -160,6 +160,6 @@ export function estimateSummary(estimate: Estimate) {
 
 export function estimateWhatsApp(summary: string, referral = '') {
   const source = referral ? '\nCódigo de indicação: ' + referral : '';
-  return 'https://wa.me/5588996777332?text=' +
+  return 'https://wa.me/5586995502940?text=' +
     encodeURIComponent('Olá, Ravyt! Montei meu orçamento no site. Podem confirmar o prazo e as condições de pagamento?\n\n' + summary + source);
 }
