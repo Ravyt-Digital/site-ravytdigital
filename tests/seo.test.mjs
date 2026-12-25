@@ -177,3 +177,12 @@ test('the portfolio lists published client sites with working captures and no in
  assert.doesNotMatch(page,/Projeto conceitual|depoimento|\d+% (?:mais|de aumento)/i);
  for(const path of ['/site-profissional','/criacao-de-sites-para-medicos'])assert.ok(visible(await html(path)).includes('href="/projetos"'),path);
 });
+
+test('every page and structured data use only the current WhatsApp number',async()=>{
+ for(const path of ['/','/site-profissional','/projetos','/indique','/blog','/criacao-de-sites-em-teresina']){
+  const html=await(await request(path)).text();
+  assert.doesNotMatch(html,/99677-?7332/,path);
+  for(const [,number] of html.matchAll(/wa\.me\/(\d+)/g))assert.equal(number,'5586995502940',path);
+ }
+ assert.match(await(await request('/')).text(),/\+55-86-99550-2940/);
+});
