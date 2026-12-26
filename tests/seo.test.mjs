@@ -2,7 +2,9 @@ import test from 'node:test';import assert from 'node:assert/strict';import {exi
 const ctx={waitUntil(){},passThroughOnException(){}},env={ASSETS:{fetch:async()=>new Response('',{status:404})}};
 const origin='https://www.ravyt.digital';const request=(path,options)=>worker.fetch(new Request(origin+path,options),env,ctx);
 const verticals=['/sites-para-escritorios-de-arquitetura','/sites-para-empresas-de-engenharia'];
-const articleRoutes=['/blog/checklist-site-arquitetos-engenheiros','/blog/meu-site-nao-aparece-no-google','/blog/quanto-custa-manter-um-site'];
+const siteGuideRoutes=['/blog/checklist-site-arquitetos-engenheiros','/blog/meu-site-nao-aparece-no-google','/blog/quanto-custa-manter-um-site'];
+const smallBusinessRoutes=['/blog/como-preencher-um-recibo','/blog/como-fazer-um-orcamento-de-servico','/blog/como-divulgar-meu-trabalho'];
+const articleRoutes=[...siteGuideRoutes,...smallBusinessRoutes];
 const removedArticleRoutes=['/quanto-custa-criar-um-site','/site-institucional-paginas-essenciais','/blog/instagram-nao-substitui-site-proprio','/blog/site-bonito-nao-basta','/blog/dominio-e-hospedagem','/blog/como-escolher-tecnologia-do-site','/blog/como-montar-portfolio-de-arquitetura-e-engenharia'];
 const serviceRoutes=['/site-profissional','/criacao-de-sites-em-teresina','/criacao-de-sites-para-arquitetos','/criacao-de-sites-para-engenheiros','/criacao-de-sites-para-advogados','/criacao-de-sites-para-dentistas','/criacao-de-sites-para-medicos','/criacao-de-sites-para-contabilidade','/criacao-de-sites-para-industrias','/criacao-de-sites-para-corretoras-de-seguros','/desenvolvimento-de-aplicativos-em-teresina'];
 const routes=['/','/projetos','/indique',...serviceRoutes,'/blog',...articleRoutes];
@@ -203,8 +205,19 @@ test('the upkeep article shows sums that match the quoted supplier prices',async
 
 test('blog guides receive contextual links from the home and the service pages',async()=>{
  const home=visible(await html('/'));
- for(const path of articleRoutes.slice(1))assert.ok(home.includes('href="'+path+'"'),path);
+ for(const path of siteGuideRoutes.slice(1))assert.ok(home.includes('href="'+path+'"'),path);
  assert.ok(home.includes('href="/site-profissional#profissoes"'));
  assert.ok((await html('/site-profissional')).includes('id="profissoes"'));
  for(const path of ['/criacao-de-sites-em-teresina','/criacao-de-sites-para-medicos'])assert.ok(visible(await html(path)).includes('href="/blog/quanto-custa-manter-um-site"'),path);
+});
+
+test('the small business guides link to the free tools with a source tag, and the quote example adds up',async()=>{
+ for(const path of smallBusinessRoutes){
+  const page=visible(await html(path));
+  for(const [,href] of page.matchAll(/href="(https:\/\/(?:recibo|demao)\.rvt\.bio[^"]*)"/g))assert.match(href,/\?utm_source=blog-ravyt$/,path);
+  assert.match(page,/href="https:\/\/recibo\.rvt\.bio\//,path);
+ }
+ const quote=visible(await html(smallBusinessRoutes[1]));
+ assert.equal((600+280+40)*1.15,1058);
+ for(const value of ['R$ 600','R$ 280','R$ 40','R$ 920','R$ 138','R$ 1.058','R$ 423,20'])assert.ok(quote.includes(value),value);
 });

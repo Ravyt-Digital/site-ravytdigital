@@ -1,7 +1,7 @@
 import HomeNavigation from '@/components/HomeNavigation';
 import SiteFooter from '@/components/SiteFooter';
 import StructuredData from '@/components/StructuredData';
-import { articles, blogPath, checklist, notOnGoogle, upkeepCost } from '@/lib/blog';
+import { articles, blogPath, checklist, notOnGoogle, smallBusinessArticles, upkeepCost } from '@/lib/blog';
 import { pageMetadata, webpage, breadcrumb } from '@/lib/seo';
 import { SITE_URL } from '@/lib/site';
 
@@ -49,6 +49,14 @@ export default function Blog() {
             <a className="underline-link" href={checklist.path}>Ler o checklist →</a>
           </div>
         </article>
+        {smallBusinessArticles.map(({path,title:name,description:summary}) => <article className="journal-feature" key={path}>
+          <div>
+            <span className="kicker">Autônomos e pequenos negócios</span>
+            <h2><a href={path}>{name}</a></h2>
+            <p>{summary}</p>
+            <a className="underline-link" href={path}>Ler o guia →</a>
+          </div>
+        </article>)}
       </section>
     </main>
     <SiteFooter />

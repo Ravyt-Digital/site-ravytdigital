@@ -17,5 +17,32 @@ export const upkeepCost = {
   title: 'Quanto custa manter um site no ar?',
   description: 'Veja quanto reservar por ano para domínio, hospedagem, e-mail e manutenção, com quatro contas prontas e o preço que muda na renovação.',
 };
+export const receipt = {
+  path: blogPath + '/como-preencher-um-recibo',
+  title: 'Como preencher um recibo: modelo e exemplo',
+  description: 'Veja o que escrever em cada campo do recibo, como colocar o valor por extenso e um exemplo pronto. Inclui recibo de serviço, de aluguel e de venda.',
+};
+export const serviceQuote = {
+  path: blogPath + '/como-fazer-um-orcamento-de-servico',
+  title: 'Como fazer um orçamento de serviço',
+  description: 'Aprenda a calcular o preço, o que a lei manda escrever e como apresentar o valor ao cliente. Com exemplo de conta, modelo de texto e lista para conferir.',
+};
+export const promoteWork = {
+  path: blogPath + '/como-divulgar-meu-trabalho',
+  title: 'Como divulgar meu trabalho e conseguir clientes',
+  description: 'Um plano simples para o autônomo ser encontrado: Google, WhatsApp, grupos, indicação e site. Veja o que fazer primeiro e o que ainda não vale pagar.',
+};
+// Guides about running a small service business, shown after the website guides.
+export const smallBusinessArticles = [receipt, serviceQuote, promoteWork];
+// Free tools made by the same team. The source tag shows which visits come from the blog.
+export const tools = {
+  receipt: 'https://recibo.rvt.bio/?utm_source=blog-ravyt',
+  serviceReceipt: 'https://recibo.rvt.bio/servico?utm_source=blog-ravyt',
+  rentReceipt: 'https://recibo.rvt.bio/aluguel?utm_source=blog-ravyt',
+  saleReceipt: 'https://recibo.rvt.bio/compra-e-venda?utm_source=blog-ravyt',
+  amountInWords: 'https://recibo.rvt.bio/valor-por-extenso?utm_source=blog-ravyt',
+  paintQuote: 'https://demao.rvt.bio/?utm_source=blog-ravyt',
+  paintPrice: 'https://demao.rvt.bio/preco-pintura-m2?utm_source=blog-ravyt',
+};
 // The worker, the sitemap and the blog page read this list.
-export const articles = [checklist, notOnGoogle, upkeepCost];
+export const articles = [checklist, notOnGoogle, upkeepCost, ...smallBusinessArticles];
