@@ -41,7 +41,7 @@ export default function Projects() {
           <div className="frame">
             <span className="kicker">Portfólio</span>
             <h1>{projectsTitle}</h1>
-            <p>Todos os sites desta página estão publicados. Abra, navegue pelo celular e veja como cada um apresenta o trabalho do cliente.</p>
+            <p>Todos os sites desta página estão publicados. Abra, navegue pelo celular e veja como cada um apresenta o serviço e leva ao contato ou à inscrição.</p>
           </div>
         </section>
         {projects.map((project, i) => (

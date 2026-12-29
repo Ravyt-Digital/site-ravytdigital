@@ -7,7 +7,7 @@ import { SITE_URL } from '@/lib/site';
 import { agencyTitle, agencyDescription } from '@/lib/services';
 import { websiteService } from '@/lib/structured-data';
 import { rates } from '@/lib/site-estimate';
-import { projects, projectsPath } from '@/lib/projects';
+import { homeProjects, projectsPath } from '@/lib/projects';
 import { notOnGoogle, upkeepCost } from '@/lib/blog';
 
 const homeMeta = pageMetadata('/', agencyTitle, agencyDescription);
@@ -77,7 +77,7 @@ export default function Home() {
           <div className="frame">
             <h2>Sites que já criamos</h2>
             <div className="home-projects-grid">
-              {projects.map(({ id, card }) => (
+              {homeProjects.map(({ id, card }) => (
                 <a key={id} href={projectsPath + '#' + id}>
                   <img
                     src={'/projects/' + id + '-800.webp'}
@@ -93,7 +93,7 @@ export default function Home() {
                 </a>
               ))}
             </div>
-            <a className="underline-link" href={projectsPath}>Conhecer os três projetos <span aria-hidden="true">→</span></a>
+            <a className="underline-link" href={projectsPath}>Conhecer todos os projetos <span aria-hidden="true">→</span></a>
           </div>
         </section>
 
