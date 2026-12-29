@@ -3,3 +3,8 @@
 
 /brand/*
   Cache-Control: public, max-age=3600
+
+/formacao-de-baba
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: DENY

@@ -1,0 +1,63 @@
+@font-face{font-family:Bricolage;src:url(/formacao-de-baba/fonts/bricolage.woff2) format("woff2");font-weight:200 800;font-display:swap}
+@font-face{font-family:Figtree;src:url(/formacao-de-baba/fonts/figtree.woff2) format("woff2");font-weight:300 900;font-display:swap}
+:root{--ink:#17324d;--soft:#4a6178;--sky:#e6f1f8;--sun:#ffc94d;--cta:#b83a1e;--line:#c9dbe7;--paper:#fff}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;font:400 1.0625rem/1.6 Figtree,system-ui,sans-serif;color:var(--ink);background:var(--paper)}
+h1,h2,h3{font-family:Bricolage,Figtree,sans-serif;line-height:1.1;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h1{font-size:clamp(2.3rem,6.2vw,4rem);font-weight:750}
+h2{font-size:clamp(1.7rem,3.6vw,2.5rem);font-weight:700}
+h3{font-size:1.2rem;font-weight:650}
+p{margin:0;max-width:62ch}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--cta);outline-offset:3px;border-radius:4px}
+.wrap{width:min(1080px,100% - 2.5rem);margin-inline:auto}
+.notice{background:var(--ink);color:#fff;font-size:.9rem;padding:.6rem 0}
+.notice p{max-width:none}
+.hero{background:var(--sky);padding:clamp(2.5rem,6vw,5rem) 0}
+.hero .wrap{display:grid;gap:2.5rem;align-items:center}
+.hero p.lead{font-size:1.2rem;margin:1.25rem 0 1.75rem}
+.btn{display:inline-block;background:var(--cta);color:#fff;font-weight:700;font-size:1.1rem;text-decoration:none;padding:.95rem 1.6rem;border-radius:10px}
+.btn:hover{background:#972d15}
+.under{font-size:.95rem;color:var(--soft);margin-top:.9rem}
+.day{background:#fff;border-radius:16px;padding:1.5rem 1.5rem .75rem;border:1px solid var(--line)}
+.day h2{font-size:1.25rem}
+.day ol{list-style:none;margin:1rem 0 0;padding:0}
+.day li{display:grid;grid-template-columns:4rem 1fr;gap:.75rem;padding:.7rem 0;border-top:1px solid var(--line)}
+.day time{font-family:Bricolage,sans-serif;font-weight:700;font-variant-numeric:tabular-nums}
+.day span{color:var(--soft);display:block;font-size:.95rem}
+section.block{padding:clamp(3rem,7vw,5.5rem) 0}
+section.block>.wrap>p,.offer h2+p{margin-top:1rem}
+.topics{margin:2rem 0 0;border-top:2px solid var(--ink)}
+.topics div{display:grid;gap:.25rem;padding:1.1rem 0;border-bottom:1px solid var(--line)}
+.topics dt{font:650 1.2rem/1.25 Bricolage,sans-serif}
+.topics dd{margin:0;color:var(--soft);max-width:60ch}
+.fit{background:var(--sun)}
+.fit .wrap{display:grid;gap:2rem}
+.fit ul{margin:1rem 0 0;padding-left:1.2rem}
+.fit li{margin:.45rem 0}
+.offer .wrap{display:grid;gap:2rem}
+.price{border:2px solid var(--ink);border-radius:16px;padding:1.75rem}
+.price strong{display:block;font:750 2.8rem/1.1 Bricolage,sans-serif;letter-spacing:-.02em}
+.price ul{margin:1rem 0 1.5rem;padding-left:1.2rem}
+.price li{margin:.35rem 0}
+details{border-bottom:1px solid var(--line);padding:1rem 0}
+summary{cursor:pointer;font-weight:650;font-size:1.1rem}
+details p{margin-top:.6rem;color:var(--soft)}
+.faq{background:var(--sky)}
+.faq details{border-color:#b4cddc}
+footer{padding:2.5rem 0 3rem;font-size:.95rem;color:var(--soft)}
+footer h2{font-size:1.15rem;color:var(--ink);margin-bottom:.5rem}
+footer p+p{margin-top:.75rem}
+footer button{font:inherit;color:var(--ink);background:none;border:0;padding:.5rem 0;text-decoration:underline;cursor:pointer}
+#consent{position:fixed;inset:auto 1rem 1rem;max-width:34rem;background:#fff;border:2px solid var(--ink);border-radius:14px;padding:1.1rem 1.25rem;font-size:.97rem;line-height:1.45}
+#consent[hidden]{display:none}
+#consent div{display:flex;gap:.75rem;margin-top:.9rem}
+#consent button{flex:1;font:650 1rem Figtree,sans-serif;padding:.7rem;border-radius:8px;border:2px solid var(--ink);background:#fff;color:var(--ink);cursor:pointer}
+#consent button:hover{background:var(--sky)}
+@media(min-width:820px){
+.hero .wrap{grid-template-columns:1.15fr .85fr;gap:4rem}
+.fit .wrap,.offer .wrap{grid-template-columns:1fr 1fr;gap:4rem;align-items:start}
+.topics div{grid-template-columns:18rem 1fr;gap:2rem}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
