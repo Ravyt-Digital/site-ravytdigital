@@ -1494,5 +1494,14 @@ body .cookie-actions button {
 .studio .journal-reading :is(th, td) { border-inline: 0; padding: 14px 16px 14px 0; color: inherit; font-size: 17px; line-height: 1.4; vertical-align: top; }
 .studio .journal-reading :is(th, td):last-child { padding-right: 0; }
 .journal-reading th small { display: block; margin-top: 4px; font-size: 14px; font-weight: 400; line-height: 1.4; }
+/* Figures in blog articles: infographic, chart and project screenshots. */
+.studio .journal-reading figure { margin: 30px 0; }
+.studio .journal-reading figure img, .journal-cover { display: block; width: 100%; height: auto; border-radius: 12px; }
+.studio .journal-reading figcaption { margin-top: 10px; font-size: 15px; line-height: 1.5; color: #56616a; }
+.journal-bars { display: grid; gap: 18px; padding: 24px; border: 1px solid #ccd1d4; border-radius: 12px; }
+.studio .journal-bars p { margin: 0; font-weight: 700; }
+.journal-bars div > span { display: flex; justify-content: space-between; gap: 16px; font-size: 16px; }
+.journal-bars i { display: block; height: 22px; margin-top: 7px; border-radius: 4px; background: #56616a; }
+.journal-bars .strong i { background: #ef5309; }
 @media (max-width: 760px) { .journal-feature { grid-template-columns: 1fr; } }
 .landing-choose .two > div + div > div + div { margin-top: 30px; }

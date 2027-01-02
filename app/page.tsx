@@ -8,7 +8,7 @@ import { agencyTitle, agencyDescription } from '@/lib/services';
 import { websiteService } from '@/lib/structured-data';
 import { rates } from '@/lib/site-estimate';
 import { projects, projectsPath } from '@/lib/projects';
-import { notOnGoogle, upkeepCost } from '@/lib/blog';
+import { institutionalSite, notOnGoogle, upkeepCost } from '@/lib/blog';
 
 const homeMeta = pageMetadata('/', agencyTitle, agencyDescription);
 const shareImage = SITE_URL + '/brand/ravyt-sites-profissionais.webp';
@@ -113,6 +113,7 @@ export default function Home() {
               </ul>
               <a className="underline-link" href="/site-profissional#investimento">Ver valores por página e condições ↗</a>
               <a className="underline-link" href={upkeepCost.path}>Ver quanto custa manter um site no ar ↗</a>
+              <a className="underline-link" href={institutionalSite.path}>Ver exemplos de site institucional ↗</a>
             </div>
           </div>
         </section>

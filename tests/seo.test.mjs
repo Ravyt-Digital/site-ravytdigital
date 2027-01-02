@@ -2,7 +2,7 @@ import test from 'node:test';import assert from 'node:assert/strict';import {exi
 const ctx={waitUntil(){},passThroughOnException(){}},env={ASSETS:{fetch:async()=>new Response('',{status:404})}};
 const origin='https://www.ravyt.digital';const request=(path,options)=>worker.fetch(new Request(origin+path,options),env,ctx);
 const verticals=['/sites-para-escritorios-de-arquitetura','/sites-para-empresas-de-engenharia'];
-const siteGuideRoutes=['/blog/checklist-site-arquitetos-engenheiros','/blog/meu-site-nao-aparece-no-google','/blog/quanto-custa-manter-um-site'];
+const siteGuideRoutes=['/blog/checklist-site-arquitetos-engenheiros','/blog/site-institucional','/blog/meu-site-nao-aparece-no-google','/blog/quanto-custa-manter-um-site'];
 const smallBusinessRoutes=['/blog/como-preencher-um-recibo','/blog/como-fazer-um-orcamento-de-servico','/blog/como-divulgar-meu-trabalho'];
 const articleRoutes=[...siteGuideRoutes,...smallBusinessRoutes];
 const removedArticleRoutes=['/quanto-custa-criar-um-site','/site-institucional-paginas-essenciais','/blog/instagram-nao-substitui-site-proprio','/blog/site-bonito-nao-basta','/blog/dominio-e-hospedagem','/blog/como-escolher-tecnologia-do-site','/blog/como-montar-portfolio-de-arquitetura-e-engenharia'];

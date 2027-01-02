@@ -32,6 +32,12 @@ export const promoteWork = {
   title: 'Como divulgar meu trabalho e conseguir clientes',
   description: 'Um plano simples para o autônomo ser encontrado: Google, WhatsApp, grupos, indicação e site. Veja o que fazer primeiro e o que ainda não vale pagar.',
 };
+export const institutionalSite = {
+  path: blogPath + '/site-institucional',
+  title: 'Site institucional: o que é, exemplos e o que colocar',
+  description: 'Entenda para que serve um site institucional, veja três exemplos reais com 1, 3 e 8 páginas e saiba o que colocar em cada parte do seu.',
+  image: '/artigos/site-institucional-capa.webp',
+};
 // Guides about running a small service business, shown after the website guides.
 export const smallBusinessArticles = [receipt, serviceQuote, promoteWork];
 // Free tools made by the same team. The source tag shows which visits come from the blog.
@@ -45,4 +51,4 @@ export const tools = {
   paintPrice: 'https://demao.rvt.bio/preco-pintura-m2?utm_source=blog-ravyt',
 };
 // The worker, the sitemap and the blog page read this list.
-export const articles = [checklist, notOnGoogle, upkeepCost, ...smallBusinessArticles];
+export const articles = [institutionalSite, checklist, notOnGoogle, upkeepCost, ...smallBusinessArticles];

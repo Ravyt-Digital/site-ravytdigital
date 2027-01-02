@@ -1,7 +1,7 @@
 import HomeNavigation from '@/components/HomeNavigation';
 import SiteFooter from '@/components/SiteFooter';
 import StructuredData from '@/components/StructuredData';
-import { articles, blogPath, checklist, notOnGoogle, smallBusinessArticles, upkeepCost } from '@/lib/blog';
+import { articles, blogPath, checklist, institutionalSite, notOnGoogle, smallBusinessArticles, upkeepCost } from '@/lib/blog';
 import { pageMetadata, webpage, breadcrumb } from '@/lib/seo';
 import { SITE_URL } from '@/lib/site';
 
@@ -32,6 +32,15 @@ export default function Blog() {
             <p>Escolha o número de páginas e os recursos que precisa. Veja o valor antes de falar com a equipe.</p>
             <a className="action" href="/#simular-site" data-quote-cta>Calcular orçamento →</a>
           </aside>
+        </article>
+        <article className="journal-feature">
+          <div>
+            <span className="kicker">Planejamento do site</span>
+            <h2><a href={institutionalSite.path}>{institutionalSite.title}</a></h2>
+            <p>{institutionalSite.description}</p>
+            <a className="underline-link" href={institutionalSite.path}>Ver os exemplos →</a>
+          </div>
+          <a href={institutionalSite.path} tabIndex={-1} aria-hidden="true"><img className="journal-cover" src={institutionalSite.image} alt="" width={1200} height={630} loading="lazy" decoding="async" /></a>
         </article>
         <article className="journal-feature">
           <div>

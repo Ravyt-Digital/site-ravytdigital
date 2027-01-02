@@ -3,7 +3,7 @@ import HomeNavigation from '@/components/HomeNavigation';
 import SiteFooter from '@/components/SiteFooter';
 import StructuredData from '@/components/StructuredData';
 import QuoteLink from '@/components/QuoteLink';
-import {notOnGoogle, upkeepCost} from '@/lib/blog';
+import {institutionalSite, notOnGoogle, upkeepCost} from '@/lib/blog';
 import {breadcrumb, pageMetadata, webpage} from '@/lib/seo';
 import {websitePath as path} from '@/lib/services';
 import {websiteService} from '@/lib/structured-data';
@@ -30,7 +30,7 @@ export default function ProfessionalPage() {
         <aside className="rd-service-panel" aria-labelledby="site-examples">
           <h2 id="site-examples">Que tipo de site você precisa?</h2>
           <ul>
-            <li><strong>Institucional</strong><span>Para apresentar a empresa, as especialidades, as regiões atendidas e como solicitar uma proposta.</span></li>
+            <li><strong>Institucional</strong><span>Para apresentar a empresa, as especialidades, as regiões atendidas e como solicitar uma proposta. <a href={institutionalSite.path}>Veja exemplos de site institucional</a>.</span></li>
             <li><strong>Portfólio</strong><span>Para mostrar trabalhos realizados, com fotos e uma explicação do resultado.</span></li>
             <li><strong>Página de divulgação</strong><span>Para apresentar uma oferta e receber pedidos de orçamento pelo WhatsApp.</span></li>
           </ul>
