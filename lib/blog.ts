@@ -38,6 +38,12 @@ export const institutionalSite = {
   description: 'Entenda para que serve um site institucional, veja três exemplos reais com 1, 3 e 8 páginas e saiba o que colocar em cada parte do seu.',
   image: '/artigos/site-institucional-capa.webp',
 };
+export const lawyerLandingPage = {
+  path: blogPath + '/landing-page-para-advogado',
+  title: 'Landing page para advogado: exemplo e regras da OAB',
+  description: 'Veja a ordem das partes, um exemplo de texto e o que o Provimento 205/2021 da OAB permite e proíbe em uma landing page de advocacia.',
+  image: '/artigos/landing-page-advogado-capa.webp',
+};
 // Guides about running a small service business, shown after the website guides.
 export const smallBusinessArticles = [receipt, serviceQuote, promoteWork];
 // Free tools made by the same team. The source tag shows which visits come from the blog.
@@ -51,4 +57,4 @@ export const tools = {
   paintPrice: 'https://demao.rvt.bio/preco-pintura-m2?utm_source=blog-ravyt',
 };
 // The worker, the sitemap and the blog page read this list.
-export const articles = [institutionalSite, checklist, notOnGoogle, upkeepCost, ...smallBusinessArticles];
+export const articles = [institutionalSite, lawyerLandingPage, checklist, notOnGoogle, upkeepCost, ...smallBusinessArticles];

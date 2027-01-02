@@ -96,7 +96,7 @@ export const landingDetails = {
         'Áreas de atuação explicadas sem comparação com outros escritórios',
       ],
       note: 'O responsável pelo escritório revisa e aprova os textos antes da publicação. Este resumo foi conferido em dezembro de 2026 e não substitui a consulta à norma.',
-      sources: [{label: 'Ler o Provimento 205/2021', href: 'https://www.oabes.org.br/arquivos/sociedade-dos-advogados/Provimento-N-205-2021.pdf'}],
+      sources: [{label: 'Ler o Provimento 205/2021', href: 'https://www.oabes.org.br/arquivos/sociedade-dos-advogados/Provimento-N-205-2021.pdf'}, {label: 'Ver exemplo de landing page para advogado', href: '/blog/landing-page-para-advogado'}],
     },
     request: {
       heading: 'O que perguntar antes da primeira conversa?',

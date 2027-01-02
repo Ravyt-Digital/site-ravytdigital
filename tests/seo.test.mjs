@@ -2,7 +2,7 @@ import test from 'node:test';import assert from 'node:assert/strict';import {exi
 const ctx={waitUntil(){},passThroughOnException(){}},env={ASSETS:{fetch:async()=>new Response('',{status:404})}};
 const origin='https://www.ravyt.digital';const request=(path,options)=>worker.fetch(new Request(origin+path,options),env,ctx);
 const verticals=['/sites-para-escritorios-de-arquitetura','/sites-para-empresas-de-engenharia'];
-const siteGuideRoutes=['/blog/checklist-site-arquitetos-engenheiros','/blog/site-institucional','/blog/meu-site-nao-aparece-no-google','/blog/quanto-custa-manter-um-site'];
+const siteGuideRoutes=['/blog/checklist-site-arquitetos-engenheiros','/blog/landing-page-para-advogado','/blog/site-institucional','/blog/meu-site-nao-aparece-no-google','/blog/quanto-custa-manter-um-site'];
 const smallBusinessRoutes=['/blog/como-preencher-um-recibo','/blog/como-fazer-um-orcamento-de-servico','/blog/como-divulgar-meu-trabalho'];
 const articleRoutes=[...siteGuideRoutes,...smallBusinessRoutes];
 const removedArticleRoutes=['/quanto-custa-criar-um-site','/site-institucional-paginas-essenciais','/blog/instagram-nao-substitui-site-proprio','/blog/site-bonito-nao-basta','/blog/dominio-e-hospedagem','/blog/como-escolher-tecnologia-do-site','/blog/como-montar-portfolio-de-arquitetura-e-engenharia'];
@@ -212,7 +212,9 @@ test('the upkeep article shows sums that match the quoted supplier prices',async
 
 test('blog guides receive contextual links from the home and the service pages',async()=>{
  const home=visible(await html('/'));
- for(const path of siteGuideRoutes.slice(1))assert.ok(home.includes('href="'+path+'"'),path);
+ // The first two guides serve one profession each, so that profession's page links to them.
+ assert.ok(visible(await html('/criacao-de-sites-para-advogados')).includes('href="/blog/landing-page-para-advogado"'));
+ for(const path of siteGuideRoutes.slice(2))assert.ok(home.includes('href="'+path+'"'),path);
  assert.ok(home.includes('href="/site-profissional#profissoes"'));
  assert.ok((await html('/site-profissional')).includes('id="profissoes"'));
  for(const path of ['/criacao-de-sites-em-teresina','/criacao-de-sites-para-medicos'])assert.ok(visible(await html(path)).includes('href="/blog/quanto-custa-manter-um-site"'),path);

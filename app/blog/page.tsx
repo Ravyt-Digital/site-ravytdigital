@@ -1,7 +1,7 @@
 import HomeNavigation from '@/components/HomeNavigation';
 import SiteFooter from '@/components/SiteFooter';
 import StructuredData from '@/components/StructuredData';
-import { articles, blogPath, checklist, institutionalSite, notOnGoogle, smallBusinessArticles, upkeepCost } from '@/lib/blog';
+import { articles, blogPath, checklist, institutionalSite, lawyerLandingPage, notOnGoogle, smallBusinessArticles, upkeepCost } from '@/lib/blog';
 import { pageMetadata, webpage, breadcrumb } from '@/lib/seo';
 import { SITE_URL } from '@/lib/site';
 
@@ -41,6 +41,15 @@ export default function Blog() {
             <a className="underline-link" href={institutionalSite.path}>Ver os exemplos →</a>
           </div>
           <a href={institutionalSite.path} tabIndex={-1} aria-hidden="true"><img className="journal-cover" src={institutionalSite.image} alt="" width={1200} height={630} loading="lazy" decoding="async" /></a>
+        </article>
+        <article className="journal-feature">
+          <div>
+            <span className="kicker">Advocacia</span>
+            <h2><a href={lawyerLandingPage.path}>{lawyerLandingPage.title}</a></h2>
+            <p>{lawyerLandingPage.description}</p>
+            <a className="underline-link" href={lawyerLandingPage.path}>Ver o exemplo →</a>
+          </div>
+          <a href={lawyerLandingPage.path} tabIndex={-1} aria-hidden="true"><img className="journal-cover" src={lawyerLandingPage.image} alt="" width={1200} height={630} loading="lazy" decoding="async" /></a>
         </article>
         <article className="journal-feature">
           <div>
