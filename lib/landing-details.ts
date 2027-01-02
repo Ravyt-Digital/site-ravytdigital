@@ -8,6 +8,9 @@ export type LandingDetails = {
   plan?: {address: string; heading: string; rows: readonly string[]; label: string};
   areas?: {heading: string; items: readonly Pair[]; note: string};
   prices?: {heading: string; intro: string};
+  /** Published client sites: the first id is shown in full, the others as links. */
+  work?: {heading: string; intro: string; ids: readonly string[]};
+  choose?: {heading: string; intro: string; items: readonly Pair[]};
   rules?: {heading: string; intro: string; items: readonly string[]; note: string; sources: readonly {label: string; href: string}[]};
   request?: {heading: string; text: string; action: string; question: string; example: string};
   questions: {heading: string; whatsapp: string; items: readonly Pair[]};
@@ -37,6 +40,25 @@ export const landingDetails = {
       heading: 'Quanto custa criar um site em Teresina?',
       intro: 'Na Ravyt, a estrutura do site custa de R$ ' + rates.base + ' a R$ ' + (rates.base + 4 * rates.page).toLocaleString('pt-BR') +
         ', de uma a cinco páginas. Os valores consideram textos e imagens enviados por você.',
+    },
+    work: {
+      heading: 'Um site que criamos para uma empresa de Teresina',
+      intro: 'Está publicado. Abra no celular e veja como o visitante chega até o contato.',
+      ids: ['ananda-oliveira', 'capoeira-haute-savoie', 'cerest-tiangua'],
+    },
+    choose: {
+      heading: 'Como escolher uma empresa de criação de sites em Teresina?',
+      intro: 'Faça estas quatro perguntas antes de fechar, com a Ravyt ou com qualquer outra empresa.',
+      items: [
+        ['Quanto custa e o que está incluído?',
+          'Peça o valor por escrito, com o que fica de fora. Na Ravyt, você vê o preço na calculadora antes de conversar, e os custos de fornecedores aparecem separados.'],
+        ['O domínio fica no nome de quem?',
+          'O endereço do site deve ser registrado no seu nome ou no da sua empresa. Assim, você pode trocar de fornecedor sem perder o endereço.'],
+        ['Posso abrir sites que vocês já fizeram?',
+          'Uma imagem bonita não mostra se o site funciona. Abra os projetos no celular, toque nos botões e veja se dá para entender o serviço.'],
+        ['Vocês garantem o primeiro lugar no Google?',
+          'Desconfie de quem garante. Ninguém controla a posição. O que dá para fazer é preparar bem as páginas e acompanhar as buscas.'],
+      ],
     },
     questions: {
       heading: 'Dúvidas sobre criação de sites em Teresina',

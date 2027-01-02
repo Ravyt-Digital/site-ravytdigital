@@ -1,6 +1,7 @@
 import type { LandingDetails } from '@/lib/landing-details';
 import { contactHref, estimateHref } from '@/lib/services';
 import { money, pageOptions, publicationFee } from '@/lib/site-estimate';
+import { projects, projectsPath } from '@/lib/projects';
 import { whatsapp } from './Showcase';
 
 const uses: Record<string, string> = {
@@ -65,6 +66,60 @@ export function LandingPrices({ prices }: { prices: NonNullable<LandingDetails['
         <a className="action" href={estimateHref} data-quote-cta>
           Calcular o valor do meu site <span aria-hidden="true">→</span>
         </a>
+      </div>
+    </section>
+  );
+}
+
+export function LandingWork({ work }: { work: NonNullable<LandingDetails['work']> }) {
+  const [main, ...others] = work.ids.map((id) => projects.find((project) => project.id === id)!);
+  return (
+    <section id="sites-criados">
+      <div className="frame two project">
+        <div className="project-shot">
+          <img
+            src={'/projects/' + main.id + '-800.webp'}
+            srcSet={`/projects/${main.id}-480.webp 480w, /projects/${main.id}-800.webp 800w, /projects/${main.id}.webp 1280w`}
+            sizes="(max-width:760px) 92vw, 560px"
+            width={1280}
+            height={800}
+            loading="lazy"
+            alt={main.alt}
+          />
+        </div>
+        <div>
+          <span className="kicker">{main.card.area}</span>
+          <h2>{work.heading}</h2>
+          <p><b>{main.name}.</b> {main.summary}</p>
+          <ul>{main.features.map((feature) => <li key={feature}>{feature}</li>)}</ul>
+          <p>{work.intro}</p>
+          <a className="underline-link" href={main.url} rel="noopener">
+            Abrir o site: {main.name} <span aria-hidden="true">↗</span>
+          </a>
+          {others.map(({ id, card }) => (
+            <a key={id} className="underline-link" href={projectsPath + '#' + id}>
+              Ver também: {card.name} <span aria-hidden="true">→</span>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export function LandingChoose({ choose }: { choose: NonNullable<LandingDetails['choose']> }) {
+  return (
+    <section id="como-escolher" className="landing-choose">
+      <div className="frame two">
+        <div>
+          <h2>{choose.heading}</h2>
+          <p>{choose.intro}</p>
+        </div>
+        <div>
+          {choose.items.map(([title, text]) => (
+            <div key={title}><h3>{title}</h3><p>{text}</p></div>
+          ))}
+        </div>
       </div>
     </section>
   );

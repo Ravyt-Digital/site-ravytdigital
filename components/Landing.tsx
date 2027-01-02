@@ -11,7 +11,7 @@ import { Photo, AppDemo, HeroPhoto, whatsapp } from './Showcase';
 import { pages } from '@/lib/landing';
 import { checklist, upkeepCost } from '@/lib/blog';
 import { detailsFor } from '@/lib/landing-details';
-import { SitePlan, LandingAreas, LandingPrices, LandingRules, LandingRequest, LandingQuestions } from './LandingSections';
+import { SitePlan, LandingAreas, LandingPrices, LandingWork, LandingChoose, LandingRules, LandingRequest, LandingQuestions } from './LandingSections';
 import { webpage, breadcrumb } from '@/lib/seo';
 import { SITE_URL } from '@/lib/site';
 
@@ -53,9 +53,18 @@ export default function Landing({ kind }: { kind: keyof typeof pages }) {
               <span className="kicker">{p.label}</span>
               <h1>{p.title}</h1>
               <p>{p.intro}</p>
-              <a className="action" href={contactHref} data-quote-cta>
-                Solicitar orçamento <span>→</span>
+              <a className="action" href={details?.prices ? estimateHref : contactHref} data-quote-cta>
+                {details?.prices ? 'Calcular o valor do meu site' : 'Solicitar orçamento'} <span>→</span>
               </a>
+              {kind === 'teresina' && (
+                <a
+                  className="underline-link"
+                  data-contact-cta
+                  href={whatsapp + '?text=' + encodeURIComponent(details!.questions.whatsapp)}
+                >
+                  Conversar pelo WhatsApp <span aria-hidden="true">↗</span>
+                </a>
+              )}
               {!app && (
                 <a className="underline-link" href={examplesHref}>
                   {examplesLabel} <span aria-hidden="true">↓</span>
@@ -79,8 +88,10 @@ export default function Landing({ kind }: { kind: keyof typeof pages }) {
             </ol>
           </div>
         </section>
-        {details?.areas && <LandingAreas areas={details.areas} />}
+        {details?.work && <LandingWork work={details.work} />}
         {details?.prices && <LandingPrices prices={details.prices} />}
+        {details?.choose && <LandingChoose choose={details.choose} />}
+        {details?.areas && <LandingAreas areas={details.areas} />}
         {details?.rules && <LandingRules rules={details.rules} />}
         {details?.request && <LandingRequest request={details.request} />}
         {(architecture || engineering) && (

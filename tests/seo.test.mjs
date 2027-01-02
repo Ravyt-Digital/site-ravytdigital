@@ -149,6 +149,13 @@ test('Teresina page answers price, area served and common questions in the initi
  assert.ok(page.includes('Timon'));
  assert.equal((page.split('id="duvidas"')[1].split('</section>')[0].match(/<details[ >]/g)||[]).length,6);
  assert.ok(!visible(await html('/')).includes('<h1>Criação de sites em Teresina'));
+ const work=page.split('id="sites-criados"')[1].split('</section>')[0];
+ assert.ok(work.includes('href="https://anandaoliveira.rvt.bio"'));
+ assert.doesNotMatch(work,/Tianguá<|depoimento/);
+ assert.equal((page.split('id="como-escolher"')[1].split('</section>')[0].match(/<h3/g)||[]).length,4);
+ assert.match(page.split('</h1>')[1].split('</section>')[0],/href="\/#simular-site"[\s\S]*href="https:\/\/wa\.me\/5586995502940/);
+ const main=visible(await html('/')).split('<main')[1].split('</main>')[0];
+ assert.ok(main.includes('href="/criacao-de-sites-em-teresina"'));
 });
 
 test('regulated professions show the advertising rules, the source and no invented client', async () => {

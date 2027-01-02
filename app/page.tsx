@@ -151,7 +151,7 @@ export default function Home() {
             <div>
               <span className="kicker">SEO e GEO</span>
               <h2>Quer que mais clientes encontrem sua empresa?</h2>
-              <p>A Ravyt Digital é uma agência de criação de sites em Teresina, especializada em SEO e GEO. Atendemos empresas e profissionais de todo o Brasil.</p>
+              <p>A Ravyt Digital é uma agência de <a href="/criacao-de-sites-em-teresina">criação de sites em Teresina</a>, especializada em SEO e GEO. Atendemos empresas e profissionais de todo o Brasil.</p>
             </div>
             <div>
               <h3>Buscas no Google</h3>
