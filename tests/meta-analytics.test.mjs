@@ -48,7 +48,19 @@ test('quote CTA measures intent without passing the destination or firing Lead',
  assert.doesNotMatch(JSON.stringify(h.meta()),/projeto=aplicativo/);
 });
 
-const gaEvents=h=>h.window.dataLayer.filter(c=>c[0]==='event' && c[2]?.send_to==='G-ZVNJCHW09P');
+const allGaEvents=h=>h.window.dataLayer.filter(c=>c[0]==='event' && c[2]?.send_to==='G-ZVNJCHW09P');
+const gaEvents=h=>allGaEvents(h).filter(c=>c[1]!=='contato_site');
+const contacts=h=>allGaEvents(h).filter(c=>c[1]==='contato_site').map(c=>c[2].contact_channel);
+test('every WhatsApp button and sent form counts as one contact, only with consent and without the message',()=>{
+ const h=harness(), href='https://wa.me/5500000000000?text=private-message';
+ h.click('a',href);h.click('a',href,'simular-site',true);h.event('ravyt:sales-event','form_submit');
+ assert.deepEqual(contacts(h),['whatsapp','whatsapp','form']);
+ h.click('a',href,'simular-site',true,true);h.click('a','https://example.com/');h.event('ravyt:sales-event','estimate_complete');
+ assert.equal(contacts(h).length,3);
+ assert.doesNotMatch(JSON.stringify(allGaEvents(h)),/550000|private-message|wa[.]me/);
+ h.choice(false);h.click('a',href);h.event('ravyt:sales-event','form_submit');assert.equal(contacts(h).length,3);
+ const r=harness({accepted:false});r.click('a',href);r.choice(true);assert.equal(contacts(r).length,0);
+});
 test('Only the final calculator CTA registers WhatsApp intent, never the estimate or a sale',()=>{
  const h=harness(), href='https://wa.me/5500000000000?text=private-estimate';
  h.click('a',href);

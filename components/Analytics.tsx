@@ -29,6 +29,12 @@ function estimateEvent(name: "estimate_start" | "estimate_complete" | "estimate_
   window.gtag?.("event", name, {send_to: GA4_ID, funnel: "site_estimate"});
 }
 
+// Every WhatsApp button and every sent form, so Google Ads can learn from all contacts.
+function contactEvent(channel: "whatsapp" | "form") {
+  if (!consent()) return;
+  window.gtag?.("event", "contato_site", {send_to: GA4_ID, contact_channel: channel});
+}
+
 function send(event: AnalyticsEvent, path: string, context: Record<string, string> = {}) {
   if (!consent()) return;
   const eventId = crypto.randomUUID();
@@ -152,6 +158,7 @@ export default function Analytics() {
           estimateEvent("whatsapp_orcamento");
         }
         send("whatsapp_click", path, {contact_channel: "whatsapp"});
+        if (!event.defaultPrevented) contactEvent("whatsapp");
       }
       else if (anchor?.hasAttribute('data-quote-cta')) send('quote_click', path);
     };
@@ -160,6 +167,7 @@ export default function Analytics() {
       if (name === "estimate_start" || name === "estimate_complete" || name === "estimate_copy") {
         estimateEvent(name);
       }
+      if (name === "form_submit") contactEvent("form");
       if (['form_submit', 'diagnostic_complete', 'diagnostic_contact_request', 'estimate_start', 'estimate_complete', 'estimate_copy'].includes(name)) send(name, path);
     };
     document.addEventListener("click", click);
