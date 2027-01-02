@@ -179,10 +179,13 @@ test('the portfolio lists published client sites with working captures and no in
   ['ananda-oliveira','Ananda Oliveira','https://anandaoliveira.rvt.bio'],
   ['capoeira-haute-savoie','Capoeira Haute-Savoie','https://capoeirahautesavoie.rvt.bio'],
   ['cerest-tiangua','CEREST Tianguá','https://site-cerest-tiangua.tianguacerest.workers.dev/'],
+  ['curso-de-massoterapia','Curso de Massoterapia','https://cursodemassoterapia.rvt.bio/'],
+  ['formacao-de-baba','Curso Formação de Babá','https://formacaobaba.rvt.bio/'],
  ]){
   assert.ok(page.includes(name),name);assert.ok(page.includes('href="'+url+'"'),url);
   for(const size of ['','-800','-480'])assert.ok(existsSync('public/projects/'+id+size+'.webp'),id+size);
  }
+ assert.equal((page.match(/Projeto próprio/g)||[]).length,2);
  assert.doesNotMatch(page,/Projeto conceitual|depoimento|\d+% (?:mais|de aumento)/i);
  for(const path of ['/site-profissional','/criacao-de-sites-para-medicos'])assert.ok(visible(await html(path)).includes('href="/projetos"'),path);
 });

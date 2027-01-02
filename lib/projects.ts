@@ -1,9 +1,10 @@
 export const projectsPath = '/projetos';
 export const projectsTitle = 'Sites criados pela Ravyt';
-export const projectsDescription = 'Conheça sites reais criados pela Ravyt Digital para uma consultora de imagem, uma associação de capoeira na França e um centro público de saúde.';
+export const projectsDescription = 'Conheça sites reais criados pela Ravyt Digital: consultoria de imagem, associação na França, saúde pública e páginas de venda de cursos online.';
 
-// Only published client sites. Concept studies stay in lib/home-content.ts.
-// `card` is the short label on the home page, which does not name the city of a client.
+// Only published sites. Concept studies stay in lib/home-content.ts.
+// `card` puts the project on the home page, with a short label that does not name the city of a client.
+// Pages that Ravyt made for itself say so in `area` and in `summary`: they are not client work.
 // Describe what a visitor can check on the site; never results that were not measured.
 export const projects = [
   {
@@ -48,4 +49,32 @@ export const projects = [
     ],
     alt: 'Página inicial do site do CEREST Tianguá, com o título “Proteção, cuidado e vigilância para quem trabalha” e a fachada do centro',
   },
+  {
+    id: 'curso-de-massoterapia',
+    name: 'Curso de Massoterapia',
+    area: 'Página de vendas · Projeto próprio',
+    url: 'https://cursodemassoterapia.rvt.bio/',
+    summary: 'A Ravyt criou esta página para divulgar, como afiliada, o curso online do Instituto IMEM. Ela reúne o que a pessoa precisa saber antes de se inscrever.',
+    features: [
+      'Preço, parcelas e garantia logo abaixo do primeiro botão',
+      'Lista de para quem o curso serve e para quem não serve',
+      'Respostas sobre certificado, prática e tempo de acesso',
+    ],
+    alt: 'Página inicial do Curso de Massoterapia, com o título “Faça da massagem o seu negócio” e uma profissional atendendo na maca',
+  },
+  {
+    id: 'formacao-de-baba',
+    name: 'Curso Formação de Babá',
+    area: 'Página de vendas · Projeto próprio',
+    url: 'https://formacaobaba.rvt.bio/',
+    summary: 'A Ravyt criou esta página para divulgar, como afiliada, o curso online da Alô Babá. O conteúdo acompanha um dia de trabalho com a criança.',
+    features: [
+      'Rotina da babá contada por horário, com fotos',
+      'Cinco temas do curso explicados em poucas palavras',
+      'Preço, formas de pagamento e dúvidas comuns na mesma página',
+    ],
+    alt: 'Página inicial do Curso Formação de Babá, com o título “Aprenda a cuidar de crianças como babá profissional”',
+  },
 ];
+
+export const homeProjects = projects.flatMap(({ id, card }) => (card ? [{ id, card }] : []));
